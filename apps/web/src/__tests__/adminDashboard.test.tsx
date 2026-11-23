@@ -97,6 +97,7 @@ describe('AdminDashboard', () => {
       'Verification',
       'Coach credentials',
       'Sponsorship',
+      'Events',
       'Activity log',
     ]);
   });

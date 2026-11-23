@@ -15,11 +15,14 @@ import { membershipRouter } from './routes/membership.js';
 import { messagesRouter } from './routes/messages.js';
 import { coachVerificationRouter } from './routes/coachVerification.js';
 import { emailPreferencesRouter } from './routes/emailPreferences.js';
+import { eventsRouter } from './routes/events.js';
 import type { SponsorshipRepoPort } from './services/sponsorship.js';
 import type { MembershipRepoPort } from './services/membership.js';
 import type { MessagesRepoPort } from './services/messages.js';
 import type { CoachVerificationRepoPort } from './services/coachVerification.js';
 import type { EmailRepoPort } from './services/email.js';
+import type { EventsRepoPort } from './services/events.js';
+import type { EmailSender } from '@sportbridge/shared';
 import type { OrgImportRepoPort } from './services/orgImport.js';
 import type { OrgOnboardingRepoPort } from './services/orgOnboarding.js';
 import type { DirectoryRepoPort } from './services/directory.js';
@@ -40,6 +43,10 @@ export interface AppDeps {
   messages?: MessagesRepoPort;
   coachVerification?: CoachVerificationRepoPort;
   email?: EmailRepoPort;
+  events?: EventsRepoPort;
+  /** Used only to send an event's organiser their outcome; they have no account to notify in-app. */
+  emailSender?: EmailSender;
+  siteUrl?: string;
   webDistDir?: string;
   trustProxyHops?: number;
 }
@@ -115,6 +122,15 @@ export function createApp(deps: AppDeps) {
   if (deps.coachVerification)
     api.use(coachVerificationRouter({ auth: deps.auth, coachVerification: deps.coachVerification }));
   if (deps.email) api.use(emailPreferencesRouter({ auth: deps.auth, email: deps.email }));
+  if (deps.events)
+    api.use(
+      eventsRouter({
+        auth: deps.auth,
+        events: deps.events,
+        emailSender: deps.emailSender,
+        siteUrl: deps.siteUrl,
+      }),
+    );
   api.use(notFound);
   app.use('/api', api);
 

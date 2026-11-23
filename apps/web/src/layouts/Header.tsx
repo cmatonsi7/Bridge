@@ -105,6 +105,13 @@ export function Header() {
           </div>
           <button
             type="button"
+            onClick={go('/events')}
+            aria-current={pathname === '/events' ? 'page' : undefined}
+          >
+            Events
+          </button>
+          <button
+            type="button"
             onClick={go('/about')}
             aria-current={pathname === '/about' ? 'page' : undefined}
           >

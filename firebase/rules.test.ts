@@ -357,7 +357,9 @@ describe('guardians (Phase 2b)', () => {
     });
     const d = dad(true);
     await assertSucceeds(updateDoc(doc(d, 'guardianProfiles/dad'), { displayName: 'Dad B', updatedAt: now }));
-    await assertFails(updateDoc(doc(d, 'guardianProfiles/dad'), { displayName: 'x'.repeat(200), updatedAt: now }));
+    await assertFails(
+      updateDoc(doc(d, 'guardianProfiles/dad'), { displayName: 'x'.repeat(200), updatedAt: now }),
+    );
     await assertFails(updateDoc(doc(d, 'guardianProfiles/dad'), { verified: true, updatedAt: now }));
   });
   it('a parent cannot answer a request from the browser', async () => {
@@ -1614,18 +1616,106 @@ describe('email preferences (Phase 6)', () => {
   });
 
   it('refuses a shape that is not two booleans', async () => {
-    await assertFails(setDoc(doc(as('bob'), 'users/bob/emailPreferences/self'), { activity: 'yes', messages: true }));
-    await assertFails(setDoc(doc(as('bob'), 'users/bob/emailPreferences/self'), { activity: true }));
     await assertFails(
-      setDoc(doc(as('bob'), 'users/bob/emailPreferences/self'), { ...prefs, admin: true }),
+      setDoc(doc(as('bob'), 'users/bob/emailPreferences/self'), { activity: 'yes', messages: true }),
     );
+    await assertFails(setDoc(doc(as('bob'), 'users/bob/emailPreferences/self'), { activity: true }));
+    await assertFails(setDoc(doc(as('bob'), 'users/bob/emailPreferences/self'), { ...prefs, admin: true }));
     // One document per person, not a pile of them.
     await assertFails(setDoc(doc(as('bob'), 'users/bob/emailPreferences/other'), prefs));
   });
 
   it('keeps the send log away from everyone, because it says who is talking to whom', async () => {
     await assertFails(getDoc(doc(as('bob'), 'emailThrottle/bob__t1')));
-    await assertFails(setDoc(doc(as('bob'), 'emailThrottle/bob__t1'), { uid: 'bob', threadId: 't1', at: now }));
+    await assertFails(
+      setDoc(doc(as('bob'), 'emailThrottle/bob__t1'), { uid: 'bob', threadId: 't1', at: now }),
+    );
     await assertFails(getDoc(doc(as('staff', { role: 'admin', admin: true }), 'emailThrottle/bob__t1')));
+  });
+});
+
+describe('community events', () => {
+  const event = (over: Record<string, unknown> = {}) => ({
+    title: 'Milnerton Charity Golf Day',
+    category: 'Golf day',
+    sports: ['Golf'],
+    description: 'An eighteen-hole fourball alliance in aid of the junior development fund.',
+    startDate: '2027-03-14',
+    endDate: null,
+    startTime: '07:30',
+    venue: 'Milnerton Golf Club',
+    city: 'Cape Town',
+    province: 'Western Cape',
+    isFree: false,
+    priceZar: 650,
+    link: 'https://example.org/entries',
+    organiserName: 'Milnerton Golf Club',
+    status: 'pending',
+    declineReason: null,
+    reviewedByUid: null,
+    reviewedAt: null,
+    createdAt: now,
+    updatedAt: now,
+    ...over,
+  });
+  const staff = () => as('staff', { role: 'admin', admin: true });
+
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      await setDoc(doc(db, 'events/live'), event({ status: 'approved' }));
+      await setDoc(doc(db, 'events/waiting'), event());
+      await setDoc(doc(db, 'events/refused'), event({ status: 'declined', declineReason: 'No venue' }));
+      for (const id of ['live', 'waiting', 'refused']) {
+        await setDoc(doc(db, `events/${id}/private/contact`), {
+          submitterName: 'Rodney Daniels',
+          submitterEmail: 'rodney@example.org',
+          submitterPhone: '0215550100',
+          submittedFromHash: 'abc123',
+        });
+      }
+    });
+  });
+
+  it('shows an approved event to anyone, signed in or not', async () => {
+    await assertSucceeds(getDoc(doc(anon(), 'events/live')));
+    await assertSucceeds(getDoc(doc(as('alice', { role: 'athlete' }), 'events/live')));
+  });
+
+  it('hides anything staff have not approved', async () => {
+    // The whole safeguard: nothing an anonymous stranger submits is visible until a person reads it.
+    await assertFails(getDoc(doc(anon(), 'events/waiting')));
+    await assertFails(getDoc(doc(anon(), 'events/refused')));
+    await assertFails(getDoc(doc(as('alice', { role: 'athlete' }), 'events/waiting')));
+    await assertFails(getDoc(doc(as('bob', { role: 'coach' }), 'events/refused')));
+  });
+
+  it('lets staff read every event whatever its status', async () => {
+    await assertSucceeds(getDoc(doc(staff(), 'events/waiting')));
+    await assertSucceeds(getDoc(doc(staff(), 'events/refused')));
+  });
+
+  it('allows a public query for approved events only', async () => {
+    await assertSucceeds(getDocs(query(collection(anon(), 'events'), where('status', '==', 'approved'))));
+    // An unfiltered listing would reach pending submissions, so it must fail.
+    await assertFails(getDocs(query(collection(anon(), 'events'), limit(20))));
+    await assertFails(getDocs(query(collection(anon(), 'events'), where('status', '==', 'pending'))));
+  });
+
+  it('refuses every client write, including from staff and the would-be submitter', async () => {
+    await assertFails(setDoc(doc(anon(), 'events/mine'), event()));
+    await assertFails(setDoc(doc(as('alice', { role: 'athlete' }), 'events/mine'), event()));
+    await assertFails(setDoc(doc(staff(), 'events/mine'), event()));
+    // Approving is a server action: a staff client cannot flip the status directly.
+    await assertFails(updateDoc(doc(staff(), 'events/waiting'), { status: 'approved' }));
+    await assertFails(deleteDoc(doc(staff(), 'events/live')));
+  });
+
+  it('keeps the submitter’s contact details away from everyone but staff', async () => {
+    // These belong to a person with no account who never accepted terms.
+    await assertFails(getDoc(doc(anon(), 'events/live/private/contact')));
+    await assertFails(getDoc(doc(as('alice', { role: 'athlete' }), 'events/live/private/contact')));
+    await assertSucceeds(getDoc(doc(staff(), 'events/live/private/contact')));
+    await assertFails(setDoc(doc(staff(), 'events/live/private/contact'), { submitterEmail: 'x@y.z' }));
   });
 });

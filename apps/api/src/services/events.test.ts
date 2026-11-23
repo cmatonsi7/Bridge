@@ -1,0 +1,247 @@
+import { describe, expect, it, vi } from 'vitest';
+import { ZodError } from 'zod';
+import type { EmailSender, EventContactDoc, EventDoc, OutgoingEmail } from '@sportbridge/shared';
+import { HttpError } from '../middleware/errors.js';
+import {
+  HONEYPOT_FIELD,
+  HoneypotError,
+  MAX_SUBMISSIONS_PER_EMAIL_PER_DAY,
+  reviewEvent,
+  submitEvent,
+  type EventsRepoPort,
+  type StoredEvent,
+} from './events.js';
+
+const submission = (over: Record<string, unknown> = {}) => ({
+  title: 'Milnerton Charity Golf Day',
+  category: 'Golf day',
+  sports: ['Golf'],
+  description: 'An eighteen-hole fourball alliance in aid of the junior development fund.',
+  startDate: '2027-03-14',
+  endDate: '',
+  startTime: '07:30',
+  venue: 'Milnerton Golf Club',
+  city: 'Cape Town',
+  province: 'Western Cape',
+  isFree: false,
+  priceZar: 650,
+  link: 'https://example.org/entries',
+  organiserName: 'Milnerton Golf Club',
+  submitterName: 'Rodney Daniels',
+  submitterEmail: 'rodney@example.org',
+  submitterPhone: '0215550100',
+  consent: true,
+  ...over,
+});
+
+function fakeRepo(over: Partial<EventsRepoPort> = {}) {
+  const events = new Map<string, StoredEvent>();
+  const contacts = new Map<string, EventContactDoc>();
+  const decisions: unknown[] = [];
+  let n = 0;
+  const repo: EventsRepoPort = {
+    async create(event, contact, fromHash) {
+      const id = `evt${++n}`;
+      events.set(id, { id, event });
+      contacts.set(id, { ...contact, submittedFromHash: fromHash });
+      return id;
+    },
+    async get(id) {
+      return events.get(id) ?? null;
+    },
+    async getContact(id) {
+      return contacts.get(id) ?? null;
+    },
+    async setStatus(id, patch) {
+      const cur = events.get(id);
+      if (cur) events.set(id, { id, event: { ...cur.event, ...patch } });
+    },
+    async countRecentFromEmail() {
+      return 0;
+    },
+    async logDecision(entry) {
+      decisions.push(entry);
+    },
+    ...over,
+  };
+  return { repo, events, contacts, decisions };
+}
+
+const admin = { uid: 'staff1', admin: true };
+
+describe('submitEvent', () => {
+  it('stores a valid submission as pending', async () => {
+    const { repo, events } = fakeRepo();
+    const { id } = await submitEvent(repo, submission());
+    expect(events.get(id)!.event.status).toBe('pending');
+    expect(events.get(id)!.event.title).toBe('Milnerton Charity Golf Day');
+  });
+
+  it('ignores a status the submitter tries to set', async () => {
+    const { repo, events } = fakeRepo();
+    const { id } = await submitEvent(repo, submission({ status: 'approved', reviewedByUid: 'someone' }));
+    expect(events.get(id)!.event.status).toBe('pending');
+    expect(events.get(id)!.event.reviewedByUid).toBeNull();
+  });
+
+  it('keeps contact details out of the public document', async () => {
+    const { repo, events, contacts } = fakeRepo();
+    const { id } = await submitEvent(repo, submission(), { fromHash: 'abc123' });
+    expect(JSON.stringify(events.get(id)!.event)).not.toContain('rodney@example.org');
+    expect(contacts.get(id)!.submitterEmail).toBe('rodney@example.org');
+    expect(contacts.get(id)!.submittedFromHash).toBe('abc123');
+  });
+
+  it('rejects an invalid submission with per-field messages', async () => {
+    const { repo } = fakeRepo();
+    await expect(submitEvent(repo, submission({ title: '', description: 'short' }))).rejects.toBeInstanceOf(
+      ZodError,
+    );
+  });
+
+  it('refuses a link that is not http(s)', async () => {
+    const { repo } = fakeRepo();
+    await expect(submitEvent(repo, submission({ link: 'javascript:alert(1)' }))).rejects.toBeInstanceOf(
+      ZodError,
+    );
+  });
+
+  it('throws HoneypotError when the hidden field is filled, and stores nothing', async () => {
+    const { repo, events } = fakeRepo();
+    await expect(
+      submitEvent(repo, { ...submission(), [HONEYPOT_FIELD]: 'http://spam.example' }),
+    ).rejects.toBeInstanceOf(HoneypotError);
+    expect(events.size).toBe(0);
+  });
+
+  it('stops one address flooding the queue', async () => {
+    const { repo } = fakeRepo({
+      async countRecentFromEmail() {
+        return MAX_SUBMISSIONS_PER_EMAIL_PER_DAY;
+      },
+    });
+    await expect(submitEvent(repo, submission())).rejects.toMatchObject({ status: 429 });
+  });
+
+  it('counts only the last day against that limit', async () => {
+    const since: string[] = [];
+    const { repo } = fakeRepo({
+      async countRecentFromEmail(_email, sinceIso) {
+        since.push(sinceIso);
+        return 0;
+      },
+    });
+    const now = new Date('2026-11-22T20:00:00.000Z');
+    await submitEvent(repo, submission(), { now });
+    expect(since[0]).toBe('2026-11-21T20:00:00.000Z');
+  });
+});
+
+describe('reviewEvent', () => {
+  const seed = async () => {
+    const f = fakeRepo();
+    const { id } = await submitEvent(f.repo, submission());
+    return { ...f, id };
+  };
+
+  it('refuses anybody who is not staff', async () => {
+    const { repo, id } = await seed();
+    await expect(
+      reviewEvent(repo, { uid: 'u1', admin: false }, id, { decision: 'approved' }),
+    ).rejects.toMatchObject({ status: 403 });
+  });
+
+  it('approves, records the reviewer, and logs the decision', async () => {
+    const { repo, events, decisions, id } = await seed();
+    await reviewEvent(repo, admin, id, { decision: 'approved' });
+    const e = events.get(id)!.event as EventDoc;
+    expect(e.status).toBe('approved');
+    expect(e.reviewedByUid).toBe('staff1');
+    expect(e.reviewedAt).toBeTruthy();
+    expect(e.declineReason).toBeNull();
+    expect(decisions).toHaveLength(1);
+    expect(decisions[0]).toMatchObject({ decision: 'approved', byUid: 'staff1', eventId: id });
+  });
+
+  it('requires a reason to decline, and keeps it off the public document only as text', async () => {
+    const { repo, events, id } = await seed();
+    await expect(reviewEvent(repo, admin, id, { decision: 'declined' })).rejects.toMatchObject({
+      status: 422,
+    });
+    expect(events.get(id)!.event.status).toBe('pending');
+    await reviewEvent(repo, admin, id, { decision: 'declined', reason: 'No venue address given' });
+    expect(events.get(id)!.event.status).toBe('declined');
+    expect(events.get(id)!.event.declineReason).toBe('No venue address given');
+  });
+
+  it('will not review the same event twice', async () => {
+    const { repo, id } = await seed();
+    await reviewEvent(repo, admin, id, { decision: 'approved' });
+    await expect(reviewEvent(repo, admin, id, { decision: 'declined', reason: 'x' })).rejects.toMatchObject({
+      status: 409,
+    });
+  });
+
+  it('404s on an unknown event', async () => {
+    const { repo } = await seed();
+    await expect(reviewEvent(repo, admin, 'nope', { decision: 'approved' })).rejects.toBeInstanceOf(
+      HttpError,
+    );
+  });
+
+  it('rejects a decision that is neither approve nor decline', async () => {
+    const { repo, id } = await seed();
+    await expect(reviewEvent(repo, admin, id, { decision: 'deleted' as never })).rejects.toMatchObject({
+      status: 400,
+    });
+  });
+
+  it('emails the submitter on approval', async () => {
+    const { repo, id } = await seed();
+    const sent: OutgoingEmail[] = [];
+    const sender: EmailSender = {
+      async send(email) {
+        sent.push(email);
+      },
+    };
+    await reviewEvent(repo, admin, id, { decision: 'approved' }, { sender, siteUrl: 'https://sb.test/' });
+    await vi.waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]!.to).toBe('rodney@example.org');
+    expect(sent[0]!.subject).toMatch(/live/i);
+    expect(sent[0]!.text).toContain('https://sb.test/events');
+  });
+
+  it('emails the reason on decline', async () => {
+    const { repo, id } = await seed();
+    const sent: OutgoingEmail[] = [];
+    await reviewEvent(
+      repo,
+      admin,
+      id,
+      { decision: 'declined', reason: 'The venue address is missing' },
+      {
+        sender: {
+          async send(email) {
+            sent.push(email);
+          },
+        },
+        siteUrl: 'https://sb.test',
+      },
+    );
+    await vi.waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]!.text).toContain('The venue address is missing');
+  });
+
+  it('still records the decision when the email fails', async () => {
+    const { repo, events, id } = await seed();
+    const sender: EmailSender = {
+      async send() {
+        throw new Error('Resend is down');
+      },
+    };
+    await expect(reviewEvent(repo, admin, id, { decision: 'approved' }, { sender })).resolves.toEqual({
+      ok: true,
+    });
+    expect(events.get(id)!.event.status).toBe('approved');
+  });
+});

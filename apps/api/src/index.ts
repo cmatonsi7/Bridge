@@ -17,6 +17,7 @@ import { firestoreMessagesRepo } from './services/firebaseMessagesRepo.js';
 import { firestoreCoachVerificationRepo } from './services/firebaseCoachVerificationRepo.js';
 import { getStorage } from 'firebase-admin/storage';
 import { firestoreEmailRepo } from './services/firebaseEmailRepo.js';
+import { firestoreEventsRepo } from './services/firebaseEventsRepo.js';
 import { deliverEmails } from './services/email.js';
 import { senderFromEnv } from './services/emailSenders.js';
 import { setNotificationDispatcher } from './services/notifier.js';
@@ -41,11 +42,10 @@ const emailRepo = firestoreEmailRepo(getFirestore(firebaseApp));
  * Email is wired here, once, and reached from the repositories through the notifier. Without a provider
  * configured this logs instead of sending, which is the state the platform ships in today.
  */
+const appUrl = process.env.APP_URL ?? 'https://bridge-ekz6.onrender.com';
+
 setNotificationDispatcher((outbox) => {
-  void deliverEmails(
-    { repo: emailRepo, sender: senderFromEnv(), appUrl: process.env.APP_URL ?? 'https://bridge-ekz6.onrender.com' },
-    outbox,
-  );
+  void deliverEmails({ repo: emailRepo, sender: senderFromEnv(), appUrl }, outbox);
 });
 
 const app = createApp({
@@ -60,10 +60,12 @@ const app = createApp({
   membership: firestoreMembershipRepo(getFirestore(firebaseApp)),
   messages: messagesRepo,
   email: emailRepo,
-  coachVerification: firestoreCoachVerificationRepo(
-    getFirestore(firebaseApp),
-    getStorage(firebaseApp),
-  ),
+  events: firestoreEventsRepo(getFirestore(firebaseApp)),
+  // An event organiser has no account, so their approval or decline cannot go through the
+  // notification pipeline; it is sent straight to the address they gave on the form.
+  emailSender: senderFromEnv(),
+  siteUrl: appUrl,
+  coachVerification: firestoreCoachVerificationRepo(getFirestore(firebaseApp), getStorage(firebaseApp)),
   webDistDir,
   trustProxyHops: env.TRUST_PROXY_HOPS,
 });

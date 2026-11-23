@@ -8,6 +8,7 @@ const AdminImport = lazy(() => import('./AdminImport'));
 const AdminVerification = lazy(() => import('./AdminVerification'));
 const AdminCoachVerification = lazy(() => import('./AdminCoachVerification'));
 const AdminSponsorship = lazy(() => import('./AdminSponsorship'));
+const AdminEvents = lazy(() => import('./AdminEvents'));
 const AdminActivity = lazy(() => import('./AdminActivity'));
 
 /** Sections appear here only once they exist, so staff never open a tab that leads nowhere. */
@@ -18,6 +19,7 @@ const TABS = [
   { key: 'verification', label: 'Verification' },
   { key: 'coaches', label: 'Coach credentials' },
   { key: 'sponsorship', label: 'Sponsorship' },
+  { key: 'events', label: 'Events' },
   { key: 'activity', label: 'Activity log' },
 ] as const;
 type TabKey = (typeof TABS)[number]['key'];
@@ -67,6 +69,7 @@ export default function AdminDashboard() {
         {tab === 'verification' && <AdminVerification />}
         {tab === 'coaches' && <AdminCoachVerification />}
         {tab === 'sponsorship' && <AdminSponsorship />}
+        {tab === 'events' && <AdminEvents />}
         {tab === 'activity' && <AdminActivity />}
       </Suspense>
     </section>

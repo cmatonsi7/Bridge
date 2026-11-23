@@ -444,6 +444,23 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // ---- Community events: submitted by anyone, published only once staff approve. ----
+    // Writes are server-only (POST /api/events). That is deliberate: the submitter has no account,
+    // so there is no uid to scope a client write to, and an open client write would be an open door.
+    match /events/{eventId} {
+      // Approved events are public (the events page shows them signed out). Pending and declined
+      // ones are staff-only: nothing an anonymous stranger sends is visible until a person has read it.
+      allow read: if resource.data.status == 'approved' || isAdmin();
+      allow write: if false;
+
+      // The submitter's name, email and phone. A non-user's contact details never reach the public
+      // site, so they live here rather than on the event itself.
+      match /private/{docId} {
+        allow read: if isAdmin();
+        allow write: if false;
+      }
+    }
+
     // ---- Audit log: append-only from the server, readable by admins. ----
     match /auditLogs/{id} {
       allow read: if isAdmin();

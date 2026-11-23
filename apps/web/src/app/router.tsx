@@ -41,6 +41,7 @@ const router = createBrowserRouter([
         path: '/features/organisations',
         element: page(() => import('../pages/public/FeatureOrganisationsPage')),
       },
+      { path: '/events', element: page(() => import('../pages/public/EventsPage')) },
       { path: '/about', element: page(() => import('../pages/public/AboutPage')) },
       { path: '/opportunities', element: page(() => import('../pages/public/OpportunitiesPage')) },
       { path: '/programmes', element: page(() => import('../pages/public/ProgrammesPage')) },

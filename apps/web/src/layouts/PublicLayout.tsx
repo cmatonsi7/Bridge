@@ -14,6 +14,7 @@ const TITLES: Record<string, string> = {
   '/features/talent-discovery': 'For parents and guardians',
   '/features/organisations': 'For organisations',
   '/about': 'About',
+  '/events': 'Events, competitions and experiences',
   '/opportunities': 'Opportunities',
   '/programmes': 'Holiday programmes',
   '/resources': 'Resources',
