@@ -85,35 +85,56 @@ const optionalUrl = z
  * about what a valid submission is; the server validates again regardless, because the browser is not
  * a place where rules are enforced.
  */
-export const eventSubmissionSchema = z
-  .object({
-    title: z.string().trim().min(3, 'Add the event name').max(120),
-    category: z.enum(EVENT_CATEGORIES, { errorMap: () => ({ message: 'Choose a category' }) }),
-    sports: z
-      .array(z.enum(SPORTS))
-      .min(1, 'Choose at least one sport')
-      .max(5, 'Choose up to 5 sports')
-      .refine((a) => new Set(a).size === a.length, 'Duplicate sport'),
-    description: z
-      .string()
-      .trim()
-      .min(20, 'Describe the event in at least 20 characters')
-      .max(2000, 'Keep the description under 2000 characters'),
-    startDate: date('start date'),
-    endDate: optionalDate('end date'),
-    startTime: optionalTime,
-    venue: z.string().trim().min(2, 'Add the venue').max(120),
-    city: z.string().trim().min(2, 'Add a city or town').max(60),
-    province: z.enum(PROVINCES, { errorMap: () => ({ message: 'Choose a province' }) }),
-    isFree: z.boolean(),
-    priceZar: z
-      .number({ invalid_type_error: 'Enter a price' })
-      .int('Whole rands only')
-      .min(1, 'Enter a price above R0')
-      .max(1_000_000)
-      .nullable(),
-    link: optionalUrl,
-    organiserName: z.string().trim().min(2, 'Who is organising this?').max(120),
+/** The event itself, as both a submitter and an editor describe it. */
+const eventFields = z.object({
+  title: z.string().trim().min(3, 'Add the event name').max(120),
+  category: z.enum(EVENT_CATEGORIES, { errorMap: () => ({ message: 'Choose a category' }) }),
+  sports: z
+    .array(z.enum(SPORTS))
+    .min(1, 'Choose at least one sport')
+    .max(5, 'Choose up to 5 sports')
+    .refine((a) => new Set(a).size === a.length, 'Duplicate sport'),
+  description: z
+    .string()
+    .trim()
+    .min(20, 'Describe the event in at least 20 characters')
+    .max(2000, 'Keep the description under 2000 characters'),
+  startDate: date('start date'),
+  endDate: optionalDate('end date'),
+  startTime: optionalTime,
+  venue: z.string().trim().min(2, 'Add the venue').max(120),
+  city: z.string().trim().min(2, 'Add a city or town').max(60),
+  province: z.enum(PROVINCES, { errorMap: () => ({ message: 'Choose a province' }) }),
+  isFree: z.boolean(),
+  priceZar: z
+    .number({ invalid_type_error: 'Enter a price' })
+    .int('Whole rands only')
+    .min(1, 'Enter a price above R0')
+    .max(1_000_000)
+    .nullable(),
+  link: optionalUrl,
+  organiserName: z.string().trim().min(2, 'Who is organising this?').max(120),
+});
+
+/** Rules that hold however the event arrives: by the public form or by a staff edit. */
+const withEventRules = <T extends z.ZodTypeAny>(schema: T) =>
+  schema
+    .refine((e: z.infer<T>) => e.endDate === null || e.endDate >= e.startDate, {
+      message: 'The end date cannot be before the start date',
+      path: ['endDate'],
+    })
+    .refine((e: z.infer<T>) => e.isFree || e.priceZar !== null, {
+      message: 'Enter a price, or mark the event free',
+      path: ['priceZar'],
+    });
+
+/**
+ * What the public form asks for. Shared by the browser and the server, so the two can never disagree
+ * about what a valid submission is; the server validates again regardless, because the browser is not
+ * a place where rules are enforced.
+ */
+export const eventSubmissionSchema = withEventRules(
+  eventFields.extend({
     /** Staff-only from here down. */
     submitterName: z.string().trim().min(2, 'Add your name').max(80),
     submitterEmail: z.string().trim().toLowerCase().email('Enter a valid email address').max(160),
@@ -127,17 +148,19 @@ export const eventSubmissionSchema = z
     consent: z.literal(true, {
       errorMap: () => ({ message: 'Please confirm you agree before sending' }),
     }),
-  })
-  .refine((e) => e.endDate === null || e.endDate >= e.startDate, {
-    message: 'The end date cannot be before the start date',
-    path: ['endDate'],
-  })
-  .refine((e) => e.isFree || e.priceZar !== null, {
-    message: 'Enter a price, or mark the event free',
-    path: ['priceZar'],
-  });
+  }),
+);
 
 export type EventSubmissionInput = z.infer<typeof eventSubmissionSchema>;
+
+/**
+ * What staff may change after an event has been sent in: the same public fields, and nothing about
+ * the person who sent it. An editor fixes a venue name or trims a description; rewriting who
+ * submitted it, or what they consented to, is not an edit.
+ */
+export const eventEditSchema = withEventRules(eventFields);
+
+export type EventEditInput = z.infer<typeof eventEditSchema>;
 
 /** The public half: what anybody can read once staff have approved it. */
 export interface EventDoc {

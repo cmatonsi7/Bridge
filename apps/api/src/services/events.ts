@@ -1,4 +1,5 @@
 import {
+  eventEditSchema,
   eventSubmissionSchema,
   renderEmail,
   splitSubmission,
@@ -40,10 +41,13 @@ export interface EventsRepoPort {
   ): Promise<void>;
   /** How many submissions this email address has made since `sinceIso`. */
   countRecentFromEmail(email: string, sinceIso: string): Promise<number>;
+  update(id: string, patch: Partial<EventDoc>): Promise<void>;
+  /** Removes the event and the submitter's contact record together. */
+  remove(id: string): Promise<void>;
   logDecision(entry: {
     eventId: string;
     title: string;
-    decision: 'approved' | 'declined';
+    decision: 'approved' | 'declined' | 'edited' | 'deleted';
     byUid: string;
     at: string;
     reason: string | null;
@@ -215,4 +219,103 @@ async function notifySubmitter(
     text,
     html,
   });
+}
+
+/** Staff correct an event: a wrong venue, a typo, a description that needs trimming. */
+export async function editEvent(
+  repo: EventsRepoPort,
+  caller: EventsCaller,
+  id: string,
+  body: unknown,
+  now = new Date(),
+): Promise<{ ok: true }> {
+  if (!caller.admin) throw new HttpError(403, 'FORBIDDEN', 'You do not have access to this action');
+  const parsed = eventEditSchema.safeParse(body);
+  if (!parsed.success) throw parsed.error;
+
+  const stored = await repo.get(id);
+  if (!stored) throw new HttpError(404, 'EVENT_NOT_FOUND', 'That event no longer exists');
+
+  const at = now.toISOString();
+  const edit = parsed.data;
+  await repo.update(id, {
+    ...edit,
+    // A free event carries no price, whatever was in the form when it was ticked.
+    priceZar: edit.isFree ? null : edit.priceZar,
+    updatedAt: at,
+  });
+  await repo.logDecision({
+    eventId: id,
+    title: edit.title,
+    decision: 'edited',
+    byUid: caller.uid,
+    at,
+    reason: null,
+  });
+  return { ok: true };
+}
+
+/**
+ * Staff remove an event for good.
+ *
+ * This is the only way to take a published event off the site, so it is deliberately plain: the event
+ * and the submitter's contact record go together, and the organiser is told when a reason is given.
+ * Spam gets removed without a reason and without an email, because a spammer does not need a reply.
+ */
+export async function deleteEvent(
+  repo: EventsRepoPort,
+  caller: EventsCaller,
+  id: string,
+  input: { reason?: string | null } = {},
+  deps: ReviewDeps = {},
+  now = new Date(),
+): Promise<{ ok: true }> {
+  if (!caller.admin) throw new HttpError(403, 'FORBIDDEN', 'You do not have access to this action');
+  const stored = await repo.get(id);
+  if (!stored) throw new HttpError(404, 'EVENT_NOT_FOUND', 'That event no longer exists');
+
+  const reason = (input.reason ?? '').trim().slice(0, 500) || null;
+  // Read the contact before the delete, or there is nothing left to write to.
+  const contact = reason ? await repo.getContact(id).catch(() => null) : null;
+
+  await repo.remove(id);
+  await repo.logDecision({
+    eventId: id,
+    title: stored.event.title,
+    decision: 'deleted',
+    byUid: caller.uid,
+    at: now.toISOString(),
+    reason,
+  });
+
+  if (reason && contact?.submitterEmail && deps.sender) {
+    void sendRemovalEmail(
+      deps,
+      contact.submitterName,
+      contact.submitterEmail,
+      stored.event.title,
+      reason,
+    ).catch(() => undefined);
+  }
+  return { ok: true };
+}
+
+async function sendRemovalEmail(
+  deps: ReviewDeps,
+  toName: string,
+  to: string,
+  title: string,
+  reason: string,
+): Promise<void> {
+  const site = (deps.siteUrl ?? '').replace(/\/$/, '');
+  const { text, html } = renderEmail({
+    toName,
+    title: 'Your event has been removed from SportBridge',
+    body: `We have taken \u201c${title}\u201d off the SportBridge events page. ${reason}`,
+    actionLabel: 'Submit an event',
+    actionUrl: `${site}/events`,
+    footerNote:
+      'You are receiving this because you submitted an event to SportBridge. We no longer hold your contact details for it.',
+  });
+  await deps.sender!.send({ to, toName, subject: 'Your SportBridge event has been removed', text, html });
 }

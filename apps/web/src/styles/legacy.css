@@ -1458,6 +1458,17 @@ h3 .icon, .role-body h3 .icon, .why-card h3 .icon { width: 1.05em; height: 1.05e
   .sb-sport-showcase-card img { height: 150px; }
   .sb-extra-sport-card img { height: 125px; }
 }
-/* The three cards introducing the events page read as a set, so they are centred as one. */
-.events-intro .why-card { text-align: center; }
-.events-intro .why-card p { text-wrap: pretty; }
+/*
+ * The three cards introducing the events page.
+ *
+ * .feature-grid is a four-column grid, built for pages that have four cards. With three, the fourth
+ * column stays empty and the set sits left of centre with a gap beside it. Laying these out by how
+ * many will fit, inside a width that holds three comfortably, centres the group and still collapses
+ * to two and then one on narrower screens without having to restate the breakpoints.
+ */
+.feature-grid.events-intro {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  max-width: 1040px;
+  margin-inline: auto;
+  justify-content: center;
+}

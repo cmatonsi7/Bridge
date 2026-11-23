@@ -10,12 +10,18 @@ const LOAD_ERROR = 'We couldn’t load events. Check your connection and refresh
 /** Safety cap; filtering happens on the device, as it does for listings. */
 const MAX_EVENTS = 200;
 
-function useEventQuery(status: 'approved' | 'pending'): Loadable<EventWithId[]> {
+function useEventQuery(status: 'approved' | 'pending' | 'all'): Loadable<EventWithId[]> {
   const [state, setState] = useState<Loadable<EventWithId[]>>({ status: 'loading' });
   useEffect(() => {
     let q;
     try {
-      q = query(collection(requireDb(), EVENTS), where('status', '==', status), limit(MAX_EVENTS));
+      const events = collection(requireDb(), EVENTS);
+      // Staff read every status; everybody else is held to approved by the rules, so an unfiltered
+      // query from a member would be refused rather than quietly returning less.
+      q =
+        status === 'all'
+          ? query(events, limit(MAX_EVENTS))
+          : query(events, where('status', '==', status), limit(MAX_EVENTS));
     } catch {
       setState({ status: 'error', message: LOAD_ERROR });
       return;
@@ -39,8 +45,9 @@ function useEventQuery(status: 'approved' | 'pending'): Loadable<EventWithId[]> 
  */
 export const useApprovedEvents = () => useEventQuery('approved');
 
-/** Staff only — the rules refuse this query for everybody else. */
+/** Staff only — the rules refuse these queries for everybody else. */
 export const usePendingEvents = () => useEventQuery('pending');
+export const useAllEvents = () => useEventQuery('all');
 
 /** Sends a submission from someone who may well have no account. */
 export const submitEvent = (payload: Record<string, unknown>) =>
@@ -48,3 +55,10 @@ export const submitEvent = (payload: Record<string, unknown>) =>
 
 export const reviewEvent = (id: string, decision: 'approved' | 'declined', reason?: string) =>
   apiFetch<{ ok: true }>(`/events/${id}/review`, { method: 'POST', json: { decision, reason } });
+
+export const editEvent = (id: string, patch: Record<string, unknown>) =>
+  apiFetch<{ ok: true }>(`/events/${id}`, { method: 'PATCH', json: patch });
+
+/** Permanent. A reason, when given, is emailed to the organiser. */
+export const deleteEvent = (id: string, reason?: string) =>
+  apiFetch<{ ok: true }>(`/events/${id}`, { method: 'DELETE', json: { reason } });

@@ -4,6 +4,8 @@ import type { EmailSender, EventContactDoc, EventDoc, OutgoingEmail } from '@spo
 import { HttpError } from '../middleware/errors.js';
 import {
   HONEYPOT_FIELD,
+  deleteEvent,
+  editEvent,
   HoneypotError,
   MAX_SUBMISSIONS_PER_EMAIL_PER_DAY,
   reviewEvent,
@@ -55,6 +57,14 @@ function fakeRepo(over: Partial<EventsRepoPort> = {}) {
     async setStatus(id, patch) {
       const cur = events.get(id);
       if (cur) events.set(id, { id, event: { ...cur.event, ...patch } });
+    },
+    async update(id, patch) {
+      const cur = events.get(id);
+      if (cur) events.set(id, { id, event: { ...cur.event, ...patch } });
+    },
+    async remove(id) {
+      events.delete(id);
+      contacts.delete(id);
     },
     async countRecentFromEmail() {
       return 0;
@@ -266,5 +276,125 @@ describe('the per-address cap never breaks submission', () => {
       },
     });
     await expect(submitEvent(repo, submission())).rejects.toMatchObject({ status: 429 });
+  });
+});
+
+describe('editEvent', () => {
+  const seed = async () => {
+    const f = fakeRepo();
+    const { id } = await submitEvent(f.repo, submission());
+    return { ...f, id };
+  };
+  const edit = (over: Record<string, unknown> = {}) => {
+    const { submitterName, submitterEmail, submitterPhone, consent, ...rest } = submission();
+    return { ...rest, ...over };
+  };
+
+  it('refuses anybody who is not staff', async () => {
+    const { repo, id } = await seed();
+    await expect(editEvent(repo, { uid: 'u1', admin: false }, id, edit())).rejects.toMatchObject({
+      status: 403,
+    });
+  });
+
+  it('saves a corrected venue and logs the edit', async () => {
+    const { repo, events, decisions, id } = await seed();
+    await editEvent(repo, admin, id, edit({ venue: 'Atlantic Beach Golf Club' }));
+    expect(events.get(id)!.event.venue).toBe('Atlantic Beach Golf Club');
+    expect(decisions[0]).toMatchObject({ decision: 'edited', byUid: 'staff1' });
+  });
+
+  it('cannot be used to publish an event or rewrite who sent it', async () => {
+    const { repo, events, contacts, id } = await seed();
+    await editEvent(repo, admin, id, edit({ status: 'approved', submitterEmail: 'someone@else.test' }));
+    expect(events.get(id)!.event.status).toBe('pending');
+    expect(contacts.get(id)!.submitterEmail).toBe('rodney@example.org');
+  });
+
+  it('rejects an invalid edit', async () => {
+    const { repo, events, id } = await seed();
+    const before = events.get(id)!.event.title;
+    await expect(editEvent(repo, admin, id, edit({ title: '' }))).rejects.toBeInstanceOf(ZodError);
+    expect(events.get(id)!.event.title).toBe(before);
+  });
+
+  it('drops the price when an event is made free', async () => {
+    const { repo, events, id } = await seed();
+    await editEvent(repo, admin, id, edit({ isFree: true, priceZar: 650 }));
+    expect(events.get(id)!.event.priceZar).toBeNull();
+  });
+
+  it('404s on an unknown event', async () => {
+    const { repo } = await seed();
+    await expect(editEvent(repo, admin, 'nope', edit())).rejects.toMatchObject({ status: 404 });
+  });
+});
+
+describe('deleteEvent', () => {
+  const seed = async () => {
+    const f = fakeRepo();
+    const { id } = await submitEvent(f.repo, submission());
+    return { ...f, id };
+  };
+
+  it('refuses anybody who is not staff', async () => {
+    const { repo, events, id } = await seed();
+    await expect(deleteEvent(repo, { uid: 'u1', admin: false }, id)).rejects.toMatchObject({ status: 403 });
+    expect(events.has(id)).toBe(true);
+  });
+
+  it('removes the event and the contact record together', async () => {
+    const { repo, events, contacts, decisions, id } = await seed();
+    await deleteEvent(repo, admin, id);
+    expect(events.has(id)).toBe(false);
+    expect(contacts.has(id)).toBe(false);
+    expect(decisions[0]).toMatchObject({ decision: 'deleted', byUid: 'staff1' });
+  });
+
+  it('emails the organiser when a reason is given', async () => {
+    const { repo, id } = await seed();
+    const sent: OutgoingEmail[] = [];
+    await deleteEvent(
+      repo,
+      admin,
+      id,
+      { reason: 'The venue asked us to take it down' },
+      {
+        sender: {
+          async send(e) {
+            sent.push(e);
+          },
+        },
+        siteUrl: 'https://sb.test',
+      },
+    );
+    await vi.waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]!.to).toBe('rodney@example.org');
+    expect(sent[0]!.text).toContain('The venue asked us to take it down');
+  });
+
+  it('says nothing to a spammer when no reason is given', async () => {
+    const { repo, id } = await seed();
+    const sent: OutgoingEmail[] = [];
+    await deleteEvent(
+      repo,
+      admin,
+      id,
+      {},
+      {
+        sender: {
+          async send(e) {
+            sent.push(e);
+          },
+        },
+      },
+    );
+    await new Promise((r) => setTimeout(r, 20));
+    expect(sent).toHaveLength(0);
+  });
+
+  it('404s on an unknown event', async () => {
+    const { repo } = await seed();
+    await expect(deleteEvent(repo, admin, 'nope')).rejects.toMatchObject({ status: 404 });
   });
 });

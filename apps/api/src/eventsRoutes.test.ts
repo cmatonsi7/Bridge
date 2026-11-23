@@ -66,6 +66,14 @@ function harness() {
       const cur = stored.get(id);
       if (cur) stored.set(id, { id, event: { ...cur.event, ...patch } });
     },
+    async update(id, patch) {
+      const cur = stored.get(id);
+      if (cur) stored.set(id, { id, event: { ...cur.event, ...patch } });
+    },
+    async remove(id) {
+      stored.delete(id);
+      contacts.delete(id);
+    },
     async countRecentFromEmail() {
       return 0;
     },
@@ -202,5 +210,58 @@ describe('POST /api/events/:id/review', () => {
       .set('Authorization', 'Bearer staff')
       .send({ decision: 'approved' });
     expect([400, 404]).toContain(res.status);
+  });
+});
+
+describe('PATCH and DELETE /api/events/:id', () => {
+  const submit = async (app: ReturnType<typeof harness>['app']) =>
+    (await request(app).post('/api/events').send(body())).body.id as string;
+  const edit = () => {
+    const { submitterName, submitterEmail, submitterPhone, consent, ...rest } = body();
+    return rest;
+  };
+
+  it('turns away an anonymous editor and an ordinary member', async () => {
+    const { app, stored } = harness();
+    const id = await submit(app);
+    expect((await request(app).patch(`/api/events/${id}`).send(edit())).status).toBe(401);
+    expect(
+      (await request(app).patch(`/api/events/${id}`).set('Authorization', 'Bearer member').send(edit()))
+        .status,
+    ).toBe(403);
+    expect(stored.get(id)!.event.title).toBe('Milnerton Charity Golf Day');
+  });
+
+  it('lets staff correct a detail', async () => {
+    const { app, stored } = harness();
+    const id = await submit(app);
+    const res = await request(app)
+      .patch(`/api/events/${id}`)
+      .set('Authorization', 'Bearer staff')
+      .send({ ...edit(), venue: 'Atlantic Beach Golf Club' });
+    expect(res.status).toBe(200);
+    expect(stored.get(id)!.event.venue).toBe('Atlantic Beach Golf Club');
+  });
+
+  it('turns away an anonymous deleter and an ordinary member', async () => {
+    const { app, stored } = harness();
+    const id = await submit(app);
+    expect((await request(app).delete(`/api/events/${id}`).send({})).status).toBe(401);
+    expect(
+      (await request(app).delete(`/api/events/${id}`).set('Authorization', 'Bearer member').send({})).status,
+    ).toBe(403);
+    expect(stored.has(id)).toBe(true);
+  });
+
+  it('lets staff delete, taking the contact record with it', async () => {
+    const { app, stored, contacts } = harness();
+    const id = await submit(app);
+    const res = await request(app)
+      .delete(`/api/events/${id}`)
+      .set('Authorization', 'Bearer staff')
+      .send({ reason: 'Duplicate of another listing' });
+    expect(res.status).toBe(200);
+    expect(stored.has(id)).toBe(false);
+    expect(contacts.has(id)).toBe(false);
   });
 });

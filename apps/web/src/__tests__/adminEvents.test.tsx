@@ -10,12 +10,25 @@ const state = {
     message?: string;
   },
   reviews: [] as { id: string; decision: string; reason?: string }[],
+  edits: [] as { id: string; patch: Record<string, unknown> }[],
+  deletes: [] as { id: string; reason?: string }[],
   reject: null as Error | null,
 };
 
 vi.mock('../features/events/eventsService', () => ({
   useApprovedEvents: () => state.pending,
   usePendingEvents: () => state.pending,
+  useAllEvents: () => state.pending,
+  editEvent: async (id: string, patch: Record<string, unknown>) => {
+    if (state.reject) throw state.reject;
+    state.edits.push({ id, patch });
+    return { ok: true as const };
+  },
+  deleteEvent: async (id: string, reason?: string) => {
+    if (state.reject) throw state.reject;
+    state.deletes.push({ id, reason });
+    return { ok: true as const };
+  },
   submitEvent: async () => ({ id: 'e1', status: 'pending' as const }),
   reviewEvent: async (id: string, decision: 'approved' | 'declined', reason?: string) => {
     if (state.reject) throw state.reject;
@@ -54,6 +67,8 @@ const event = (over: Partial<EventWithId> = {}): EventWithId => ({
 beforeEach(() => {
   state.pending = { status: 'ready', data: [] };
   state.reviews = [];
+  state.edits = [];
+  state.deletes = [];
   state.reject = null;
 });
 
@@ -153,5 +168,98 @@ describe('admin events queue', () => {
     state.pending = { status: 'ready', data: [event()] };
     const { container } = render(<AdminEvents />);
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+
+describe('editing and deleting', () => {
+  const published = () => event({ status: 'approved' });
+
+  it('lets staff open an edit form and save a correction', async () => {
+    state.pending = { status: 'ready', data: [event()] };
+    render(<AdminEvents />);
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    fireEvent.change(screen.getByLabelText('Venue'), { target: { value: 'Atlantic Beach Golf Club' } });
+    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    await waitFor(() => expect(state.edits).toHaveLength(1));
+    expect(state.edits[0]!.patch).toMatchObject({ venue: 'Atlantic Beach Golf Club' });
+  });
+
+  it('refuses to save an edit that is not valid', async () => {
+    state.pending = { status: 'ready', data: [event()] };
+    render(<AdminEvents />);
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    fireEvent.change(screen.getByLabelText('Event name'), { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    expect(await screen.findByText(/check the highlighted fields/i)).toBeTruthy();
+    expect(state.edits).toHaveLength(0);
+  });
+
+  it('abandons an edit on cancel', () => {
+    state.pending = { status: 'ready', data: [event()] };
+    render(<AdminEvents />);
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    fireEvent.change(screen.getByLabelText('Venue'), { target: { value: 'Somewhere else' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(state.edits).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'Edit' })).toBeTruthy();
+  });
+
+  it('warns that deleting cannot be undone, and needs a second click', async () => {
+    state.pending = { status: 'ready', data: [published()] };
+    render(<AdminEvents />);
+    fireEvent.click(screen.getByRole('button', { name: 'Published' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(screen.getByRole('alert').textContent).toMatch(/cannot be undone/i);
+    expect(state.deletes).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: /delete permanently/i }));
+    await waitFor(() => expect(state.deletes).toHaveLength(1));
+  });
+
+  it('passes a reason on when one is given, and none when it is blank', async () => {
+    state.pending = { status: 'ready', data: [published()] };
+    render(<AdminEvents />);
+    fireEvent.click(screen.getByRole('button', { name: 'Published' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    fireEvent.change(screen.getByLabelText(/reason/i), { target: { value: 'Duplicate listing' } });
+    fireEvent.click(screen.getByRole('button', { name: /delete permanently/i }));
+    await waitFor(() => expect(state.deletes).toHaveLength(1));
+    expect(state.deletes[0]!.reason).toBe('Duplicate listing');
+  });
+
+  it('offers approve only on a pending event', () => {
+    state.pending = { status: 'ready', data: [published()] };
+    render(<AdminEvents />);
+    fireEvent.click(screen.getByRole('button', { name: 'Published' }));
+    expect(screen.queryByRole('button', { name: /approve and publish/i })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Edit' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Delete' })).toBeTruthy();
+  });
+
+  it('separates waiting, published and declined', () => {
+    state.pending = {
+      status: 'ready',
+      data: [
+        event({ id: 'p', title: 'Waiting one' }),
+        event({ id: 'a', title: 'Published one', status: 'approved' }),
+        event({ id: 'd', title: 'Declined one', status: 'declined', declineReason: 'No venue' }),
+      ],
+    };
+    render(<AdminEvents />);
+    expect(screen.getByRole('heading', { name: 'Waiting one' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Published one' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Published' }));
+    expect(screen.getByRole('heading', { name: 'Published one' })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Declined' }));
+    expect(screen.getByRole('heading', { name: 'Declined one' })).toBeTruthy();
+    expect(screen.getByText(/No venue/)).toBeTruthy();
+  });
+
+  it('counts what is waiting on the tab', () => {
+    state.pending = { status: 'ready', data: [event({ id: 'a' }), event({ id: 'b' })] };
+    render(<AdminEvents />);
+    expect(screen.getByRole('button', { name: /waiting for review \(2\)/i })).toBeTruthy();
   });
 });

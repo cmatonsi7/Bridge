@@ -4,7 +4,14 @@ import rateLimit from 'express-rate-limit';
 import type { AuthPort } from '../services/ports.js';
 import { requireAdmin, requireAuth } from '../middleware/auth.js';
 import { HttpError } from '../middleware/errors.js';
-import { HoneypotError, reviewEvent, submitEvent, type EventsRepoPort } from '../services/events.js';
+import {
+  HoneypotError,
+  deleteEvent,
+  editEvent,
+  reviewEvent,
+  submitEvent,
+  type EventsRepoPort,
+} from '../services/events.js';
 import { clientKey } from '../services/clientKey.js';
 import type { EmailSender } from '@sportbridge/shared';
 
@@ -81,16 +88,11 @@ export function eventsRouter(deps: {
     requireAdmin(),
     async (req: Request, res: Response, next: NextFunction) => {
       try {
-        const id = req.params.id;
-        if (!id || !/^[A-Za-z0-9_-]{1,64}$/.test(id)) {
-          throw new HttpError(400, 'BAD_EVENT_ID', 'Invalid event');
-        }
-        const claims = req.auth as unknown as { uid: string; admin?: boolean };
         res.json(
           await reviewEvent(
             deps.events,
-            { uid: claims.uid, admin: claims.admin === true },
-            id,
+            callerOf(req),
+            eventIdOf(req),
             { decision: req.body?.decision, reason: req.body?.reason },
             { sender: deps.emailSender, siteUrl: deps.siteUrl },
           ),
@@ -101,5 +103,55 @@ export function eventsRouter(deps: {
     },
   );
 
+  /** Staff fix a detail on an event that has already been sent in. */
+  r.patch(
+    '/events/:id',
+    reviewLimiter,
+    requireAuth(deps.auth),
+    requireAdmin(),
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        res.json(await editEvent(deps.events, callerOf(req), eventIdOf(req), req.body));
+      } catch (err) {
+        next(err);
+      }
+    },
+  );
+
+  /** Staff remove an event for good. The only way to take a published one off the site. */
+  r.delete(
+    '/events/:id',
+    reviewLimiter,
+    requireAuth(deps.auth),
+    requireAdmin(),
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        res.json(
+          await deleteEvent(
+            deps.events,
+            callerOf(req),
+            eventIdOf(req),
+            { reason: req.body?.reason },
+            { sender: deps.emailSender, siteUrl: deps.siteUrl },
+          ),
+        );
+      } catch (err) {
+        next(err);
+      }
+    },
+  );
+
   return r;
+}
+
+/** Ids come from the URL, so they are checked before they reach a document reference. */
+function eventIdOf(req: Request): string {
+  const id = req.params.id;
+  if (!id || !/^[A-Za-z0-9_-]{1,64}$/.test(id)) throw new HttpError(400, 'BAD_EVENT_ID', 'Invalid event');
+  return id;
+}
+
+function callerOf(req: Request): { uid: string; admin: boolean } {
+  const claims = req.auth as unknown as { uid: string; admin?: boolean };
+  return { uid: claims.uid, admin: claims.admin === true };
 }

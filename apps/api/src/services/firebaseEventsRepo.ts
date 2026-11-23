@@ -69,6 +69,18 @@ export function firestoreEventsRepo(db: Firestore): EventsRepoPort {
       await events.doc(id).update(patch);
     },
 
+    async update(id, patch) {
+      await events.doc(id).update(patch);
+    },
+
+    /** The event and the submitter's contact record go together; neither outlives the other. */
+    async remove(id) {
+      const batch = db.batch();
+      batch.delete(contactRef(id));
+      batch.delete(events.doc(id));
+      await batch.commit();
+    },
+
     /**
      * One document read, no query and so no index to maintain.
      *
