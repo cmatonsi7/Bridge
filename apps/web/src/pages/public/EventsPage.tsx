@@ -54,7 +54,7 @@ export default function EventsPage() {
             </p>
           </div>
 
-          <div className="feature-grid">
+          <div className="feature-grid events-intro">
             <article className="why-card">
               <h3>Discover events</h3>
               <p>Find activities, competitions and experiences by sport, province and date.</p>

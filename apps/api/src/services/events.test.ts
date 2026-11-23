@@ -245,3 +245,26 @@ describe('reviewEvent', () => {
     expect(events.get(id)!.event.status).toBe('approved');
   });
 });
+
+describe('the per-address cap never breaks submission', () => {
+  it('lets the event through when the counter cannot be read', async () => {
+    // The counter is a spam guard sitting behind a per-IP limiter. If it fails, a real organiser
+    // losing their event is worse than one extra submission getting through.
+    const { repo, events } = fakeRepo({
+      async countRecentFromEmail() {
+        throw new Error('FAILED_PRECONDITION: the query requires an index');
+      },
+    });
+    const { id } = await submitEvent(repo, submission());
+    expect(events.get(id)!.event.status).toBe('pending');
+  });
+
+  it('still refuses once the cap is reached', async () => {
+    const { repo } = fakeRepo({
+      async countRecentFromEmail() {
+        return MAX_SUBMISSIONS_PER_EMAIL_PER_DAY;
+      },
+    });
+    await expect(submitEvent(repo, submission())).rejects.toMatchObject({ status: 429 });
+  });
+});

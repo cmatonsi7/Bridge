@@ -97,10 +97,18 @@ export async function submitEvent(
   const input: EventSubmissionInput = parsed.data;
   const now = ctx.now ?? new Date();
 
-  const recent = await repo.countRecentFromEmail(
-    input.submitterEmail,
-    new Date(now.getTime() - DAY_MS).toISOString(),
-  );
+  // The per-address cap is a second line of defence; the per-IP limiter in front of this route is the
+  // first. If the counter cannot be read, let the submission through rather than turning a spam
+  // guard into an outage — a real organiser losing their event is the worse failure of the two.
+  let recent = 0;
+  try {
+    recent = await repo.countRecentFromEmail(
+      input.submitterEmail,
+      new Date(now.getTime() - DAY_MS).toISOString(),
+    );
+  } catch (err) {
+    console.error('[events] submission counter unavailable', err);
+  }
   if (recent >= MAX_SUBMISSIONS_PER_EMAIL_PER_DAY) {
     throw new HttpError(
       429,

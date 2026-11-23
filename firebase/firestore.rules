@@ -461,6 +461,12 @@ service cloud.firestore {
       }
     }
 
+    // Per-address submission counts, keyed by a hash of the email. Written only by the server and
+    // read by nobody else: it exists to slow down floods, not to be queried.
+    match /eventSubmitters/{submitterHash} {
+      allow read, write: if false;
+    }
+
     // ---- Audit log: append-only from the server, readable by admins. ----
     match /auditLogs/{id} {
       allow read: if isAdmin();
