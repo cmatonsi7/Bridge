@@ -105,7 +105,11 @@ button.link { background: none; border: none; padding: 0; margin: 0; text-align:
 .faq-item.open .faq-a { display: block; }
 .plus { width: 27px; height: 27px; border-radius: 50%; background: rgb(240, 244, 247); display: grid; place-items: center; color: rgb(109, 122, 141); }
 .faq-item.open .plus { background: var(--green); color: rgb(255, 255, 255); }
-.cta { background: linear-gradient(90deg, rgba(0, 61, 34, 0.97), rgba(0, 61, 34, 0.78)), url("/images/community.webp") center center / cover; color: rgb(255, 255, 255); padding: 85px 0px; }
+/* sheet 23 card-photo-focal-point (cta band): this band is much wider than it is tall, so a
+ * center-anchored cover crop cuts off the top of the photo where people's heads are. Anchoring
+ * near the top keeps faces in frame; see the matching .role-hero comment below for the same fix
+ * on the page-top band. */
+.cta { background: linear-gradient(90deg, rgba(0, 61, 34, 0.97), rgba(0, 61, 34, 0.78)), url("/images/community.webp") center 15% / cover; color: rgb(255, 255, 255); padding: 85px 0px; }
 .cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
 .cta h2 { font-size: 38px; max-width: 650px; margin: 8px 0px; }
 .cta p { color: rgb(174, 184, 200); }
@@ -539,7 +543,10 @@ button.link { background: none; border: none; padding: 0; margin: 0; text-align:
 .nav-dropdown-menu strong { font-size: 13px; color: rgb(25, 49, 39); }
 .nav-dropdown-menu small { font-size: 11px; color: rgb(117, 128, 146); font-weight: 500; }
 .role-landing { display: none; background: rgb(255, 255, 255); min-height: 100vh; }
-.role-hero { min-height: 600px; display: flex; align-items: center; position: relative; overflow: hidden; background-position: center center; background-size: cover; }
+/* sheet 23 card-photo-focal-point (role-hero band): same issue as the .cta band above — this box
+ * is wider than the source photos, so centered cover-cropping clips the tops of people's heads.
+ * Anchoring near the top instead keeps faces in frame across all four role photos. */
+.role-hero { min-height: 600px; display: flex; align-items: center; position: relative; overflow: hidden; background-position: center 15%; background-size: cover; }
 .role-hero::before { content: ""; position: absolute; inset: 0px; background: linear-gradient(90deg, rgba(0, 61, 34, 0.97), rgba(0, 61, 34, 0.82) 48%, rgba(0, 61, 34, 0.35)); }
 .role-hero-athlete { background-image: url("/images/athletes.webp"); }
 .role-hero-parent { background-image: url("/images/community.webp"); }
