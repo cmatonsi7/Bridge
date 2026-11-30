@@ -224,6 +224,22 @@ describe('organisation listings', () => {
       ageMin: 14,
     });
   });
+
+  it('bounds the date fields so the native year spinner cannot run away to six digits', () => {
+    // Without a `max`, typing quickly into a date input's year segment can leave it showing
+    // something like "200000" (Chrome accepts any year up to 275760). Bounding it to a few years
+    // out keeps the field from ever displaying, or landing on, a date nobody meant to pick.
+    st.uid = 'o1';
+    at('/app/listings/new?kind=opportunity', <ListingEditorPage />, '/app/listings/new');
+    const thisYear = new Date().getUTCFullYear();
+    for (const label of ['Closing date', 'Start date (optional)', 'End date (optional)']) {
+      const max = screen.getByLabelText(label).getAttribute('max');
+      expect(max).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const maxYear = Number(max!.slice(0, 4));
+      expect(maxYear).toBeGreaterThan(thisYear);
+      expect(maxYear).toBeLessThanOrEqual(thisYear + 5);
+    }
+  });
 });
 
 describe('PublicListingsGrid', () => {
