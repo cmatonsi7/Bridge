@@ -65,7 +65,9 @@ export default function DashboardPage() {
         </div>
         <div className="sb-mini-card">
           <b>{ROLE_LABELS[role]}</b>
-          <span className={restricted ? 'is-pending' : undefined}>{restricted ? 'Awaiting guardian' : 'Account active'}</span>
+          <span className={restricted ? 'is-pending' : undefined}>
+            {restricted ? 'Awaiting guardian' : 'Account active'}
+          </span>
         </div>
       </div>
 
