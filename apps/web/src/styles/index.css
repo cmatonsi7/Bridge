@@ -2,6 +2,7 @@
 @import './legacy.css';
 @import './app.css';
 @import './signed-in-scale.css';
+@import './dashboard.css';
 
 @tailwind base;
 @tailwind components;

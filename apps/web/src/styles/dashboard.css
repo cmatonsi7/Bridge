@@ -1,0 +1,249 @@
+/*
+ * Dashboard restyle (scoped to .sb-dash, so nothing outside the dashboards changes).
+ *
+ * Look: warm off-white page, borderless white cards with a soft green-tinted shadow, big bold
+ * headings, pill chips and one action colour. Palette is unchanged: every colour below is an
+ * existing token (--sb-green, --sb-deep, --sb-gold, --sb-gold-soft, --sb-ink, --cream) except the
+ * muted text colour, which is a darker shade of --sb-muted so small text passes 4.5:1.
+ *
+ * Colour roles
+ *   gold  = the primary action and "needs attention" chips (dark ink text on top, never gold text on white)
+ *   green = identity, progress and positive status
+ *
+ * Add .sb-dash to the dashboard's root <section>. Imported last in index.css.
+ */
+
+.sb-dash {
+  --dash-radius: 22px;
+  --dash-shadow: 0 12px 32px rgba(0, 61, 34, 0.07), 0 1px 2px rgba(0, 61, 34, 0.05);
+  --dash-muted: #5b6a61;
+  --dash-soft: var(--cream, #f7f8f4);
+  --dash-done-bg: #e4f5ea;
+  --dash-todo-ink: #6b5000;
+}
+
+/* Warm page behind the dashboard cards. */
+.sb-content:has(.sb-dash) {
+  background: var(--cream, #f7f8f4);
+}
+
+/* ---- Headings and text ---- */
+.sb-dash .sb-page-head h1 {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+.sb-dash .sb-meta,
+.sb-dash .sb-page-head p {
+  color: var(--dash-muted);
+}
+.sb-dash .sb-section-title h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Cards ---- */
+.sb-dash .sb-card {
+  border: 0;
+  border-radius: var(--dash-radius);
+  box-shadow: var(--dash-shadow);
+}
+
+/* ---- Buttons: gold is the primary action ---- */
+.sb-dash .sb-btn {
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.sb-dash .sb-btn.primary,
+.sb-dash .sb-btn.gold {
+  background: var(--sb-gold);
+  border-color: var(--sb-gold);
+  color: var(--sb-ink);
+}
+.sb-dash .sb-btn.primary:hover,
+.sb-dash .sb-btn.gold:hover {
+  background: var(--sb-gold2, #ffd34a);
+  border-color: var(--sb-gold2, #ffd34a);
+}
+
+/* Section link ("View progress") as a quiet pill. */
+.sb-dash .sb-section-title .auth-link {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--dash-soft);
+  border: 1px solid var(--sb-line);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sb-green);
+}
+.sb-dash .sb-section-title .auth-link:hover {
+  background: var(--dash-done-bg);
+}
+
+/* ---- Hero: same green and gold, bigger type, floating white card ---- */
+.sb-dash .sb-hero {
+  border-radius: 28px;
+  padding: 40px 44px;
+  align-items: flex-end;
+  box-shadow: 0 18px 44px rgba(0, 61, 34, 0.18);
+}
+.sb-dash .sb-hero .sb-kicker {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(245, 185, 0, 0.16);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+}
+.sb-dash .sb-hero h2 {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin: 0 0 14px;
+}
+.sb-dash .sb-hero p {
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 560px;
+  color: #d4e3da;
+}
+.sb-dash .sb-hero-actions {
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.sb-dash .sb-mini-card {
+  position: relative;
+  z-index: 1;
+  min-width: 200px;
+  padding: 20px 22px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--sb-ink);
+  box-shadow: 0 20px 44px rgba(0, 25, 14, 0.3);
+}
+.sb-dash .sb-mini-card b {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--sb-ink);
+}
+.sb-dash .sb-mini-card span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--dash-done-bg);
+  color: var(--sb-green);
+  font-size: 12px;
+  font-weight: 800;
+}
+.sb-dash .sb-mini-card span::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.sb-dash .sb-mini-card span.is-pending {
+  background: var(--sb-gold-soft);
+  color: var(--dash-todo-ink);
+}
+
+/* The wave icon next to the name was dark green on green; make it gold so it is visible.
+   legacy.css sets its colour with an #sbApp selector, so this one needs the id to win. */
+#sbApp .sb-dash .sb-hero h2 .icon {
+  color: var(--sb-gold);
+}
+
+/* ---- Progress card ---- */
+.sb-dash .sb-progress-card {
+  padding: 30px 34px;
+}
+.sb-dash .sb-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.sb-dash .sb-ring {
+  width: 132px;
+  height: 132px;
+  flex: 0 0 132px;
+}
+.sb-dash .sb-ring::after {
+  inset: 12px;
+}
+.sb-dash .sb-ring span {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.sb-dash .sb-checks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+.sb-dash .sb-check {
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--dash-soft);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sb-ink);
+}
+.sb-dash .sb-check i {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  background: var(--dash-done-bg);
+  color: var(--sb-green);
+  font-size: 12px;
+}
+.sb-dash .sb-check.is-todo i {
+  background: var(--sb-gold-soft);
+  color: var(--dash-todo-ink);
+}
+.sb-dash .sb-checks > .sb-btn {
+  grid-column: 1 / -1;
+}
+
+/* ---- Small screens ---- */
+@media (max-width: 760px) {
+  .sb-dash .sb-hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 28px 24px;
+    border-radius: 24px;
+  }
+  .sb-dash .sb-hero h2 {
+    font-size: 34px;
+  }
+  .sb-dash .sb-mini-card {
+    min-width: 0;
+  }
+  .sb-dash .sb-progress-card {
+    padding: 22px 20px;
+  }
+  .sb-dash .sb-progress-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+  .sb-dash .sb-ring {
+    align-self: center;
+  }
+  .sb-dash .sb-checks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

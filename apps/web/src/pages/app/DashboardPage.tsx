@@ -44,7 +44,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <section className="sb-page active" id="sb-page-dashboard">
+    <section className="sb-page active sb-dash" id="sb-page-dashboard">
       <div className="sb-hero">
         <div>
           <div className="sb-kicker" style={{ color: '#F5B900' }}>
@@ -65,7 +65,7 @@ export default function DashboardPage() {
         </div>
         <div className="sb-mini-card">
           <b>{ROLE_LABELS[role]}</b>
-          <span>{restricted ? 'Awaiting guardian' : 'Account active'}</span>
+          <span className={restricted ? 'is-pending' : undefined}>{restricted ? 'Awaiting guardian' : 'Account active'}</span>
         </div>
       </div>
 

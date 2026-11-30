@@ -30,7 +30,7 @@ export function AthleteDashboardProgress({ uid }: { uid: string }) {
         </div>
         <div className="sb-checks">
           {items.slice(0, 4).map((i) => (
-            <div className="sb-check" key={i.key}>
+            <div className={i.done ? 'sb-check is-done' : 'sb-check is-todo'} key={i.key}>
               <i aria-hidden="true">{i.done ? '✓' : '!'}</i>
               <span>{i.label}</span>
             </div>
