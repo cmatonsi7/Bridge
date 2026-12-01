@@ -73,7 +73,7 @@ describe('Messages page', () => {
   it('tells someone with no conversations how one actually starts', () => {
     st.threads = [];
     render(<MessagesPage />);
-    expect(screen.getByText('No conversations yet.')).toBeTruthy();
+    expect(screen.getByText('No conversations yet')).toBeTruthy();
     expect(screen.getByText(/connection is accepted, or when an organisation shortlists/)).toBeTruthy();
   });
 

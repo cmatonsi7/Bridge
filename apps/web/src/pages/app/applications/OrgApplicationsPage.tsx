@@ -25,7 +25,7 @@ export default function OrgApplicationsPage() {
   const waiting = apps.data.filter((a) => a.status === 'submitted').length;
 
   return (
-    <section className="sb-page active" id="sb-page-applications">
+    <section className="sb-page active sb-dash" id="sb-page-applications">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">APPLICATIONS</div>

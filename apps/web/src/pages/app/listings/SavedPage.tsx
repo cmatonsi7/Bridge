@@ -50,7 +50,7 @@ export default function SavedPage() {
     );
   const items = [...saved.data].sort((a, b) => b.savedAt.localeCompare(a.savedAt));
   return (
-    <section className="sb-page active" id="sb-page-saved">
+    <section className="sb-page active sb-dash" id="sb-page-saved">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">YOUR SHORTLIST</div>

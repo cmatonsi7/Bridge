@@ -56,7 +56,7 @@ export default function AthleteProfilePage() {
   );
 
   return (
-    <section className="sb-page active" id="sb-page-profile">
+    <section className="sb-page active sb-dash" id="sb-page-profile">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">YOUR IDENTITY</div>

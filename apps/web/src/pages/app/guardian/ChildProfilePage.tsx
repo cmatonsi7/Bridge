@@ -69,7 +69,7 @@ export default function ChildProfilePage() {
   }
 
   return (
-    <section className="sb-page active" id="sb-page-child">
+    <section className="sb-page active sb-dash" id="sb-page-child">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">CHILD PROFILE</div>

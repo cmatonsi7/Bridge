@@ -46,7 +46,7 @@ export default function CoachProfilePage() {
   const initials = `${ctx.user.firstName[0] ?? ''}${ctx.user.surname[0] ?? ''}`.toUpperCase();
 
   return (
-    <section className="sb-page active" id="sb-page-profile">
+    <section className="sb-page active sb-dash" id="sb-page-profile">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">COACH PROFILE</div>

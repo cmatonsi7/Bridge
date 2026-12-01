@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Handshake, UserPlus } from 'lucide-react';
 import type { ConnectionStatus } from '@sportbridge/shared';
 import { useSignedInRole, useSignedInUser } from '../../../features/account/useSignedInUser';
+import { EmptyState } from '../../../components/EmptyState';
 import { useMyChildren } from '../../../features/guardian/guardianService';
 import {
   acceptConnection,
@@ -49,18 +51,30 @@ function Row({
       setBusy('');
     }
   };
+  const initials = who
+    .split(' ')
+    .map((part) => part[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
   return (
-    <div className="sb-card" style={{ padding: 16 }}>
+    <div className="sb-card sb-person-card">
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
-        <div>
-          {/* h2, not h3: the first heading after the page's own h1, with no h2 section title in
-              between. Font size pinned to the old h3 default so this doesn't change how it looks. */}
-          <h2 style={{ margin: 0, fontSize: '1.17em' }}>{who}</h2>
-          <p className="sb-meta">
-            {side === 'coach' ? 'Athlete' : 'Coach'}
-            {side === 'guardian' ? ` · for ${c.athleteName}` : ''}
-            {c.athleteIsMinor && side === 'coach' ? ' · Under 18' : ''}
-          </p>
+        <div className="sb-person-top" style={{ marginBottom: 0 }}>
+          <div className="sb-avatar" aria-hidden="true">
+            {initials}
+          </div>
+          <div style={{ minWidth: 0 }}>
+            {/* h2, not h3: the first heading after the page's own h1, with no h2 section title in
+                between. pages.css pins the size, so promoting the tag changes nothing visually. */}
+            <h2>{who}</h2>
+            <p className="sb-person-role">
+              {side === 'coach' ? 'Athlete' : 'Coach'}
+              {side === 'guardian' ? ` · for ${c.athleteName}` : ''}
+              {c.athleteIsMinor && side === 'coach' ? ' · Under 18' : ''}
+            </p>
+          </div>
         </div>
         <span className={`v-badge ${BADGE[c.status].cls}`}>{BADGE[c.status].label}</span>
       </div>
@@ -139,7 +153,7 @@ export default function ConnectionsPage() {
       );
     const live = coach.data.filter((c) => c.status === 'accepted');
     return (
-      <section className="sb-page active" id="sb-page-connections">
+      <section className="sb-page active sb-dash" id="sb-page-connections">
         <div className="sb-page-head">
           <div>
             <div className="sb-kicker">YOUR ATHLETES</div>
@@ -155,14 +169,16 @@ export default function ConnectionsPage() {
           </button>
         </div>
         {coach.data.length === 0 ? (
-          <div className="sb-card sb-empty">
-            You haven’t sent any connection requests yet.{' '}
-            <button type="button" className="auth-link" onClick={() => navigate('/app/directory')}>
-              Search the directory
-            </button>
-          </div>
+          <EmptyState
+            icon={UserPlus}
+            title="You haven’t asked to connect with anyone yet"
+            action={{ label: 'Search the directory', onClick: () => navigate('/app/directory') }}
+          >
+            Find an athlete in the Talent Directory and send a request. If they are under 18 their parent
+            decides, not the athlete.
+          </EmptyState>
         ) : (
-          <div style={{ display: 'grid', gap: 12 }}>
+          <div className="sb-card-list" style={{ display: 'grid', gap: 12 }}>
             {coach.data.map((c) => (
               <Row key={c.id} c={c} side="coach" canAnswer={false} />
             ))}
@@ -185,7 +201,7 @@ export default function ConnectionsPage() {
     );
 
   return (
-    <section className="sb-page active" id="sb-page-connections">
+    <section className="sb-page active sb-dash" id="sb-page-connections">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">CONNECTIONS</div>
@@ -203,9 +219,12 @@ export default function ConnectionsPage() {
         </p>
       )}
       {state.data.length === 0 ? (
-        <div className="sb-card sb-empty">No coach requests yet.</div>
+        <EmptyState icon={Handshake} title="No coach requests yet">
+          When a coach asks to connect, the request appears here with their message, and nothing happens until
+          it is accepted.
+        </EmptyState>
       ) : (
-        <div style={{ display: 'grid', gap: 12 }}>
+        <div className="sb-card-list" style={{ display: 'grid', gap: 12 }}>
           {state.data.map((c) => (
             <Row
               key={c.id}

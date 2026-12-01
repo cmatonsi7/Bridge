@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  CLOSE_REASON_MESSAGES,
-  MESSAGE_MAX,
-  type MessageDoc,
-  type ThreadDoc,
-} from '@sportbridge/shared';
+import { CLOSE_REASON_MESSAGES, MESSAGE_MAX, type MessageDoc, type ThreadDoc } from '@sportbridge/shared';
+import { MessagesSquare, Send } from 'lucide-react';
 import { useSignedInUser } from '../../../features/account/useSignedInUser';
 import { BootScreen } from '../../../app/guards';
+import { EmptyState } from '../../../components/EmptyState';
+import { SkeletonRows } from '../../../components/Skeleton';
 import { ApiError } from '../../../lib/apiClient';
 import {
   otherSide,
@@ -16,8 +14,7 @@ import {
   when,
 } from '../../../features/messages/messagesService';
 
-const errorText = (e: unknown) =>
-  e instanceof ApiError ? e.message : 'Something went wrong. Try again.';
+const errorText = (e: unknown) => (e instanceof ApiError ? e.message : 'Something went wrong. Try again.');
 
 /**
  * Messages (Phase 5a). There is no open inbox: every conversation here exists because of a connection
@@ -31,7 +28,7 @@ export default function MessagesPage() {
 
   if (!me) return <BootScreen label="Loading…" />;
   return (
-    <section className="sb-page active" id="sb-page-messages">
+    <section className="sb-page active sb-dash" id="sb-page-messages">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">MESSAGES</div>
@@ -40,29 +37,21 @@ export default function MessagesPage() {
         </div>
       </div>
 
-      {state.status === 'loading' && <BootScreen label="Loading your messages…" />}
+      {state.status === 'loading' && <SkeletonRows count={3} label="Loading your messages…" />}
       {state.status === 'error' && (
         <div className="sb-card sb-empty" role="alert">
           {state.message}
         </div>
       )}
       {state.status === 'ready' && state.data && state.data.length === 0 && (
-        <div className="sb-card sb-empty">
-          <p style={{ margin: 0 }}>No conversations yet.</p>
-          <p className="sb-meta" style={{ marginTop: 6 }}>
-            A conversation opens when a coach connection is accepted, or when an organisation shortlists
-            your application.
-          </p>
-        </div>
+        <EmptyState icon={MessagesSquare} title="No conversations yet">
+          A conversation opens when a coach connection is accepted, or when an organisation shortlists your
+          application. There is no open inbox, so nobody can message you out of the blue.
+        </EmptyState>
       )}
       {state.status === 'ready' && state.data && state.data.length > 0 && (
         <div className="sb-messages-layout">
-          <ThreadList
-            threads={state.data}
-            uid={me.uid}
-            openId={openId}
-            onOpen={(id) => setOpenId(id)}
-          />
+          <ThreadList threads={state.data} uid={me.uid} openId={openId} onOpen={(id) => setOpenId(id)} />
           <Conversation threadId={openId} uid={me.uid} onSent={reload} />
         </div>
       )}
@@ -82,38 +71,37 @@ function ThreadList({
   onOpen: (id: string) => void;
 }) {
   return (
-    <div className="sb-card" style={{ padding: 0, overflow: 'hidden' }}>
-      <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-        {threads.map((t) => {
-          const names = otherSide(t, uid)
-            .map((p) => p.displayName)
-            .join(', ');
-          return (
-            <li key={t.id}>
-              <button
-                type="button"
-                className={`sb-thread-row${openId === t.id ? ' is-open' : ''}`}
-                onClick={() => onOpen(t.id)}
-                aria-current={openId === t.id}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                  <strong>{names}</strong>
-                  <span className="sb-meta">{when(t.lastMessageAt)}</span>
-                </div>
-                <div className="sb-meta">{t.subject}</div>
-                <div className="sb-thread-preview">
-                  {t.lastMessagePreview ?? 'No messages yet — say hello.'}
-                </div>
-                <div style={{ display: 'flex', gap: 6, marginTop: 4, flexWrap: 'wrap' }}>
-                  {t.status === 'closed' && <span className="sb-status closed">Closed</span>}
-                  {t.hasMinor && <span className="sb-status review">Parent included</span>}
-                </div>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+    <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+      {threads.map((t, i) => {
+        const names = otherSide(t, uid)
+          .map((p) => p.displayName)
+          .join(', ');
+        return (
+          <li key={t.id}>
+            <button
+              type="button"
+              className="sb-convo-item"
+              style={{ animationDelay: `${Math.min(i, 8) * 0.05}s` }}
+              onClick={() => onOpen(t.id)}
+              aria-current={openId === t.id}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                <b>{names}</b>
+                <span className="sb-meta">{when(t.lastMessageAt)}</span>
+              </div>
+              <div className="sb-meta">{t.subject}</div>
+              <div className="sb-thread-preview sb-meta">
+                {t.lastMessagePreview ?? 'No messages yet — say hello.'}
+              </div>
+              <div style={{ display: 'flex', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
+                {t.status === 'closed' && <span className="sb-status closed">Closed</span>}
+                {t.hasMinor && <span className="sb-status review">Parent included</span>}
+              </div>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -141,9 +129,9 @@ function Conversation({
 
   if (!threadId) {
     return (
-      <div className="sb-card sb-empty">
-        <p style={{ margin: 0 }}>Choose a conversation to read it.</p>
-      </div>
+      <EmptyState icon={MessagesSquare} title="Choose a conversation to read it.">
+        Pick a name on the left and the whole conversation opens here.
+      </EmptyState>
     );
   }
   if (state.status === 'loading') return <BootScreen label="Loading this conversation…" />;
@@ -184,7 +172,9 @@ function Conversation({
             .map((p) => p.displayName)
             .join(', ')}
         </h2>
-        <p className="sb-meta" style={{ margin: '2px 0 0' }}>{thread.subject}</p>
+        <p className="sb-meta" style={{ margin: '2px 0 0' }}>
+          {thread.subject}
+        </p>
       </div>
 
       {thread.hasMinor && (
@@ -194,10 +184,14 @@ function Conversation({
         </div>
       )}
 
-      <div className="sb-thread-messages">
-        {messages.length === 0 && <p className="sb-meta">No messages yet.</p>}
-        {messages.map((m) => (
-          <Message key={m.id} message={m} mine={m.senderUid === uid} thread={thread} />
+      <div className="sb-thread">
+        {messages.length === 0 && (
+          <p className="sb-meta" style={{ margin: 'auto', textAlign: 'center' }}>
+            No messages yet. Say hello.
+          </p>
+        )}
+        {messages.map((m, i) => (
+          <Message key={m.id} message={m} mine={m.senderUid === uid} thread={thread} index={i} />
         ))}
         <div ref={endRef} />
       </div>
@@ -207,28 +201,29 @@ function Conversation({
           {CLOSE_REASON_MESSAGES[thread.closedReason ?? 'staff']} You can still read what was said.
         </div>
       ) : canWrite ? (
-        <form onSubmit={submit} style={{ display: 'grid', gap: 8 }}>
-          <label htmlFor="sb-message-body">
+        <form onSubmit={submit}>
+          <label className="sr-only" htmlFor="sb-message-body">
             Your message
           </label>
-          <textarea
-            id="sb-message-body"
-            value={body}
-            onChange={(e) => setBody(e.target.value)}
-            maxLength={MESSAGE_MAX}
-            rows={3}
-            placeholder="Write a message…"
-          />
-          {error && (
-            <p className="sb-form-status err" role="alert">
-              {error}
-            </p>
-          )}
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <div className="sb-composer">
+            <textarea
+              id="sb-message-body"
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
+              maxLength={MESSAGE_MAX}
+              rows={2}
+              placeholder="Write a message…"
+            />
             <button className="sb-btn primary" type="submit" disabled={busy || body.trim() === ''}>
+              <Send className="icon" aria-hidden="true" width={15} height={15} />
               {busy ? 'Sending…' : 'Send'}
             </button>
           </div>
+          {error && (
+            <p className="sb-form-status err" role="alert" style={{ marginTop: 8 }}>
+              {error}
+            </p>
+          )}
         </form>
       ) : (
         <div className="sb-field-hint" role="status">
@@ -239,18 +234,31 @@ function Conversation({
   );
 }
 
-function Message({ message, mine, thread }: { message: MessageDoc; mine: boolean; thread: ThreadDoc }) {
+function Message({
+  message,
+  mine,
+  thread,
+  index,
+}: {
+  message: MessageDoc;
+  mine: boolean;
+  thread: ThreadDoc;
+  index: number;
+}) {
   // A parent writing for their child is named as exactly that, never hidden behind the child's name.
   const onBehalf = message.onBehalfOfUid
     ? thread.participants.find((p) => p.uid === message.onBehalfOfUid)
     : null;
   return (
-    <div className={`sb-message${mine ? ' mine' : ''}`}>
-      <div className="sb-meta">
+    <div
+      className={`sb-bubble ${mine ? 'is-me' : 'is-them'}`}
+      style={{ animationDelay: `${Math.min(index, 10) * 0.04}s` }}
+    >
+      <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{message.body}</p>
+      <span className="sb-bubble-time">
         {message.senderName}
         {onBehalf ? ` (parent of ${onBehalf.displayName})` : ''} · {when(message.sentAt)}
-      </div>
-      <p style={{ margin: '2px 0 0', whiteSpace: 'pre-wrap' }}>{message.body}</p>
+      </span>
     </div>
   );
 }

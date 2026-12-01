@@ -110,13 +110,21 @@ describe('demo seed — profiles pass the app schemas', () => {
     expect(coachPrivacySchema.safeParse(profile.privacy).success).toBe(true);
   });
 
-  it('both organisations are valid', () => {
+  it('every organisation is valid, and two of them belong to the golf story', () => {
     for (const [path, org] of topLevel('organisations')) {
       const parsed = organisationProfileSchema.safeParse(org);
       expect(parsed.success, `${path}: ${JSON.stringify(parsed.error?.issues)}`).toBe(true);
       expect(orgPrivacySchema.safeParse(org.privacy).success, path).toBe(true);
     }
-    expect(topLevel('organisations')).toHaveLength(2);
+    // The two the demo accounts own and post from; the rest are the showcase backdrop.
+    const story = topLevel('organisations').filter(([path]) => path.startsWith('organisations/demoOrg'));
+    expect(story.length).toBeGreaterThanOrEqual(2);
+    expect(topLevel('organisations').map(([p]) => p)).toEqual(
+      expect.arrayContaining([
+        'organisations/demoOrgWesternCapeGolf',
+        'organisations/demoOrgAtlanticBeachGolf',
+      ]),
+    );
   });
 
   it('profiles are complete enough to show a full dashboard', () => {
@@ -179,10 +187,22 @@ describe('demo seed — listings', () => {
     }
   });
 
-  it('is all golf, so the demonstration stays on one sport', () => {
-    for (const [path, l] of listings) {
+  it('keeps the demonstration story on golf, with the showcase backdrop around it', () => {
+    // The walked-through story is all golf: the "demoGolf" listings tie to the demo accounts.
+    const story = listings.filter(([path]) => path.startsWith('listings/demoGolf'));
+    expect(story.length).toBeGreaterThanOrEqual(4);
+    for (const [path, l] of story) {
       expect(l.sports, path).toEqual(['Golf']);
     }
+    // The backdrop exists so the discovery pages are not two cards on an empty page. It is
+    // deliberately other sports and other provinces.
+    const backdrop = listings.filter(([path]) => path.startsWith('listings/demoShow'));
+    expect(backdrop.length).toBeGreaterThanOrEqual(8);
+    const sports = new Set(backdrop.flatMap(([, l]) => l.sports as string[]));
+    const provinces = new Set(backdrop.map(([, l]) => l.province as string));
+    expect(sports.has('Golf')).toBe(false);
+    expect(sports.size).toBeGreaterThanOrEqual(4);
+    expect(provinces.size).toBeGreaterThanOrEqual(3);
   });
 });
 

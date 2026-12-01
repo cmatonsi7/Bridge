@@ -28,7 +28,7 @@ export default function AthleteSettingsPage() {
   }
 
   return (
-    <section className="sb-page active" id="sb-page-settings">
+    <section className="sb-page active sb-dash" id="sb-page-settings">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">ACCOUNT</div>

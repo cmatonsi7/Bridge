@@ -34,7 +34,7 @@ export default function ListingEditorPage() {
   const o = org.data;
 
   return (
-    <section className="sb-page active" id="sb-page-listing-editor">
+    <section className="sb-page active sb-dash" id="sb-page-listing-editor">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">{o.name.toUpperCase()}</div>

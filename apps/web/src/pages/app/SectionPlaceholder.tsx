@@ -5,7 +5,7 @@ import type { NavItem } from '../../config/navigation';
 export default function SectionPlaceholder({ item }: { item: NavItem }) {
   const navigate = useNavigate();
   return (
-    <section className="sb-page active" id={`sb-page-${item.section}`}>
+    <section className="sb-page active sb-dash" id={`sb-page-${item.section}`}>
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">{item.eyebrow}</div>

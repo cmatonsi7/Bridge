@@ -33,7 +33,7 @@ export default function CalendarPage() {
   const role = me?.user.role;
   if (!me) return <BootScreen label="Loading…" />;
   return (
-    <section className="sb-page active" id="sb-page-calendar">
+    <section className="sb-page active sb-dash" id="sb-page-calendar">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">SCHEDULE</div>

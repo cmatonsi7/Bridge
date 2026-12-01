@@ -15,7 +15,7 @@ export default function GuardianApplicationsPage() {
       </div>
     );
   return (
-    <section className="sb-page active" id="sb-page-applications">
+    <section className="sb-page active sb-dash" id="sb-page-applications">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">FAMILY</div>

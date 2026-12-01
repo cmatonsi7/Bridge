@@ -64,7 +64,7 @@ export default function DirectoryProfilePage() {
   }
 
   return (
-    <section className="sb-page active" id="sb-page-directory-profile">
+    <section className="sb-page active sb-dash" id="sb-page-directory-profile">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">{ROLE_LABEL[e.role].toUpperCase()}</div>

@@ -1,0 +1,693 @@
+/*
+ * Page components for the signed-in app.
+ *
+ * Pairs with dashboard.css (tokens, cards, buttons) and motion.css (feel). This file is the
+ * layout and texture of the pages themselves: discovery cards, filter chips, empty states,
+ * people cards, conversations, plans and steppers.
+ *
+ * Palette is unchanged throughout: --sb-green, --sb-deep, --sb-gold, --sb-gold-soft, --sb-ink,
+ * --sb-line, plus the darker muted text from dashboard.css.
+ */
+
+/* ==========================================================================
+   Filter bar: a horizontal row of chips, not a tall left column
+   --------------------------------------------------------------------------
+   The old layout spent 240px of width on five dropdowns and pushed the results
+   into a narrow strip, which is what made a page of two cards look empty.
+   ========================================================================== */
+
+#sbApp .sb-dash .sb-op-layout {
+  display: block;
+}
+
+#sbApp .sb-dash .sb-filterbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+#sbApp .sb-dash .sb-page-search {
+  height: 46px;
+  flex: 1 1 320px;
+  border-radius: 10px;
+  border-color: var(--sb-line);
+  transition:
+    border-color var(--t-fast, 0.15s) ease,
+    box-shadow var(--t-fast, 0.15s) ease;
+}
+#sbApp .sb-dash .sb-page-search:focus-within {
+  border-color: var(--sb-green);
+  box-shadow: 0 0 0 3px rgba(0, 107, 53, 0.12);
+}
+
+/* The filter panel is no longer a card in a column: it is a strip above the results. */
+#sbApp .sb-dash .sb-filters {
+  position: static;
+  display: block;
+  height: auto;
+  padding: 0;
+  margin: 0 0 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#sbApp .sb-dash .sb-filters > summary {
+  display: none;
+}
+#sbApp .sb-dash .sb-filter-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#sbApp .sb-dash .sb-filter-group {
+  position: relative;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+/* The select is styled as a pill, with the label baked into its first option. */
+#sbApp .sb-dash .sb-filters select.sb-input {
+  width: auto;
+  min-width: 0;
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 32px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--sb-line);
+  background: #fff;
+  background-image: linear-gradient(45deg, transparent 50%, #5b6a61 50%),
+    linear-gradient(135deg, #5b6a61 50%, transparent 50%);
+  background-position:
+    calc(100% - 17px) 17px,
+    calc(100% - 12px) 17px;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+  appearance: none;
+  -webkit-appearance: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sb-ink);
+  cursor: pointer;
+}
+#sbApp .sb-dash .sb-filters select.sb-input:hover {
+  border-color: #b9cfc2;
+}
+/* A chip that has a value set stands out, so active filters are obvious at a glance. */
+#sbApp .sb-dash .sb-filters select.sb-input.is-set {
+  border-color: var(--sb-green);
+  background-color: var(--dash-done-bg, #e4f5ea);
+  color: var(--sb-green);
+}
+#sbApp .sb-dash .sb-filters .sb-clear-filters {
+  width: auto;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#sbApp .sb-dash .sb-result-count {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dash-muted, #5b6a61);
+}
+
+/* ==========================================================================
+   Discovery cards (opportunities, programmes)
+   ========================================================================== */
+
+#sbApp .sb-dash .sb-grid-3 {
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+}
+
+#sbApp .sb-dash .sb-op-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--sb-line);
+  border-radius: 14px;
+  background: #fff;
+}
+#sbApp .sb-dash .sb-op-img {
+  height: 168px;
+  overflow: hidden;
+}
+/* A dark wash at the foot of the photo so the tag sitting on it stays readable
+   whatever the image behind it. */
+#sbApp .sb-dash .sb-op-img::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 72px;
+  background: linear-gradient(to top, rgba(0, 25, 14, 0.55), transparent);
+  pointer-events: none;
+}
+#sbApp .sb-dash .sb-op-img .sb-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--sb-gold);
+  color: var(--sb-ink);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+}
+#sbApp .sb-dash .sb-bookmark {
+  width: 34px;
+  height: 34px;
+  right: 12px;
+  top: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 8px rgba(0, 25, 14, 0.2);
+  z-index: 1;
+}
+#sbApp .sb-dash .sb-op-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 18px 18px;
+}
+#sbApp .sb-dash .sb-op-body h2,
+#sbApp .sb-dash .sb-op-body h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+#sbApp .sb-dash .sb-op-facts {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--dash-muted, #5b6a61);
+}
+#sbApp .sb-dash .sb-op-facts > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+#sbApp .sb-dash .sb-op-facts .icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  color: var(--sb-green);
+}
+#sbApp .sb-dash .sb-op-facts .sb-fact-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#sbApp .sb-dash .sb-tags {
+  gap: 6px;
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+#sbApp .sb-dash .sb-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #eef4f0;
+  color: #44584c;
+  font-size: 12px;
+  font-weight: 600;
+}
+#sbApp .sb-dash .sb-pill.is-sport {
+  background: var(--dash-done-bg, #e4f5ea);
+  color: var(--sb-green);
+  font-weight: 700;
+}
+#sbApp .sb-dash .sb-pill.is-free {
+  background: var(--sb-gold-soft);
+  color: var(--dash-todo-ink, #6b5000);
+  font-weight: 700;
+}
+#sbApp .sb-dash .sb-op-footer {
+  margin-top: auto;
+  padding-top: 2px;
+}
+#sbApp .sb-dash .sb-op-footer .sb-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Deadline as a countdown, and amber once it is close enough to act on. */
+#sbApp .sb-dash .sb-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eef4f0;
+  color: #44584c;
+  font-size: 12px;
+  font-weight: 700;
+}
+#sbApp .sb-dash .sb-countdown.is-soon {
+  background: var(--sb-gold-soft);
+  color: var(--dash-todo-ink, #6b5000);
+}
+#sbApp .sb-dash .sb-countdown.is-closed {
+  background: #f1f3f2;
+  color: #6b7a71;
+}
+
+/* ==========================================================================
+   People cards (directory, connections)
+   ========================================================================== */
+
+#sbApp .sb-dash .sb-person-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--sb-line);
+  border-radius: 14px;
+  background: #fff;
+}
+#sbApp .sb-dash .sb-person-top {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+#sbApp .sb-dash .sb-person-card .sb-avatar {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sb-deep) 0%, var(--sb-green) 100%);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+#sbApp .sb-dash .sb-person-card h2,
+#sbApp .sb-dash .sb-person-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+#sbApp .sb-dash .sb-person-card .sb-person-role {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--dash-muted, #5b6a61);
+}
+#sbApp .sb-dash .sb-person-card .sb-person-role .icon {
+  width: 14px;
+  height: 14px;
+}
+#sbApp .sb-dash .sb-person-card .sb-person-foot {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+/* ==========================================================================
+   Empty states: a shape, a line and a way forward
+   ========================================================================== */
+
+#sbApp .sb-dash .sb-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 56px 28px;
+  border: 1px dashed #cfdad3;
+  border-radius: 16px;
+  background: #fff;
+}
+#sbApp .sb-dash .sb-empty-state .sb-empty-mark {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--dash-done-bg, #e4f5ea), var(--sb-gold-soft));
+  color: var(--sb-green);
+}
+#sbApp .sb-dash .sb-empty-state .sb-empty-mark .icon {
+  width: 30px;
+  height: 30px;
+}
+#sbApp .sb-dash .sb-empty-state h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--sb-ink);
+}
+#sbApp .sb-dash .sb-empty-state p {
+  margin: 0;
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dash-muted, #5b6a61);
+}
+#sbApp .sb-dash .sb-empty-state .sb-btn {
+  margin-top: 20px;
+}
+
+/* ==========================================================================
+   Messages: a conversation list and real bubbles
+   ========================================================================== */
+
+#sbApp .sb-dash .sb-convo-item {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  border: 1px solid var(--sb-line);
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+#sbApp .sb-dash .sb-convo-item:hover {
+  border-color: #b9cfc2;
+  transform: translateX(2px);
+}
+#sbApp .sb-dash .sb-convo-item[aria-current='true'] {
+  border-color: var(--sb-green);
+  background: var(--dash-done-bg, #e4f5ea);
+}
+#sbApp .sb-dash .sb-convo-item b {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+}
+#sbApp .sb-dash .sb-convo-item .sb-meta {
+  margin: 3px 0 0;
+  font-size: 13px;
+}
+
+#sbApp .sb-dash .sb-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  min-height: 240px;
+  max-height: 440px;
+  overflow-y: auto;
+  background: var(--dash-soft, #f7f9f7);
+  border-radius: 12px;
+}
+#sbApp .sb-dash .sb-bubble {
+  max-width: 76%;
+  padding: 11px 15px;
+  border-radius: 16px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#sbApp .sb-dash .sb-bubble.is-them {
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+  background: #fff;
+  border: 1px solid var(--sb-line);
+  color: var(--sb-ink);
+}
+#sbApp .sb-dash .sb-bubble.is-me {
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+  background: var(--sb-green);
+  color: #fff;
+}
+#sbApp .sb-dash .sb-bubble .sb-bubble-time {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  opacity: 0.72;
+}
+#sbApp .sb-dash .sb-thread-day {
+  align-self: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e4eae6;
+  color: #566b5e;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+#sbApp .sb-dash .sb-composer {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  margin-top: 14px;
+}
+#sbApp .sb-dash .sb-composer textarea {
+  flex: 1;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid var(--sb-line);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14.5px;
+  resize: vertical;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+#sbApp .sb-dash .sb-composer textarea:focus {
+  outline: 0;
+  border-color: var(--sb-green);
+  box-shadow: 0 0 0 3px rgba(0, 107, 53, 0.12);
+}
+
+/* ==========================================================================
+   Membership plans
+   ========================================================================== */
+
+#sbApp .sb-dash .sb-plans {
+  display: grid;
+  padding-top: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+#sbApp .sb-dash .sb-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  border: 1px solid var(--sb-line);
+  border-radius: 16px;
+  background: #fff;
+}
+#sbApp .sb-dash .sb-plan.is-featured {
+  border: 2px solid var(--sb-gold);
+  box-shadow: 0 14px 34px rgba(0, 61, 34, 0.12);
+}
+#sbApp .sb-dash .sb-plan .sb-plan-ribbon {
+  position: absolute;
+  top: -11px;
+  right: 22px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--sb-gold);
+  color: var(--sb-ink);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+#sbApp .sb-dash .sb-plan h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+#sbApp .sb-dash .sb-plan .sb-plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 14px 0 4px;
+}
+#sbApp .sb-dash .sb-plan .sb-plan-price b {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--sb-ink);
+}
+#sbApp .sb-dash .sb-plan .sb-plan-price span {
+  font-size: 14px;
+  color: var(--dash-muted, #5b6a61);
+}
+#sbApp .sb-dash .sb-plan ul {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 11px;
+}
+#sbApp .sb-dash .sb-plan li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--sb-ink);
+}
+#sbApp .sb-dash .sb-plan li::before {
+  content: none;
+}
+#sbApp .sb-dash .sb-plan li .icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-top: 1px;
+  color: var(--sb-green);
+}
+#sbApp .sb-dash .sb-plan .sb-plan-foot {
+  margin-top: auto;
+  padding-top: 22px;
+}
+#sbApp .sb-dash .sb-plan .sb-plan-foot .sb-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Monthly / annual segmented control. Not named .sb-switch: the prototype already uses that
+   for a 34x19 on/off toggle, and the two would fight. */
+#sbApp .sb-dash .sb-segment {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #eef2f0;
+}
+#sbApp .sb-dash .sb-segment button {
+  padding: 7px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dash-muted, #5b6a61);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+#sbApp .sb-dash .sb-segment button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--sb-green);
+  box-shadow: 0 1px 4px rgba(16, 34, 26, 0.14);
+}
+
+/* ==========================================================================
+   Step tracker (credentials, any staged flow)
+   ========================================================================== */
+
+#sbApp .sb-dash .sb-steps {
+  display: grid;
+  gap: 0;
+  counter-reset: sb-step;
+}
+#sbApp .sb-dash .sb-step {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding: 0 0 26px 0;
+}
+#sbApp .sb-dash .sb-step:last-child {
+  padding-bottom: 0;
+}
+/* The line joining one step to the next. */
+#sbApp .sb-dash .sb-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 38px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--sb-line);
+}
+#sbApp .sb-dash .sb-step.is-done:not(:last-child)::before {
+  background: var(--sb-green);
+}
+#sbApp .sb-dash .sb-step-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 50%;
+  background: #eef2f0;
+  color: #6b7a71;
+  font-size: 14px;
+  font-weight: 800;
+}
+#sbApp .sb-dash .sb-step-mark .icon {
+  width: 17px;
+  height: 17px;
+}
+#sbApp .sb-dash .sb-step.is-done .sb-step-mark {
+  background: var(--dash-done-bg, #e4f5ea);
+  color: var(--sb-green);
+}
+#sbApp .sb-dash .sb-step.is-now .sb-step-mark {
+  background: var(--sb-gold);
+  color: var(--sb-ink);
+}
+#sbApp .sb-dash .sb-step-body h3 {
+  margin: 7px 0 5px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+#sbApp .sb-dash .sb-step-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dash-muted, #5b6a61);
+}
+
+/* ==========================================================================
+   Small screens
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  #sbApp .sb-dash .sb-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #sbApp .sb-dash .sb-filter-row {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  #sbApp .sb-dash .sb-filters select.sb-input,
+  #sbApp .sb-dash .sb-filters .sb-clear-filters {
+    flex: 0 0 auto;
+  }
+  #sbApp .sb-dash .sb-empty-state {
+    padding: 40px 20px;
+  }
+  #sbApp .sb-dash .sb-bubble {
+    max-width: 88%;
+  }
+  #sbApp .sb-dash .sb-plan {
+    padding: 22px;
+  }
+}

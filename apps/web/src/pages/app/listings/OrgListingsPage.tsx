@@ -65,7 +65,7 @@ export function OrgListingsPage({ kind }: { kind: ListingKind }) {
   }
 
   return (
-    <section className="sb-page active" id={`sb-page-${kind}-manage`}>
+    <section className="sb-page active sb-dash" id={`sb-page-${kind}-manage`}>
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">{o.name.toUpperCase()}</div>

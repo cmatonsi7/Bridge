@@ -3,6 +3,8 @@
 @import './app.css';
 @import './signed-in-scale.css';
 @import './dashboard.css';
+@import './pages.css';
+@import './motion.css';
 
 @tailwind base;
 @tailwind components;

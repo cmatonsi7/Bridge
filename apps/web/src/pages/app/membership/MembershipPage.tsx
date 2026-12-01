@@ -7,8 +7,10 @@ import {
   type BillingPeriod,
   type PlanId,
 } from '@sportbridge/shared';
+import { Check } from 'lucide-react';
 import { useSignedInUser } from '../../../features/account/useSignedInUser';
 import { BootScreen } from '../../../app/guards';
+import { SkeletonRows } from '../../../components/Skeleton';
 import {
   registerUpgradeInterest,
   useMembership,
@@ -37,7 +39,7 @@ export default function MembershipPage() {
   if (!me) return <BootScreen label="Loading…" />;
   const isOrg = me.user.role === 'organisation';
   return (
-    <section className="sb-page active" id="sb-page-membership">
+    <section className="sb-page active sb-dash" id="sb-page-membership">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">MEMBERSHIP</div>
@@ -49,7 +51,7 @@ export default function MembershipPage() {
           </p>
         </div>
       </div>
-      {state.status === 'loading' && <BootScreen label="Loading your membership…" />}
+      {state.status === 'loading' && <SkeletonRows count={2} label="Loading your membership…" />}
       {state.status === 'error' && (
         <div className="sb-card sb-empty" role="alert">
           {state.message}
@@ -65,8 +67,8 @@ function Body({ view, isOrg, onChanged }: { view: MembershipView; isOrg: boolean
   const paidPlan: PlanId = isOrg ? 'organisation' : 'pro';
   const alreadyPaid = status === 'active';
   return (
-    <div style={{ display: 'grid', gap: 16 }}>
-      <div className="sb-card" style={{ padding: 18 }}>
+    <div className="sb-plans">
+      <div className="sb-plan">
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <h2 style={{ margin: 0 }}>{PLAN_LABELS[membership.plan]}</h2>
           <span className={`sb-status ${STATUS_CLASS[status] ?? 'closed'}`}>{STATUS_LABELS[status]}</span>
@@ -88,31 +90,44 @@ function Body({ view, isOrg, onChanged }: { view: MembershipView; isOrg: boolean
         )}
 
         <h3 style={{ marginTop: 16, marginBottom: 6 }}>What your plan allows</h3>
-        <ul style={{ margin: 0, paddingLeft: 18 }}>
+        <ul>
           <li>
+            <Check className="icon" aria-hidden="true" />
             {limits.activeApplications === null
               ? 'As many applications at a time as you like'
               : `${limits.activeApplications} applications waiting for an answer at a time`}
           </li>
-          <li>Browse and save every opportunity and programme on SportBridge</li>
-          {isOrg && <li>Publish opportunities and programmes, and review who applies</li>}
+          <li>
+            <Check className="icon" aria-hidden="true" />
+            Browse and save every opportunity and programme on SportBridge
+          </li>
+          {isOrg && (
+            <li>
+              <Check className="icon" aria-hidden="true" />
+              Publish opportunities and programmes, and review who applies
+            </li>
+          )}
         </ul>
-        <p className="sb-field-hint" style={{ marginTop: 10 }}>
+        <p className="sb-field-hint" style={{ marginTop: 14 }}>
           An application that has been answered or withdrawn is finished, so it never counts against this.
         </p>
       </div>
 
-      {!alreadyPaid && <UpgradeCard plan={paidPlan} interest={membership.interest} onDone={onChanged} />}
+      {!alreadyPaid && (
+        <UpgradeCard plan={paidPlan} isOrg={isOrg} interest={membership.interest} onDone={onChanged} />
+      )}
     </div>
   );
 }
 
 function UpgradeCard({
   plan,
+  isOrg,
   interest,
   onDone,
 }: {
   plan: PlanId;
+  isOrg: boolean;
   interest: MembershipView['membership']['interest'];
   onDone: () => void;
 }) {
@@ -133,29 +148,42 @@ function UpgradeCard({
     }
   };
   return (
-    <div className="sb-card sb-form-card">
-      <h3>{PLAN_LABELS[plan]}</h3>
-      <div className="sb-tabs" style={{ margin: '10px 0' }}>
+    <div className="sb-plan is-featured">
+      <span className="sb-plan-ribbon">Most popular</span>
+      <h2>{PLAN_LABELS[plan]}</h2>
+      <div className="sb-segment" style={{ marginTop: 14 }} role="group" aria-label="Billing period">
         {(['monthly', 'annual'] as const).map((p) => (
-          <button
-            key={p}
-            type="button"
-            className={`sb-btn${period === p ? ' primary' : ''}`}
-            aria-pressed={period === p}
-            onClick={() => setPeriod(p)}
-          >
+          <button key={p} type="button" aria-pressed={period === p} onClick={() => setPeriod(p)}>
             {p === 'monthly' ? 'Monthly' : 'Annual'}
           </button>
         ))}
       </div>
-      <p style={{ fontSize: 28, fontWeight: 800, margin: '4px 0' }}>
-        {price[period]} <span className="sb-meta">{period === 'monthly' ? '/ month' : '/ year'}</span>
-      </p>
-      <p className="sb-meta">
+      <div className="sb-plan-price">
+        <b>{price[period]}</b>
+        <span>{period === 'monthly' ? '/ month' : '/ year'}</span>
+      </div>
+      <p className="sb-meta" style={{ margin: 0 }}>
         {period === 'annual' ? 'Two months free compared with paying monthly.' : 'Billed monthly.'}
       </p>
 
-      <p style={{ marginTop: 12 }}>
+      <ul>
+        <li>
+          <Check className="icon" aria-hidden="true" />
+          As many applications waiting for an answer as you like
+        </li>
+        <li>
+          <Check className="icon" aria-hidden="true" />
+          Browse and save every opportunity and programme on SportBridge
+        </li>
+        <li>
+          <Check className="icon" aria-hidden="true" />
+          {isOrg
+            ? 'Publish opportunities and programmes, and review who applies'
+            : 'Keep your profile in front of coaches and organisations'}
+        </li>
+      </ul>
+
+      <p style={{ marginTop: 16, fontSize: 14, lineHeight: 1.6 }}>
         <strong>SportBridge is not taking payments yet.</strong> Tell us you are interested and we will let
         you know as soon as it opens. Nothing is charged and nothing changes on your account today.
       </p>
@@ -172,7 +200,7 @@ function UpgradeCard({
           {error}
         </p>
       )}
-      <div className="sb-form-actions">
+      <div className="sb-plan-foot">
         <button type="button" className="sb-btn primary" disabled={busy} onClick={() => void submit()}>
           {busy ? 'Saving…' : interest ? 'Update what I asked for' : 'I’m interested'}
         </button>

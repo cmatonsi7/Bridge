@@ -43,7 +43,7 @@ export default function SponsorshipPage() {
   const [tab, setTab] = useState(tabs[0]?.key ?? 'browse');
 
   return (
-    <section className="sb-page active" id="sb-page-sponsorship">
+    <section className="sb-page active sb-dash" id="sb-page-sponsorship">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">ATHLETE SUPPORT</div>

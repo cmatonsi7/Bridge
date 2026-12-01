@@ -18,7 +18,7 @@ export default function MyApplicationsPage() {
     );
   const live = apps.data.filter((a) => a.status !== 'withdrawn');
   return (
-    <section className="sb-page active" id="sb-page-applications">
+    <section className="sb-page active sb-dash" id="sb-page-applications">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">YOUR SUBMISSIONS</div>

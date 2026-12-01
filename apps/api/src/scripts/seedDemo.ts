@@ -112,6 +112,485 @@ const LISTING_DRAFT = 'demoGolfJuniorOpenDraft';
 const GUARDIAN_LINK = 'demoGuardianLinkPetersen';
 const SPONSORSHIP = 'demoGolfSponsorshipRequest';
 
+/**
+ * A wider set of organisations, listings and listed people across other sports and provinces.
+ *
+ * The golf cast above is the story walked through in a demonstration; this is the backdrop that
+ * makes Opportunities, Programmes and the Talent Directory look like a working platform rather
+ * than a page with two cards on it. These are organisations and listings only, plus directory
+ * entries that point at them: no accounts, no applications, no messages.
+ */
+const SHOWCASE_ORGS = [
+  {
+    id: 'demoOrgCapeTownSchoolsRugby',
+    contactEmail: 'demo.ctschoolsrugby@sportbridge.test',
+    contactPhone: '+27215550201',
+    website: 'https://example.org/ct-schools-rugby',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19'],
+    description:
+      'Schools rugby across the Cape metro. We run the inter-schools leagues, select metro sides at ' +
+      'every age group, and host coaching clinics for school staff through the season.',
+    name: 'Cape Town Schools Rugby Union',
+    orgType: 'federation',
+    sports: ['Rugby'],
+    province: 'Western Cape',
+    city: 'Cape Town',
+    headline: 'Schools rugby across the Cape metro: leagues, trials and provincial weeks.',
+    tags: ['Trials', 'Teams & Leagues', 'Coaching Clinics'],
+    verified: true,
+  },
+  {
+    id: 'demoOrgSowetoFootballAcademy',
+    contactEmail: 'demo.sowetofootball@sportbridge.test',
+    contactPhone: '+27115550202',
+    website: 'https://example.org/soweto-football',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19'],
+    description:
+      'A free community football academy running weekday training for boys and girls from eleven ' +
+      'upwards, with holiday camps in every school break and transport from four points in Soweto.',
+    name: 'Soweto Football Academy',
+    orgType: 'academy',
+    sports: ['Football'],
+    province: 'Gauteng',
+    city: 'Soweto',
+    headline: 'A free community football academy running weekday training for boys and girls.',
+    tags: ['Academy Programmes', 'Holiday Camps', 'Trials'],
+    verified: true,
+  },
+  {
+    id: 'demoOrgKZNAquatics',
+    contactEmail: 'demo.kznaquatics@sportbridge.test',
+    contactPhone: '+27315550203',
+    website: 'https://example.org/kzn-aquatics',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'The provincial swimming body for KwaZulu-Natal. We sanction meets, select and manage the ' +
+      'provincial squads, and run a bursary for swimmers who need help with pool and club fees.',
+    name: 'KwaZulu-Natal Aquatics',
+    orgType: 'federation',
+    sports: ['Swimming'],
+    province: 'KwaZulu-Natal',
+    city: 'Durban',
+    headline: 'The provincial swimming body for KwaZulu-Natal.',
+    tags: ['Trials', 'Teams & Leagues', 'Scholarships & Bursaries'],
+    verified: true,
+  },
+  {
+    id: 'demoOrgEasternCapeAthletics',
+    contactEmail: 'demo.ecathletics@sportbridge.test',
+    contactPhone: '+27415550204',
+    website: 'https://example.org/ec-athletics',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'Track and field development across the Eastern Cape, from open talent days in the townships ' +
+      'to squad training blocks for runners, jumpers and throwers heading for national meets.',
+    name: 'Eastern Cape Athletics',
+    orgType: 'federation',
+    sports: ['Athletics'],
+    province: 'Eastern Cape',
+    city: 'Gqeberha',
+    headline: 'Track and field development across the Eastern Cape.',
+    tags: ['Trials', 'Coaching Clinics', 'Academy Programmes'],
+    verified: true,
+  },
+  {
+    id: 'demoOrgPretoriaNetballClub',
+    contactEmail: 'demo.pretorianetball@sportbridge.test',
+    contactPhone: '+27125550205',
+    website: 'https://example.org/pretoria-netball',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'A community netball club fielding sides from under-12 to senior in the Tshwane league, with ' +
+      'skills camps for younger players in the school holidays.',
+    name: 'Pretoria Netball Club',
+    orgType: 'club',
+    sports: ['Netball'],
+    province: 'Gauteng',
+    city: 'Pretoria',
+    headline: 'A community netball club fielding sides from under-12 to senior.',
+    tags: ['Teams & Leagues', 'Trials', 'Holiday Camps'],
+    verified: false,
+  },
+  {
+    id: 'demoOrgBolandCricket',
+    contactEmail: 'demo.bolandcricket@sportbridge.test',
+    contactPhone: '+27215550206',
+    website: 'https://example.org/boland-cricket',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'Cricket in the Boland region, from school level to the senior provincial side. We run a ' +
+      'season-long academy and place one scholarship player a year at a partner high school.',
+    name: 'Boland Cricket',
+    orgType: 'federation',
+    sports: ['Cricket'],
+    province: 'Western Cape',
+    city: 'Paarl',
+    headline: 'Cricket in the Boland region, from school level to the senior provincial side.',
+    tags: ['Trials', 'Academy Programmes', 'Scholarships & Bursaries'],
+    verified: true,
+  },
+] as const;
+
+const SHOWCASE_LISTINGS = [
+  {
+    id: 'demoShowRugbyCraven',
+    org: 'demoOrgCapeTownSchoolsRugby',
+    kind: 'opportunity',
+    type: 'Trial',
+    title: 'Western Province Under-16 Rugby Trials',
+    description:
+      'Open trials for the Western Province under-16 side. Two sessions of skills and contact work ' +
+      'followed by full-contact games in front of the provincial selectors. Players must be registered ' +
+      'with a school or club side and bring their own boots, gumguard and headgear. Medics are on site ' +
+      'for both sessions and parents are welcome to watch from the stands.',
+    sports: ['Rugby'],
+    province: 'Western Cape',
+    city: 'Cape Town',
+    ageMin: 14,
+    ageMax: 16,
+    inDays: 11,
+    startIn: 24,
+    endIn: 25,
+    isFree: true,
+    priceZar: null,
+    inclusions: ['Certificate'],
+  },
+  {
+    id: 'demoShowFootballOpenDay',
+    org: 'demoOrgSowetoFootballAcademy',
+    kind: 'opportunity',
+    type: 'Talent ID',
+    title: 'Soweto Football Academy Open Day',
+    description:
+      'A free open day for boys and girls aged 11 to 17 who want a place in the academy. Small-sided ' +
+      'games watched by the academy coaches, followed by a short fitness and technical assessment. ' +
+      'Players offered a place train three afternoons a week during term. Boots are useful but not ' +
+      'required; the academy has a stock of spares in most sizes.',
+    sports: ['Football'],
+    province: 'Gauteng',
+    city: 'Soweto',
+    ageMin: 11,
+    ageMax: 17,
+    inDays: 5,
+    startIn: 13,
+    endIn: 13,
+    isFree: true,
+    priceZar: null,
+    inclusions: ['Transport', 'Meals'],
+  },
+  {
+    id: 'demoShowFootballHolidayCamp',
+    org: 'demoOrgSowetoFootballAcademy',
+    kind: 'programme',
+    type: 'Programme',
+    title: 'December Football Holiday Camp',
+    description:
+      'A five-day holiday camp over the December break, running from eight in the morning to one in ' +
+      'the afternoon. Mornings are technical work in small groups by age; afternoons are tournament ' +
+      'play. A hot lunch is included every day and transport runs from four pick-up points across ' +
+      'Soweto. Places are limited to sixty players.',
+    sports: ['Football'],
+    province: 'Gauteng',
+    city: 'Soweto',
+    ageMin: 8,
+    ageMax: 14,
+    inDays: 3,
+    startIn: 16,
+    endIn: 20,
+    isFree: false,
+    priceZar: 450,
+    inclusions: ['Meals', 'Kit', 'Transport'],
+  },
+  {
+    id: 'demoShowSwimProvincialTrials',
+    org: 'demoOrgKZNAquatics',
+    kind: 'opportunity',
+    type: 'Trial',
+    title: 'KZN Provincial Swimming Trials',
+    description:
+      'Qualifying gala for the provincial squad across all four strokes. Swimmers must have a time ' +
+      'recorded at a sanctioned meet within the last twelve months and be registered with a club. ' +
+      'Heats run in the morning and finals in the late afternoon. Squad selections are published ' +
+      'within a week of the gala.',
+    sports: ['Swimming'],
+    province: 'KwaZulu-Natal',
+    city: 'Durban',
+    ageMin: 13,
+    ageMax: 19,
+    inDays: 22,
+    startIn: 35,
+    endIn: 36,
+    isFree: false,
+    priceZar: 180,
+    inclusions: [],
+  },
+  {
+    id: 'demoShowSwimBursary',
+    org: 'demoOrgKZNAquatics',
+    kind: 'opportunity',
+    type: 'Bursary',
+    title: 'Learn-to-Swim Coaching Bursary',
+    description:
+      'Covers pool fees, club membership and squad coaching for a year, for swimmers aged 10 to 16 ' +
+      'who are already training and need help to keep going. Assessed on commitment, attendance and ' +
+      'genuine need rather than times alone. A short motivation from the swimmer and a note from a ' +
+      'coach or teacher are required.',
+    sports: ['Swimming'],
+    province: 'KwaZulu-Natal',
+    city: 'Pietermaritzburg',
+    ageMin: 10,
+    ageMax: 16,
+    inDays: 31,
+    startIn: null,
+    endIn: null,
+    isFree: true,
+    priceZar: null,
+    inclusions: [],
+  },
+  {
+    id: 'demoShowAthleticsTrackDay',
+    org: 'demoOrgEasternCapeAthletics',
+    kind: 'opportunity',
+    type: 'Talent ID',
+    title: 'Eastern Cape Track and Field Talent Day',
+    description:
+      'An open assessment across sprints, middle distance, jumps and throws. Athletes are timed and ' +
+      'measured in their chosen events by provincial coaches, with written feedback sent to everyone ' +
+      'who takes part. No club registration is needed. Spikes are useful for the track events but ' +
+      'trainers are fine.',
+    sports: ['Athletics'],
+    province: 'Eastern Cape',
+    city: 'Gqeberha',
+    ageMin: 12,
+    ageMax: 18,
+    inDays: 8,
+    startIn: 19,
+    endIn: 19,
+    isFree: true,
+    priceZar: null,
+    inclusions: ['Certificate'],
+  },
+  {
+    id: 'demoShowAthleticsSquad',
+    org: 'demoOrgEasternCapeAthletics',
+    kind: 'programme',
+    type: 'Programme',
+    title: 'Middle Distance Squad — Summer Block',
+    description:
+      'A twelve-week training block for 800m and 1500m runners, three supervised sessions a week on ' +
+      'the track plus a long run set each weekend. Includes a strength session in the gym, race ' +
+      'planning and entry to three regional meets over the block. Runners need a season best or a ' +
+      'school time to join.',
+    sports: ['Athletics'],
+    province: 'Eastern Cape',
+    city: 'Gqeberha',
+    ageMin: 14,
+    ageMax: 20,
+    inDays: 15,
+    startIn: 25,
+    endIn: 109,
+    isFree: false,
+    priceZar: 980,
+    inclusions: ['Kit'],
+  },
+  {
+    id: 'demoShowNetballTrials',
+    org: 'demoOrgPretoriaNetballClub',
+    kind: 'opportunity',
+    type: 'Trial',
+    title: 'Pretoria Netball Club Senior Trials',
+    description:
+      'Trials for the club senior and under-19 sides for the coming league season. Players run ' +
+      'through positional drills and then play three short matches so the coaches can see them in ' +
+      'each position they can cover. Bring takkies with good grip and a water bottle. Club fees are ' +
+      'payable only once a place is accepted.',
+    sports: ['Netball'],
+    province: 'Gauteng',
+    city: 'Pretoria',
+    ageMin: 16,
+    ageMax: 35,
+    inDays: 6,
+    startIn: 14,
+    endIn: 14,
+    isFree: true,
+    priceZar: null,
+    inclusions: [],
+  },
+  {
+    id: 'demoShowNetballCamp',
+    org: 'demoOrgPretoriaNetballClub',
+    kind: 'programme',
+    type: 'Programme',
+    title: 'Junior Netball Skills Camp',
+    description:
+      'Three days of shooting, footwork and defence for younger players, in groups of no more than ' +
+      'ten. Each group stays with the same coach for the whole camp so the feedback carries across ' +
+      'the days. Ends with a round robin on the last afternoon that parents are welcome to watch.',
+    sports: ['Netball'],
+    province: 'Gauteng',
+    city: 'Pretoria',
+    ageMin: 9,
+    ageMax: 13,
+    inDays: 19,
+    startIn: 29,
+    endIn: 31,
+    isFree: false,
+    priceZar: 620,
+    inclusions: ['Kit', 'Meals', 'Certificate'],
+  },
+  {
+    id: 'demoShowCricketAcademy',
+    org: 'demoOrgBolandCricket',
+    kind: 'programme',
+    type: 'Programme',
+    title: 'Boland Cricket Academy — Season Intake',
+    description:
+      'A season-long academy place for batters, bowlers and keepers aged 15 to 19. Two skills ' +
+      'sessions and one strength session a week, video analysis once a month, and selection for the ' +
+      'academy side in the regional league. Players are assessed at a trial before places are ' +
+      'confirmed, and the fee can be paid in three instalments.',
+    sports: ['Cricket'],
+    province: 'Western Cape',
+    city: 'Paarl',
+    ageMin: 15,
+    ageMax: 19,
+    inDays: 27,
+    startIn: 40,
+    endIn: 220,
+    isFree: false,
+    priceZar: 2400,
+    inclusions: ['Kit', 'Equipment'],
+  },
+  {
+    id: 'demoShowCricketBursary',
+    org: 'demoOrgBolandCricket',
+    kind: 'opportunity',
+    type: 'Scholarship',
+    title: 'Boland Schools Cricket Scholarship',
+    description:
+      'A scholarship placing one player a year at a partner high school in the Boland with fees, ' +
+      'boarding and cricket kit covered. Open to players in Grade 7 or 8 who are already playing ' +
+      'representative cricket. Shortlisted players attend an assessment day and an interview with ' +
+      'the school and the union together.',
+    sports: ['Cricket'],
+    province: 'Western Cape',
+    city: 'Paarl',
+    ageMin: 12,
+    ageMax: 15,
+    inDays: 2,
+    startIn: null,
+    endIn: null,
+    isFree: true,
+    priceZar: null,
+    inclusions: [],
+  },
+  {
+    id: 'demoShowRugbyClinic',
+    org: 'demoOrgCapeTownSchoolsRugby',
+    kind: 'programme',
+    type: 'Programme',
+    title: 'Schools Rugby Coaching Clinic',
+    description:
+      'A one-day clinic for school coaches and senior players who help run training. Covers safe ' +
+      'contact, scrum technique and session planning, led by two union coaches. Counts towards the ' +
+      'union coaching record and includes a printed set of session plans for the season.',
+    sports: ['Rugby'],
+    province: 'Western Cape',
+    city: 'Stellenbosch',
+    ageMin: 16,
+    ageMax: 60,
+    inDays: 13,
+    startIn: 21,
+    endIn: 21,
+    isFree: false,
+    priceZar: 350,
+    inclusions: ['Meals', 'Certificate'],
+  },
+] as const;
+
+const SHOWCASE_PEOPLE = [
+  {
+    uid: 'demoShowPersonNaledi',
+    role: 'coach',
+    displayName: 'Naledi Khumalo',
+    sports: ['Netball'],
+    province: 'Gauteng',
+    city: 'Pretoria',
+    headline: 'Club level · Pretoria Netball Club · 12 years coaching',
+    tags: ['Youth Development', 'Shooting', 'Team Culture'],
+  },
+  {
+    uid: 'demoShowPersonSipho',
+    role: 'coach',
+    displayName: 'Sipho Dlamini',
+    sports: ['Football'],
+    province: 'Gauteng',
+    city: 'Soweto',
+    headline: 'Academy head coach · CAF C Licence',
+    tags: ['Talent Identification', 'Technical Skills', 'Youth Development'],
+  },
+  {
+    uid: 'demoShowPersonAnneke',
+    role: 'coach',
+    displayName: 'Anneke van Wyk',
+    sports: ['Swimming'],
+    province: 'KwaZulu-Natal',
+    city: 'Durban',
+    headline: 'Provincial squad coach · Distance and open water',
+    tags: ['Strength & Conditioning', 'Race Strategy', 'Mental Performance'],
+  },
+  {
+    uid: 'demoShowPersonThabo',
+    role: 'athlete',
+    displayName: 'Thabo Nkosi',
+    sports: ['Athletics'],
+    province: 'Eastern Cape',
+    city: 'Gqeberha',
+    headline: 'Middle distance · 800m and 1500m · Eastern Cape squad',
+    tags: ['Discipline', 'Resilience', 'Coachability'],
+  },
+  {
+    uid: 'demoShowPersonZanele',
+    role: 'athlete',
+    displayName: 'Zanele Mthembu',
+    sports: ['Netball'],
+    province: 'Gauteng',
+    city: 'Pretoria',
+    headline: 'Goal attack · Provincial under-19',
+    tags: ['Leadership', 'Communication', 'Accuracy'],
+  },
+  {
+    uid: 'demoShowPersonJaco',
+    role: 'athlete',
+    displayName: 'Jaco Pretorius',
+    sports: ['Rugby'],
+    province: 'Western Cape',
+    city: 'Stellenbosch',
+    headline: 'Flyhalf · Club first team · Goal kicker',
+    tags: ['Game Management', 'Discipline', 'Kicking'],
+  },
+  {
+    uid: 'demoShowPersonLerato',
+    role: 'athlete',
+    displayName: 'Lerato Molefe',
+    sports: ['Swimming'],
+    province: 'KwaZulu-Natal',
+    city: 'Durban',
+    headline: 'Freestyle and butterfly · Club record holder over 200m',
+    tags: ['Discipline', 'Time Management', 'Resilience'],
+  },
+  {
+    uid: 'demoShowPersonFarhaan',
+    role: 'athlete',
+    displayName: 'Farhaan Isaacs',
+    sports: ['Cricket'],
+    province: 'Western Cape',
+    city: 'Paarl',
+    headline: 'Right-arm seam · Boland schools side',
+    tags: ['Coachability', 'Work Rate', 'Fielding'],
+  },
+] as const;
+
 const LISTING_IDS = [
   LISTING_TALENT_ID,
   LISTING_SQUAD_TRIALS,
@@ -245,6 +724,92 @@ export function buildDemoData(uid: DemoUids): Record<string, Record<string, unkn
     consentVersion: CURRENT_TERMS_VERSION,
     closedAt: null,
   });
+
+  // ---- showcase: other sports and provinces ----------------------------------
+  // Organisations, their listings and listed people, so the discovery pages have the density
+  // a working platform would have. No accounts and no applications hang off any of these.
+
+  for (const o of SHOWCASE_ORGS) {
+    set(`organisations/${o.id}`, {
+      name: o.name,
+      type: o.orgType,
+      ownerUid: uid.unionOwner,
+      verified: o.verified,
+      verifiedAt: o.verified ? hoursAgo(24 * 35) : null,
+      description: o.description,
+      contactEmail: o.contactEmail,
+      contactPhone: o.contactPhone,
+      website: o.website,
+      city: o.city,
+      province: o.province,
+      sports: [...o.sports],
+      ageGroups: [...o.ageGroups],
+      offerings: [...o.tags],
+      facilities: [],
+      privacy: { listed: true, showContactDetails: false, acceptEnquiries: true },
+      source: 'self_registered',
+      createdAt: hoursAgo(24 * 40),
+      updatedAt: ts,
+    });
+    set(`directoryProfiles/${o.id}`, {
+      uid: o.id,
+      role: 'organisation',
+      displayName: o.name,
+      sports: [...o.sports],
+      province: o.province,
+      city: o.city,
+      headline: o.headline,
+      tags: [...o.tags],
+      orgId: o.id,
+      orgType: o.orgType,
+      verified: o.verified,
+      claimed: true,
+      updatedAt: ts,
+    });
+  }
+
+  for (const l of SHOWCASE_LISTINGS) {
+    const org = SHOWCASE_ORGS.find((o) => o.id === l.org);
+    set(`listings/${l.id}`, {
+      orgId: l.org,
+      ownerUid: uid.unionOwner,
+      orgName: org?.name ?? '',
+      orgVerified: org?.verified ?? false,
+      status: 'published',
+      kind: l.kind,
+      type: l.type,
+      title: l.title,
+      description: l.description,
+      sports: [...l.sports],
+      province: l.province,
+      city: l.city,
+      ageMin: l.ageMin,
+      ageMax: l.ageMax,
+      deadline: dateIn(l.inDays),
+      startDate: l.startIn === null ? null : dateIn(l.startIn),
+      endDate: l.endIn === null ? null : dateIn(l.endIn),
+      isFree: l.isFree,
+      priceZar: l.priceZar,
+      inclusions: [...l.inclusions],
+      publishedAt: hoursAgo(24 * 10),
+      createdAt: hoursAgo(24 * 12),
+      updatedAt: hoursAgo(24 * 10),
+    });
+  }
+
+  for (const person of SHOWCASE_PEOPLE) {
+    set(`directoryProfiles/${person.uid}`, {
+      uid: person.uid,
+      role: person.role,
+      displayName: person.displayName,
+      sports: [...person.sports],
+      province: person.province,
+      city: person.city,
+      headline: person.headline,
+      tags: [...person.tags],
+      updatedAt: ts,
+    });
+  }
 
   // ---- memberships -----------------------------------------------------------
 
@@ -1192,6 +1757,18 @@ async function reset(db: Firestore, auth: Auth) {
     await deleteRecursive(db, `directoryProfiles/${id}`).catch(() => undefined);
   }
   for (const id of LISTING_IDS) await deleteRecursive(db, `listings/${id}`).catch(() => undefined);
+
+  // The showcase backdrop: organisations, their listings and the people listed alongside them.
+  for (const o of SHOWCASE_ORGS) {
+    await deleteRecursive(db, `organisations/${o.id}`).catch(() => undefined);
+    await deleteRecursive(db, `directoryProfiles/${o.id}`).catch(() => undefined);
+  }
+  for (const l of SHOWCASE_LISTINGS) {
+    await deleteRecursive(db, `listings/${l.id}`).catch(() => undefined);
+  }
+  for (const person of SHOWCASE_PEOPLE) {
+    await deleteRecursive(db, `directoryProfiles/${person.uid}`).catch(() => undefined);
+  }
   await deleteRecursive(db, `guardianLinks/${GUARDIAN_LINK}`).catch(() => undefined);
   await deleteRecursive(db, `sponsorshipRequests/${SPONSORSHIP}`).catch(() => undefined);
 

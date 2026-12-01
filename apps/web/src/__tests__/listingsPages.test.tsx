@@ -119,7 +119,7 @@ beforeEach(() => {
 describe('BrowseListingsPage', () => {
   it('shows an honest empty state when nothing is open', () => {
     at('/', <BrowseListingsPage kind="opportunity" />);
-    expect(screen.getByText(/No opportunities are open right now/)).toBeTruthy();
+    expect(screen.getByText(/No opportunities are open yet/)).toBeTruthy();
   });
   it('lists open listings, filters them and saves one', async () => {
     st.published = [

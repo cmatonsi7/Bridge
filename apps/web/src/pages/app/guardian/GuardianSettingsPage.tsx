@@ -79,7 +79,7 @@ export default function GuardianSettingsPage() {
   if (priv.status === 'loading') return <BootScreen label="Loading settings…" />;
   const u = state.profile;
   return (
-    <section className="sb-page active" id="sb-page-settings">
+    <section className="sb-page active sb-dash" id="sb-page-settings">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">ACCOUNT</div>

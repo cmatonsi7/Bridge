@@ -30,7 +30,7 @@ export default function ListingDetailPage() {
   const restricted = me?.user.status === 'restricted';
 
   return (
-    <section className="sb-page active" id="sb-page-listing">
+    <section className="sb-page active sb-dash" id="sb-page-listing">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">{l.kind === 'programme' ? 'PROGRAMME' : 'OPPORTUNITY'}</div>

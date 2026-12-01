@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Check } from 'lucide-react';
 import {
   CREDENTIAL_MAX_DOCS,
   CREDENTIAL_STATUS_LABELS,
@@ -44,7 +45,7 @@ export default function CoachCredentialsPage() {
 
   if (!me) return <BootScreen label="Loading…" />;
   return (
-    <section className="sb-page active" id="sb-page-credentials">
+    <section className="sb-page active sb-dash" id="sb-page-credentials">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">VERIFICATION</div>
@@ -90,133 +91,153 @@ function Body({ view, onChanged }: { view: CredentialsView; onChanged: () => voi
     }
   }
 
+  /* Verification is a journey with an order to it, so the page shows where the coach is in it
+     rather than three panels that each have to be read to work that out. */
+  const stage = verification.status === 'verified' ? 3 : verification.status === 'submitted' ? 2 : 1;
+  const mark = (n: number) => `sb-step ${stage > n ? 'is-done' : stage === n ? 'is-now' : ''}`.trim();
+
   return (
-    <div style={{ display: 'grid', gap: 16 }}>
-      <div className="sb-card" style={{ padding: 18 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <h2 style={{ margin: 0 }}>Verification</h2>
-          <span className={`sb-status ${STATUS_CLASS[verification.status] ?? 'closed'}`}>
-            {CREDENTIAL_STATUS_LABELS[verification.status]}
-          </span>
+    <div className="sb-card sb-steps" style={{ padding: 26 }}>
+      <div className={mark(1)}>
+        <div className="sb-step-mark" aria-hidden="true">
+          {stage > 1 ? <Check className="icon" /> : '1'}
         </div>
-        <p className="sb-meta" style={{ marginTop: 8 }}>
-          {CREDENTIAL_STATUS_MESSAGES[verification.status]}
-        </p>
-        {verification.status === 'submitted' && (
-          <p className="sb-field-hint" style={{ marginTop: 8 }}>
-            Sent for review on {fmtDate(verification.submittedAt)}.
+        <div className="sb-step-body" style={{ minWidth: 0, flex: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <h2 style={{ margin: 0, fontSize: 17, fontWeight: 800 }}>Verification</h2>
+            <span className={`sb-status ${STATUS_CLASS[verification.status] ?? 'closed'}`}>
+              {CREDENTIAL_STATUS_LABELS[verification.status]}
+            </span>
+          </div>
+          <p className="sb-meta" style={{ marginTop: 8 }}>
+            {CREDENTIAL_STATUS_MESSAGES[verification.status]}
           </p>
-        )}
-        {verification.status === 'rejected' && verification.decisionNote && (
-          <p className="sb-form-status err" style={{ marginTop: 8 }} role="status">
-            {verification.decisionNote}
-          </p>
-        )}
-        {verification.status === 'verified' && (
-          <p className="sb-field-hint" style={{ marginTop: 8 }}>
-            Verified on {fmtDate(verification.decidedAt)}.
-          </p>
-        )}
+          {verification.status === 'submitted' && (
+            <p className="sb-field-hint" style={{ marginTop: 8 }}>
+              Sent for review on {fmtDate(verification.submittedAt)}.
+            </p>
+          )}
+          {verification.status === 'rejected' && verification.decisionNote && (
+            <p className="sb-form-status err" style={{ marginTop: 8 }} role="status">
+              {verification.decisionNote}
+            </p>
+          )}
+          {verification.status === 'verified' && (
+            <p className="sb-field-hint" style={{ marginTop: 8 }}>
+              Verified on {fmtDate(verification.decidedAt)}.
+            </p>
+          )}
+        </div>
       </div>
 
-      <div className="sb-card" style={{ padding: 18 }}>
-        <h2 style={{ marginTop: 0 }}>Documents</h2>
-        {!CREDENTIAL_UPLOADS_ENABLED ? (
-          <>
-            <p className="sb-meta">
-              Document uploads are not switched on yet. Nothing is needed from you for now.
-            </p>
-            <p className="sb-field-hint">
-              In the meantime you can add your qualifications on your profile. When uploads open,
-              SportBridge will ask you for proof of each one, and only you and SportBridge staff will
-              ever see those documents.
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="sb-meta">
-              Upload proof of each qualification — a certificate, a licence or a letter. PDF, JPEG or
-              PNG, up to 5 MB each, {CREDENTIAL_MAX_DOCS} documents at most.
-            </p>
-            <p className="sb-field-hint">
-              Only you and SportBridge staff can ever see these. They are never shown on your profile or
-              in the Talent Directory.
-            </p>
-          </>
-        )}
+      <div className={mark(2)}>
+        <div className="sb-step-mark" aria-hidden="true">
+          {stage > 2 ? <Check className="icon" /> : '2'}
+        </div>
+        <div className="sb-step-body" style={{ minWidth: 0, flex: 1 }}>
+          <h2 style={{ margin: '7px 0 5px', fontSize: 17, fontWeight: 800 }}>Documents</h2>
+          {!CREDENTIAL_UPLOADS_ENABLED ? (
+            <>
+              <p className="sb-meta">
+                Document uploads are not switched on yet. Nothing is needed from you for now.
+              </p>
+              <p className="sb-field-hint">
+                In the meantime you can add your qualifications on your profile. When uploads open,
+                SportBridge will ask you for proof of each one, and only you and SportBridge staff will ever
+                see those documents.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="sb-meta">
+                Upload proof of each qualification — a certificate, a licence or a letter. PDF, JPEG or PNG,
+                up to 5 MB each, {CREDENTIAL_MAX_DOCS} documents at most.
+              </p>
+              <p className="sb-field-hint">
+                Only you and SportBridge staff can ever see these. They are never shown on your profile or in
+                the Talent Directory.
+              </p>
+            </>
+          )}
 
-        {!CREDENTIAL_UPLOADS_ENABLED ? null : documents.length === 0 ? (
-          <p className="sb-meta" style={{ marginTop: 12 }}>
-            Nothing uploaded yet.
-          </p>
-        ) : (
-          <ul className="sb-doc-list">
-            {documents.map((d) => (
-              <DocumentRow
-                key={d.id}
-                doc={d}
-                locked={locked || busy}
-                onRemove={() => act(() => removeCredential(d.id), `Removed ${d.fileName}.`)}
-              />
-            ))}
-          </ul>
-        )}
+          {!CREDENTIAL_UPLOADS_ENABLED ? null : documents.length === 0 ? (
+            <p className="sb-meta" style={{ marginTop: 12 }}>
+              Nothing uploaded yet.
+            </p>
+          ) : (
+            <ul className="sb-doc-list">
+              {documents.map((d) => (
+                <DocumentRow
+                  key={d.id}
+                  doc={d}
+                  locked={locked || busy}
+                  onRemove={() => act(() => removeCredential(d.id), `Removed ${d.fileName}.`)}
+                />
+              ))}
+            </ul>
+          )}
 
-        {CREDENTIAL_UPLOADS_ENABLED && !locked && documents.length < CREDENTIAL_MAX_DOCS && (
-          <UploadControl
-            busy={busy}
-            onPick={(file) => act(() => uploadCredential(file, null), `Uploaded ${file.name}.`)}
-          />
-        )}
+          {CREDENTIAL_UPLOADS_ENABLED && !locked && documents.length < CREDENTIAL_MAX_DOCS && (
+            <UploadControl
+              busy={busy}
+              onPick={(file) => act(() => uploadCredential(file, null), `Uploaded ${file.name}.`)}
+            />
+          )}
+        </div>
       </div>
 
-      <div className="sb-card" style={{ padding: 18 }}>
-        <h2 style={{ marginTop: 0 }}>Send for review</h2>
-        {!CREDENTIAL_UPLOADS_ENABLED && (
-          <p className="sb-meta">
-            Reviews are not open yet. SportBridge will let you know when you can send your
-            qualifications in — there is nothing to do until then.
-          </p>
-        )}
-        {CREDENTIAL_UPLOADS_ENABLED && qualificationCount === 0 && (
-          <p className="sb-meta">
-            Add at least one qualification on your profile first, then upload a document proving it.
-          </p>
-        )}
-        {CREDENTIAL_UPLOADS_ENABLED && qualificationCount > 0 && documents.length === 0 && (
-          <p className="sb-meta">Upload at least one document proving a qualification.</p>
-        )}
-        {canSubmit && (
-          <p className="sb-meta">
-            SportBridge will read your {documents.length === 1 ? 'document' : `${documents.length} documents`}{' '}
-            and let you know.
-          </p>
-        )}
-        {verification.status === 'submitted' && (
-          <p className="sb-meta">Your documents are with SportBridge. Nothing more to do for now.</p>
-        )}
-        {verification.status === 'verified' && (
-          <p className="sb-meta">You are verified. Nothing more to do.</p>
-        )}
-        {notice && (
-          <p className="sb-form-status" role="status">
-            {notice}
-          </p>
-        )}
-        {error && (
-          <p className="sb-form-status err" role="alert">
-            {error}
-          </p>
-        )}
-        <div className="sb-form-actions">
-          <button
-            type="button"
-            className="sb-btn primary"
-            disabled={!canSubmit || busy}
-            onClick={() => void act(submitCredentials, 'Sent to SportBridge for review.')}
-          >
-            {busy ? 'Working…' : 'Send for review'}
-          </button>
+      <div className={mark(3)}>
+        <div className="sb-step-mark" aria-hidden="true">
+          {stage > 3 ? <Check className="icon" /> : '3'}
+        </div>
+        <div className="sb-step-body" style={{ minWidth: 0, flex: 1 }}>
+          <h2 style={{ margin: '7px 0 5px', fontSize: 17, fontWeight: 800 }}>Send for review</h2>
+          {!CREDENTIAL_UPLOADS_ENABLED && (
+            <p className="sb-meta">
+              Reviews are not open yet. SportBridge will let you know when you can send your qualifications in
+              — there is nothing to do until then.
+            </p>
+          )}
+          {CREDENTIAL_UPLOADS_ENABLED && qualificationCount === 0 && (
+            <p className="sb-meta">
+              Add at least one qualification on your profile first, then upload a document proving it.
+            </p>
+          )}
+          {CREDENTIAL_UPLOADS_ENABLED && qualificationCount > 0 && documents.length === 0 && (
+            <p className="sb-meta">Upload at least one document proving a qualification.</p>
+          )}
+          {canSubmit && (
+            <p className="sb-meta">
+              SportBridge will read your{' '}
+              {documents.length === 1 ? 'document' : `${documents.length} documents`} and let you know.
+            </p>
+          )}
+          {verification.status === 'submitted' && (
+            <p className="sb-meta">Your documents are with SportBridge. Nothing more to do for now.</p>
+          )}
+          {verification.status === 'verified' && (
+            <p className="sb-meta">You are verified. Nothing more to do.</p>
+          )}
+          {notice && (
+            <p className="sb-form-status" role="status">
+              {notice}
+            </p>
+          )}
+          {error && (
+            <p className="sb-form-status err" role="alert">
+              {error}
+            </p>
+          )}
+          <div className="sb-form-actions">
+            <button
+              type="button"
+              className="sb-btn primary"
+              disabled={!canSubmit || busy}
+              onClick={() => void act(submitCredentials, 'Sent to SportBridge for review.')}
+            >
+              {busy ? 'Working…' : 'Send for review'}
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -237,8 +258,7 @@ function DocumentRow({
       <div style={{ minWidth: 0 }}>
         <strong style={{ display: 'block', overflowWrap: 'anywhere' }}>{doc.fileName}</strong>
         <span className="sb-meta">
-          {credentialTypeLabel(doc.contentType)} · {kb(doc.sizeBytes)} · uploaded{' '}
-          {fmtDate(doc.uploadedAt)}
+          {credentialTypeLabel(doc.contentType)} · {kb(doc.sizeBytes)} · uploaded {fmtDate(doc.uploadedAt)}
         </span>
       </div>
       <button type="button" className="sb-btn" disabled={locked} onClick={onRemove}>

@@ -25,7 +25,7 @@ export default function AthleteProgressPage() {
   const { percent, items } = athleteCompletion(profile.data, achievements.data.length);
 
   return (
-    <section className="sb-page active" id="sb-page-progress">
+    <section className="sb-page active sb-dash" id="sb-page-progress">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">DEVELOPMENT</div>
