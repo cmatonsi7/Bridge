@@ -411,7 +411,7 @@
 }
 .sb-dash .sb-ring span {
   font-size: 26px;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: -0.03em;
 }
 .sb-dash .sb-checks {
@@ -497,4 +497,50 @@
   .sb-dash .sb-tabs button {
     white-space: nowrap;
   }
+}
+
+/* ==========================================================================
+   Typography
+   --------------------------------------------------------------------------
+   The typeface itself is set in fonts.css. This is the rhythm around it: the
+   sizes the prototype used were tuned for Inter, and Plus Jakarta Sans sits a
+   little wider with a slightly smaller x-height, so small text needed a point
+   and long paragraphs needed more room between lines.
+   ========================================================================== */
+
+#sbApp {
+  /* Without this, the heavier weights render thick and muddy on macOS. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Secondary text carries most of the detail on these pages — dates, locations,
+   organisation names — so it is the last thing that should be hard to read. */
+#sbApp .sb-dash .sb-meta,
+#sbApp .sb-dash .sb-field-hint {
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+#sbApp .sb-dash p {
+  line-height: 1.6;
+}
+#sbApp .sb-dash .sb-page-head p {
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 680px;
+}
+
+/* Plus Jakarta Sans is wide at display sizes; pulling the tracking in keeps big
+   headings from drifting apart. */
+#sbApp .sb-dash h1,
+#sbApp .sb-dash h2,
+#sbApp .sb-dash h3 {
+  font-feature-settings: 'ss01';
+}
+
+/* The prototype asked for weight 900 in places. This family tops out at 800, and
+   a browser left to invent the difference smears the letterforms. */
+#sbApp .sb-dash [class*='sb-'] {
+  font-synthesis-weight: none;
 }

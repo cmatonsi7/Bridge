@@ -4,6 +4,7 @@ import { WITHDRAWABLE } from '@sportbridge/shared';
 import { ApiError } from '../../lib/apiClient';
 import { withdrawApplication, type ApplicationWithId } from './applicationsService';
 import { StatusBadge } from './StatusBadge';
+import { StatusRail } from './StatusRail';
 
 /** One application, from the applicant's (or parent's) side, with withdraw. */
 export function ApplicationRow({ app, who = 'you' }: { app: ApplicationWithId; who?: 'you' | 'parent' }) {
@@ -51,6 +52,7 @@ export function ApplicationRow({ app, who = 'you' }: { app: ApplicationWithId; w
         </div>
         <StatusBadge status={app.status} />
       </div>
+      <StatusRail status={app.status} />
       {app.orgMessage && (
         <p className="sb-meta" style={{ marginTop: 8 }}>
           <b>Message from {app.orgName}:</b> “{app.orgMessage}”

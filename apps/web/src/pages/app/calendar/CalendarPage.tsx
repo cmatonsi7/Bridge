@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { type CalendarEntryInput } from '@sportbridge/shared';
+import { CalendarPlus } from 'lucide-react';
 import { useSignedInUser } from '../../../features/account/useSignedInUser';
+import { EmptyState } from '../../../components/EmptyState';
 import { useMyChildren } from '../../../features/guardian/guardianService';
 import { BootScreen } from '../../../app/guards';
 import {
@@ -20,6 +22,10 @@ const errorText = (e: unknown) => (e instanceof Error ? e.message : 'Something w
 const fmt = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-ZA', { dateStyle: 'medium' });
 const today = () => new Date().toISOString().slice(0, 10);
+/** Day number and short month, for the date chip on each entry. */
+const dayOf = (iso: string) => String(Number(iso.slice(8, 10)));
+const monthOf = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-ZA', { month: 'short', timeZone: 'UTC' });
 
 const SOURCE_LABEL: Record<CalendarItem['source'], string> = {
   manual: '',
@@ -121,7 +127,9 @@ function ChildCalendar({ childUid, childName }: { childUid: string; childName: s
       )}
       {events.status === 'ready' &&
         (events.data.length === 0 ? (
-          <div className="sb-card sb-empty">Nothing coming up for {childName} yet.</div>
+          <EmptyState icon={CalendarPlus} title={`Nothing coming up for ${childName}`}>
+            Dates appear here once an application of theirs is accepted.
+          </EmptyState>
         ) : (
           <ItemList items={events.data} />
         ))}
@@ -162,9 +170,11 @@ function CalendarBody({
         />
       )}
       {items.length === 0 ? (
-        <div className="sb-card sb-empty">
-          Nothing coming up. Add an event, or it will fill in on its own.
-        </div>
+        <EmptyState icon={CalendarPlus} title="Nothing coming up">
+          Trial dates, programme start dates and closing dates fill in here on their own once an application
+          is accepted.
+          {canAdd ? ' Anything else, add it with the button above.' : ''}
+        </EmptyState>
       ) : (
         <ItemList items={items} entries={entries} onEdit={canAdd ? setEditing : undefined} uid={uid} />
       )}
@@ -185,38 +195,46 @@ function ItemList({
 }) {
   const [error, setError] = useState<string | null>(null);
   const byId = new Map(entries.map((e) => [`manual-${e.id}`, e]));
+  const todayIso = today();
   return (
-    <div style={{ display: 'grid', gap: 10 }}>
+    <div className="sb-card-list" style={{ display: 'grid', gap: 10 }}>
       {items.map((it) => {
         const manual = byId.get(it.id);
+        const past = (it.endDate ?? it.date) < todayIso;
         return (
-          <div key={it.id} className="sb-card" style={{ padding: 14 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-              <div>
-                <strong>{it.title}</strong>
-                {it.subtitle && <span className="sb-meta"> · {it.subtitle}</span>}
-                {SOURCE_LABEL[it.source] && <p className="sb-meta">{SOURCE_LABEL[it.source]}</p>}
-                {it.note && <p style={{ margin: '4px 0 0' }}>{it.note}</p>}
-              </div>
-              <div style={{ textAlign: 'right' }}>
-                <div>{fmt(it.date)}</div>
-                {it.endDate && <div className="sb-meta">to {fmt(it.endDate)}</div>}
-              </div>
+          <div key={it.id} className={`sb-card sb-entry${past ? ' is-past' : ''}`}>
+            <div className="sb-date-chip" aria-hidden="true">
+              <b>{dayOf(it.date)}</b>
+              <span>{monthOf(it.date)}</span>
             </div>
-            {manual && uid && (
-              <div className="sb-form-actions" style={{ justifyContent: 'flex-start', marginTop: 8 }}>
-                <button type="button" className="sb-btn" onClick={() => onEdit?.(manual)}>
-                  Edit
-                </button>
-                <button
-                  type="button"
-                  className="sb-btn"
-                  onClick={() => deleteCalendarEntry(uid, manual.id).catch((e) => setError(errorText(e)))}
-                >
-                  Remove
-                </button>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+                <div>
+                  <strong style={{ fontSize: 15.5 }}>{it.title}</strong>
+                  {it.subtitle && <span className="sb-meta"> · {it.subtitle}</span>}
+                  {SOURCE_LABEL[it.source] && <p className="sb-meta">{SOURCE_LABEL[it.source]}</p>}
+                  {it.note && <p style={{ margin: '4px 0 0' }}>{it.note}</p>}
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  <div className="sb-meta">{fmt(it.date)}</div>
+                  {it.endDate && <div className="sb-meta">to {fmt(it.endDate)}</div>}
+                </div>
               </div>
-            )}
+              {manual && uid && (
+                <div className="sb-form-actions" style={{ justifyContent: 'flex-start', marginTop: 8 }}>
+                  <button type="button" className="sb-btn" onClick={() => onEdit?.(manual)}>
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="sb-btn"
+                    onClick={() => deleteCalendarEntry(uid, manual.id).catch((e) => setError(errorText(e)))}
+                  >
+                    Remove
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         );
       })}

@@ -2,8 +2,10 @@ import { useNavigate } from 'react-router-dom';
 import { useListing, type ListingWithId } from '../../../features/listings/listingsService';
 import { ListingCard } from '../../../features/listings/ListingCard';
 import { useSaveToggle } from '../../../features/listings/useSaveToggle';
+import { Heart } from 'lucide-react';
 import { useSignedInUser } from '../../../features/account/useSignedInUser';
-import { BootScreen } from '../../../app/guards';
+import { EmptyState } from '../../../components/EmptyState';
+import { SkeletonMediaCards } from '../../../components/Skeleton';
 import type { SavedListingDoc } from '@sportbridge/shared';
 
 function SavedItem({
@@ -14,7 +16,15 @@ function SavedItem({
   onToggle: (l: ListingWithId) => void;
 }) {
   const listing = useListing(item.listingId);
-  if (listing.status === 'loading') return <div className="sb-card sb-empty">Loading…</div>;
+  if (listing.status === 'loading')
+    return (
+      <div className="sb-card sk-card has-img" aria-hidden="true">
+        <div className="sk sk-img" />
+        <div className="sk sk-line w-30" style={{ marginTop: 16 }} />
+        <div className="sk sk-title" />
+        <div className="sk sk-line w-70" />
+      </div>
+    );
   if (listing.status !== 'ready' || !listing.data) {
     return (
       <div className="sb-card" style={{ padding: 16 }}>
@@ -41,30 +51,44 @@ export default function SavedPage() {
   const navigate = useNavigate();
   const me = useSignedInUser();
   const { saved, toggle } = useSaveToggle(me?.uid);
-  if (saved.status === 'loading') return <BootScreen label="Loading saved items…" />;
+  const head = (
+    <div className="sb-page-head">
+      <div>
+        <div className="sb-kicker">YOUR SHORTLIST</div>
+        <h1>Saved</h1>
+        <p>Keep track of opportunities and programmes you want to revisit.</p>
+      </div>
+    </div>
+  );
+  if (saved.status === 'loading')
+    return (
+      <section className="sb-page active sb-dash" id="sb-page-saved">
+        {head}
+        <SkeletonMediaCards count={3} label="Loading saved items…" />
+      </section>
+    );
   if (saved.status === 'error')
     return (
-      <div className="sb-card sb-empty" role="alert">
-        {saved.message}
-      </div>
+      <section className="sb-page active sb-dash" id="sb-page-saved">
+        {head}
+        <div className="sb-card sb-empty" role="alert">
+          {saved.message}
+        </div>
+      </section>
     );
   const items = [...saved.data].sort((a, b) => b.savedAt.localeCompare(a.savedAt));
   return (
     <section className="sb-page active sb-dash" id="sb-page-saved">
-      <div className="sb-page-head">
-        <div>
-          <div className="sb-kicker">YOUR SHORTLIST</div>
-          <h1>Saved</h1>
-          <p>Keep track of opportunities and programmes you want to revisit.</p>
-        </div>
-      </div>
+      {head}
       {items.length === 0 ? (
-        <div className="sb-card sb-empty">
-          Nothing saved yet. Tap the heart on any opportunity or programme to keep it here.{' '}
-          <button type="button" className="auth-link" onClick={() => navigate('/app/opportunities')}>
-            Browse opportunities
-          </button>
-        </div>
+        <EmptyState
+          icon={Heart}
+          title="Nothing saved yet"
+          action={{ label: 'Browse opportunities', onClick: () => navigate('/app/opportunities') }}
+        >
+          Tap the heart on any opportunity or programme and it waits for you here, so you can think it over
+          before the closing date.
+        </EmptyState>
       ) : (
         <div className="sb-grid-3">
           {items.map((i) => (

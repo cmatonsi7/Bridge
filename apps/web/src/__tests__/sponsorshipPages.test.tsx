@@ -157,14 +157,14 @@ describe('Sponsorship page', () => {
     page();
     expect(screen.getByRole('heading', { name: 'Support athletes' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'My request' })).toBeNull();
-    expect(screen.getByText(/No athletes are asking for support right now/)).toBeTruthy();
+    expect(screen.getByText(/Nobody is asking for support right now/)).toBeTruthy();
   });
 
   it('an under-18 athlete is told plainly they cannot ask, and sees no requests', () => {
     st.isMinor = true;
     st.open = [request()];
     page();
-    expect(screen.getByText(/Under-18s cannot ask for sponsorship/)).toBeTruthy();
+    expect(screen.getByText(/Sponsorship is not open to under-18s/)).toBeTruthy();
     expect(screen.queryByText('Boots for the season')).toBeNull();
   });
 

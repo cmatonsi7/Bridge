@@ -9,7 +9,10 @@ import {
   type SponsorshipRequestInput,
 } from '@sportbridge/shared';
 import { useSignedInUser } from '../../../features/account/useSignedInUser';
+import { HandHeart, HeartHandshake, Inbox } from 'lucide-react';
 import { BootScreen } from '../../../app/guards';
+import { EmptyState } from '../../../components/EmptyState';
+import { SkeletonRows } from '../../../components/Skeleton';
 import {
   answerOffer,
   closeSponsorshipRequest,
@@ -55,10 +58,10 @@ export default function SponsorshipPage() {
         </div>
       </div>
       {me?.user.isMinor ? (
-        <div className="sb-card sb-empty">
-          Under-18s cannot ask for sponsorship on SportBridge. A parent or guardian will be able to ask for
-          you once this opens.
-        </div>
+        <EmptyState icon={Inbox} title="Sponsorship is not open to under-18s">
+          A parent or guardian will be able to ask on your behalf once this opens. Nothing about you is shown
+          to anyone in the meantime.
+        </EmptyState>
       ) : (
         <>
           <nav className="sb-tabs" aria-label="Sponsorship sections">
@@ -85,7 +88,7 @@ export default function SponsorshipPage() {
 function MyRequest({ uid }: { uid: string }) {
   const mine = useMyRequests(uid);
   const received = useOffersReceived(uid);
-  if (mine.status === 'loading') return <BootScreen label="Loading your request…" />;
+  if (mine.status === 'loading') return <SkeletonRows count={2} label="Loading your request…" />;
   if (mine.status === 'error')
     return (
       <div className="sb-card sb-empty" role="alert">
@@ -241,7 +244,7 @@ function RequestCard({
   const [error, setError] = useState<string | null>(null);
   const Heading = headingLevel;
   return (
-    <article className="sb-card" style={{ padding: 16 }}>
+    <article className="sb-card" style={{ padding: 20 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
         <div>
           <Heading style={{ margin: 0 }}>{r.title}</Heading>
@@ -250,11 +253,20 @@ function RequestCard({
           </p>
         </div>
         <div style={{ textAlign: 'right' }}>
-          <strong>{rand(r.amountZar)}</strong>
-          <div className="sb-meta">
+          <strong style={{ fontSize: 26, fontWeight: 800, letterSpacing: '-0.03em' }}>
+            {rand(r.amountZar)}
+          </strong>
+          <div className="sb-meta" style={{ marginTop: 2 }}>
             {r.category}
-            {live && ` · ${daysLeft(r.expiresAt)} days left`}
           </div>
+          {live && (
+            <span
+              className={`sb-countdown${daysLeft(r.expiresAt) <= 14 ? ' is-soon' : ''}`}
+              style={{ marginTop: 6 }}
+            >
+              {daysLeft(r.expiresAt)} days left
+            </span>
+          )}
         </div>
       </div>
       <p style={{ lineHeight: 1.6, margin: '10px 0' }}>{r.story}</p>
@@ -343,7 +355,7 @@ function OfferReceived({ o }: { o: OfferWithId }) {
 function Browse({ uid }: { uid: string }) {
   const open = useOpenRequests();
   const made = useOffersMade(uid);
-  if (open.status === 'loading') return <BootScreen label="Loading requests…" />;
+  if (open.status === 'loading') return <SkeletonRows count={3} label="Loading requests…" />;
   if (open.status === 'error')
     return (
       <div className="sb-card sb-empty" role="alert">
@@ -354,10 +366,13 @@ function Browse({ uid }: { uid: string }) {
   const list = open.data.filter((r) => isLiveRequest(r) && r.requesterUid !== uid);
   if (!list.length)
     return (
-      <div className="sb-card sb-empty">No athletes are asking for support right now. Check back soon.</div>
+      <EmptyState icon={HandHeart} title="Nobody is asking for support right now">
+        When an athlete asks for help with a sporting cost — entry fees, travel, kit — their request appears
+        here with their story, and you can offer to help.
+      </EmptyState>
     );
   return (
-    <div style={{ display: 'grid', gap: 14 }}>
+    <div className="sb-card-list" style={{ display: 'grid', gap: 14 }}>
       {list.map((r) => (
         <div key={r.id}>
           <RequestCard r={r} />
@@ -446,7 +461,7 @@ function OfferBox({ r, offered }: { r: RequestWithId; offered: boolean }) {
 function OffersMade({ uid }: { uid: string }) {
   const made = useOffersMade(uid);
   const [error, setError] = useState<string | null>(null);
-  if (made.status === 'loading') return <BootScreen label="Loading your offers…" />;
+  if (made.status === 'loading') return <SkeletonRows count={2} label="Loading your offers…" />;
   if (made.status === 'error')
     return (
       <div className="sb-card sb-empty" role="alert">
@@ -454,7 +469,12 @@ function OffersMade({ uid }: { uid: string }) {
       </div>
     );
   if (!made.data.length)
-    return <div className="sb-card sb-empty">You haven’t offered to help anyone yet.</div>;
+    return (
+      <EmptyState icon={HeartHandshake} title="You haven’t offered to help anyone yet">
+        Offers you make appear here with where each one stands. SportBridge introduces you once the athlete
+        accepts, and never handles the money itself.
+      </EmptyState>
+    );
   return (
     <div style={{ display: 'grid', gap: 12 }}>
       {made.data.map((o) => (
