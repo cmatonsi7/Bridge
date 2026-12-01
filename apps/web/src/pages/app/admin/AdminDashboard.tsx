@@ -32,7 +32,7 @@ export default function AdminDashboard() {
   const open = (key: TabKey) => setParams(key === 'overview' ? {} : { tab: key }, { replace: false });
 
   return (
-    <section className="sb-page active" id="sb-page-admin">
+    <section className="sb-page active sb-dash" id="sb-page-admin">
       <div className="sb-page-head">
         <div>
           <div className="sb-kicker">PLATFORM ADMIN</div>

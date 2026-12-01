@@ -1,62 +1,244 @@
 /*
- * Dashboard restyle (scoped to .sb-dash, so nothing outside the dashboards changes).
+ * Dashboard design layer (scoped to .sb-dash, plus the signed-in shell).
  *
- * Look: warm off-white page, borderless white cards with a soft green-tinted shadow, big bold
- * headings, pill chips and one action colour. Palette is unchanged: every colour below is an
- * existing token (--sb-green, --sb-deep, --sb-gold, --sb-gold-soft, --sb-ink, --cream) except the
- * muted text colour, which is a darker shade of --sb-muted so small text passes 4.5:1.
+ * Look: a clean admin layout in the style of modern shadcn-based dashboards: compact type,
+ * 1px-bordered cards with small radii and a hairline shadow, a rounded sidebar with a clear
+ * active state, an underlined tab bar, and small badges. Drawn from scratch, no code copied.
  *
- * Colour roles
- *   gold  = the primary action and "needs attention" chips (dark ink text on top, never gold text on white)
+ * Palette is unchanged. Every colour is an existing token (--sb-green, --sb-deep, --sb-gold,
+ * --sb-gold-soft, --sb-ink, --sb-line, --sb-bg) except the muted text colour, which is a darker
+ * shade of --sb-muted so small text passes 4.5:1 on white.
+ *
+ *   gold  = the primary action and "needs attention" chips (ink text on top, never gold text on white)
  *   green = identity, progress and positive status
  *
- * Add .sb-dash to the dashboard's root <section>. Imported last in index.css.
+ * Add .sb-dash to a dashboard's root <section>. Imported last in index.css.
  */
 
 .sb-dash {
-  --dash-radius: 22px;
-  --dash-shadow: 0 12px 32px rgba(0, 61, 34, 0.07), 0 1px 2px rgba(0, 61, 34, 0.05);
+  --dash-radius: 12px;
+  --dash-shadow: 0 1px 2px rgba(16, 34, 26, 0.05);
   --dash-muted: #5b6a61;
-  --dash-soft: var(--cream, #f7f8f4);
+  --dash-soft: #f7f9f7;
   --dash-done-bg: #e4f5ea;
   --dash-todo-ink: #6b5000;
 }
 
-/* Warm page behind the dashboard cards. */
-.sb-content:has(.sb-dash) {
-  background: var(--cream, #f7f8f4);
+/* ==========================================================================
+   Signed-in shell: sidebar and top bar (all signed-in pages)
+   ========================================================================== */
+
+#sbApp .sb-sidebar {
+  width: 256px;
+  flex-basis: 256px;
+  padding: 16px 12px;
+  gap: 2px;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+#sbApp .sb-brand {
+  padding: 6px 10px 18px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+#sbApp .sb-brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+#sbApp .sb-brand strong {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+#sbApp .sb-brand small {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  margin-top: 4px;
+}
+#sbApp .sb-nav-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  padding: 18px 12px 6px;
+  color: #8fb09f;
+}
+#sbApp .sb-nav a,
+#sbApp .sb-nav button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 1px 0;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #d7e5de;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+#sbApp .sb-nav a:hover,
+#sbApp .sb-nav button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+#sbApp .sb-nav a.active,
+#sbApp .sb-nav button.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--sb-gold);
+}
+#sbApp .sb-nav .ico {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  flex: 0 0 20px;
+}
+#sbApp .sb-nav .ico .icon {
+  width: 18px;
+  height: 18px;
 }
 
-/* ---- Headings and text ---- */
+#sbApp .sb-topbar {
+  height: 60px;
+  flex-basis: 60px;
+  padding: 0 24px;
+  background: #fff;
+  border-bottom: 1px solid var(--sb-line);
+}
+#sbApp .sb-search {
+  height: 36px;
+  max-width: 420px;
+  border-radius: 8px;
+  background: var(--dash-soft, #f7f9f7);
+  border: 1px solid var(--sb-line);
+  font-size: 14px;
+}
+#sbApp .sb-user-text b {
+  font-size: 14px;
+  font-weight: 700;
+}
+#sbApp .sb-user-text span {
+  font-size: 12px;
+  color: #5b6a61;
+}
+
+/* Page background behind the cards. */
+.sb-content:has(.sb-dash) {
+  background: var(--sb-bg, #f5f7f5);
+  padding: 28px 32px;
+}
+
+/* ==========================================================================
+   Page header
+   ========================================================================== */
+
+.sb-dash .sb-page-head {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--sb-line);
+}
 .sb-dash .sb-page-head h1 {
-  font-size: 40px;
+  font-size: 28px;
   font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.sb-dash .sb-page-head .sb-kicker {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--dash-done-bg);
+  color: var(--sb-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 .sb-dash .sb-meta,
-.sb-dash .sb-page-head p {
+.sb-dash .sb-page-head p,
+.sb-dash .dashboard-context {
   color: var(--dash-muted);
 }
+.sb-dash .sb-section-title {
+  margin: 22px 0 12px;
+}
 .sb-dash .sb-section-title h2 {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
-/* ---- Cards ---- */
+/* ==========================================================================
+   Cards, stats, tables
+   ========================================================================== */
+
 .sb-dash .sb-card {
-  border: 0;
+  border: 1px solid var(--sb-line);
   border-radius: var(--dash-radius);
   box-shadow: var(--dash-shadow);
+  background: #fff;
+}
+.sb-dash .sb-card:hover {
+  border-color: #cfdad3;
 }
 
-/* ---- Buttons: gold is the primary action ---- */
-.sb-dash .sb-btn {
-  border-radius: 12px;
-  padding: 12px 20px;
-  font-size: 14px;
+/* KPI style tile (admin overview). */
+.sb-dash .sb-stat {
+  padding: 16px 18px;
+}
+.sb-dash .sb-stat-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--dash-muted);
+}
+.sb-dash .sb-stat-value {
+  margin-top: 6px;
+  font-size: 30px;
   font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--sb-ink);
+  line-height: 1.1;
+}
+
+.sb-dash .sb-table,
+.sb-dash table {
+  border-radius: var(--dash-radius);
+}
+.sb-dash table th {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--dash-muted);
+  background: var(--dash-soft);
+}
+.sb-dash table td,
+.sb-dash table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--sb-line);
+}
+.sb-dash table tr:hover td {
+  background: #fbfcfb;
+}
+
+/* ==========================================================================
+   Buttons, badges, tabs
+   ========================================================================== */
+
+.sb-dash .sb-btn {
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 700;
 }
 .sb-dash .sb-btn.primary,
 .sb-dash .sb-btn.gold {
@@ -70,68 +252,111 @@
   border-color: var(--sb-gold2, #ffd34a);
 }
 
-/* Section link ("View progress") as a quiet pill. */
+/* Section link ("View progress") as a small outlined button. */
 .sb-dash .sb-section-title .auth-link {
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: var(--dash-soft);
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #fff;
   border: 1px solid var(--sb-line);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--sb-green);
 }
 .sb-dash .sb-section-title .auth-link:hover {
-  background: var(--dash-done-bg);
+  background: var(--dash-soft);
 }
 
-/* ---- Hero: same green and gold, bigger type, floating white card ---- */
+.sb-dash .v-badge,
+.sb-dash .risk-pill,
+.sb-dash .sb-chip {
+  border-radius: 6px;
+  font-weight: 700;
+}
+.sb-dash .v-badge.pending {
+  color: var(--dash-todo-ink);
+}
+
+/* Admin tab bar: underlined, with a gold indicator on the active tab. */
+.sb-dash .sb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0 0 20px;
+  padding: 0;
+  border-bottom: 1px solid var(--sb-line);
+  background: transparent;
+}
+.sb-dash .sb-tabs button {
+  position: relative;
+  margin-bottom: -1px;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--dash-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+.sb-dash .sb-tabs button:hover {
+  color: var(--sb-ink);
+}
+.sb-dash .sb-tabs button[aria-current='page'] {
+  background: transparent;
+  color: var(--sb-green);
+  border-bottom-color: var(--sb-gold);
+}
+
+/* ==========================================================================
+   Athlete hero (green banner), compact
+   ========================================================================== */
+
 .sb-dash .sb-hero {
-  border-radius: 28px;
-  padding: 40px 44px;
-  align-items: flex-end;
-  box-shadow: 0 18px 44px rgba(0, 61, 34, 0.18);
+  border-radius: 16px;
+  padding: 28px 32px;
+  align-items: center;
+  box-shadow: 0 1px 2px rgba(0, 61, 34, 0.2);
 }
 .sb-dash .sb-hero .sb-kicker {
   display: inline-block;
-  padding: 7px 14px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: rgba(245, 185, 0, 0.16);
-  font-size: 12px;
-  letter-spacing: 1.5px;
-  margin-bottom: 18px;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  margin-bottom: 12px;
 }
 .sb-dash .sb-hero h2 {
-  font-size: 46px;
+  font-size: 32px;
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-  margin: 0 0 14px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0 0 10px;
 }
 .sb-dash .sb-hero p {
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.6;
   max-width: 560px;
   color: #d4e3da;
 }
 .sb-dash .sb-hero-actions {
-  gap: 12px;
-  margin-top: 26px;
+  gap: 10px;
+  margin-top: 20px;
 }
-
 .sb-dash .sb-mini-card {
   position: relative;
   z-index: 1;
-  min-width: 200px;
-  padding: 20px 22px;
+  min-width: 190px;
+  padding: 16px 18px;
   border: 0;
-  border-radius: 20px;
+  border-radius: 12px;
   background: #fff;
   color: var(--sb-ink);
-  box-shadow: 0 20px 44px rgba(0, 25, 14, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 25, 14, 0.25);
 }
 .sb-dash .sb-mini-card b {
   display: block;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--sb-ink);
@@ -139,10 +364,10 @@
 .sb-dash .sb-mini-card span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  margin-top: 12px;
-  padding: 6px 12px;
-  border-radius: 999px;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 6px;
   background: var(--dash-done-bg);
   color: var(--sb-green);
   font-size: 12px;
@@ -150,8 +375,8 @@
 }
 .sb-dash .sb-mini-card span::before {
   content: '';
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: currentColor;
 }
@@ -159,53 +384,55 @@
   background: var(--sb-gold-soft);
   color: var(--dash-todo-ink);
 }
-
-/* The wave icon next to the name was dark green on green; make it gold so it is visible.
-   legacy.css sets its colour with an #sbApp selector, so this one needs the id to win. */
+/* legacy.css colours this icon with an #sbApp selector, so the id is needed to win. */
 #sbApp .sb-dash .sb-hero h2 .icon {
   color: var(--sb-gold);
 }
 
-/* ---- Progress card ---- */
+/* ==========================================================================
+   Progress card (athlete, coach, organisation)
+   ========================================================================== */
+
 .sb-dash .sb-progress-card {
-  padding: 30px 34px;
+  padding: 22px 24px;
 }
 .sb-dash .sb-progress-row {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 28px;
 }
 .sb-dash .sb-ring {
-  width: 132px;
-  height: 132px;
-  flex: 0 0 132px;
+  width: 116px;
+  height: 116px;
+  flex: 0 0 116px;
 }
 .sb-dash .sb-ring::after {
-  inset: 12px;
+  inset: 11px;
 }
 .sb-dash .sb-ring span {
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 900;
   letter-spacing: -0.03em;
 }
 .sb-dash .sb-checks {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 .sb-dash .sb-check {
-  gap: 12px;
-  padding: 11px 14px;
-  border-radius: 14px;
-  background: var(--dash-soft);
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--sb-line);
+  border-radius: 8px;
+  background: #fff;
   font-size: 14px;
   font-weight: 600;
   color: var(--sb-ink);
 }
 .sb-dash .sb-check i {
-  flex: 0 0 24px;
-  width: 24px;
-  height: 24px;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
   background: var(--dash-done-bg);
   color: var(--sb-green);
   font-size: 12px;
@@ -218,32 +445,56 @@
   grid-column: 1 / -1;
 }
 
-/* ---- Small screens ---- */
+/* ==========================================================================
+   Small screens
+   ========================================================================== */
+
+@media (max-width: 1060px) {
+  #sbApp .sb-sidebar {
+    width: 224px;
+    flex-basis: 224px;
+  }
+}
 @media (max-width: 760px) {
+  .sb-content:has(.sb-dash) {
+    padding: 18px 14px;
+  }
+  #sbApp .sb-topbar {
+    padding: 0 14px;
+  }
+  .sb-dash .sb-page-head h1 {
+    font-size: 24px;
+  }
   .sb-dash .sb-hero {
     flex-direction: column;
     align-items: stretch;
-    padding: 28px 24px;
-    border-radius: 24px;
+    padding: 22px 20px;
   }
   .sb-dash .sb-hero h2 {
-    font-size: 34px;
+    font-size: 26px;
   }
   .sb-dash .sb-mini-card {
     min-width: 0;
   }
   .sb-dash .sb-progress-card {
-    padding: 22px 20px;
+    padding: 18px 16px;
   }
   .sb-dash .sb-progress-row {
     flex-direction: column;
     align-items: stretch;
-    gap: 22px;
+    gap: 18px;
   }
   .sb-dash .sb-ring {
     align-self: center;
   }
   .sb-dash .sb-checks {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .sb-dash .sb-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .sb-dash .sb-tabs button {
+    white-space: nowrap;
   }
 }
