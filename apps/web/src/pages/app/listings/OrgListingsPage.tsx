@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Megaphone } from 'lucide-react';
 import { formatDate, isOpen, type ListingKind } from '@sportbridge/shared';
 import {
   closeListing,
@@ -10,6 +11,9 @@ import { useMyOrganisation } from '../../../features/organisation/useMyOrganisat
 import { OrgUnavailable } from '../../../features/organisation/OrgUnavailable';
 import { useToast } from '../../../components/Toast';
 import { BootScreen } from '../../../app/guards';
+import { EmptyState } from '../../../components/EmptyState';
+import { deadlineLabel } from '../../../features/listings/deadline';
+import { listingImage } from '../../../features/listings/listingImage';
 
 /**
  * Three different things, which used to look the same on screen:
@@ -44,6 +48,9 @@ export function OrgListingsPage({ kind }: { kind: ListingKind }) {
   const items = mine.data
     .filter((l) => l.kind === kind)
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+
+  const liveCount = items.filter((l) => l.status === 'published' && isOpen(l)).length;
+  const draftCount = items.filter((l) => l.status === 'draft').length;
 
   async function close(l: ListingWithId) {
     if (!window.confirm(`Close “${l.title}”? It will no longer appear in search.`)) return;
@@ -94,70 +101,83 @@ export function OrgListingsPage({ kind }: { kind: ListingKind }) {
           </div>
         </div>
       )}
+      {items.length > 0 && (
+        <div className="sb-stat-grid sb-mine-stats">
+          <div className="sb-card sb-stat">
+            <div className="sb-stat-label">Live</div>
+            <div className="sb-stat-value">{liveCount}</div>
+          </div>
+          <div className="sb-card sb-stat">
+            <div className="sb-stat-label">Drafts</div>
+            <div className="sb-stat-value">{draftCount}</div>
+          </div>
+          <div className="sb-card sb-stat">
+            <div className="sb-stat-label">Ended</div>
+            <div className="sb-stat-value">{items.length - liveCount - draftCount}</div>
+          </div>
+        </div>
+      )}
       {items.length === 0 ? (
-        <div className="sb-card sb-empty">
-          You haven’t created any {kind === 'programme' ? 'programmes' : 'opportunities'} yet.
-        </div>
+        <EmptyState
+          icon={Megaphone}
+          title={`No ${kind === 'programme' ? 'programmes' : 'opportunities'} yet`}
+        >
+          You haven’t created any {kind === 'programme' ? 'programmes' : 'opportunities'} yet. Create one and
+          families across South Africa can find it.
+        </EmptyState>
       ) : (
-        <div className="sb-card" style={{ padding: 0, overflowX: 'auto' }}>
-          <table className="sb-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead>
-              <tr>
-                <th style={{ textAlign: 'left', padding: 12 }}>Title</th>
-                <th style={{ textAlign: 'left', padding: 12 }}>Status</th>
-                <th style={{ textAlign: 'left', padding: 12 }}>Closes</th>
-                <th style={{ textAlign: 'right', padding: 12 }}>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((l) => {
-                const s = status(l);
-                return (
-                  <tr key={l.id} style={{ borderTop: '1px solid #edf0ee' }}>
-                    <td style={{ padding: 12 }}>
-                      <button
-                        type="button"
-                        className="auth-link"
-                        onClick={() => navigate(`/app/listings/${l.id}`)}
-                      >
-                        {l.title}
-                      </button>
-                      <div className="sb-meta">
-                        {l.type} · {l.sports.join(', ')}
-                      </div>
-                    </td>
-                    <td style={{ padding: 12 }}>
-                      <span className={`v-badge ${s.cls}`}>{s.label}</span>
-                      {s.hint && <div className="sb-meta">{s.hint}</div>}
-                    </td>
-                    <td style={{ padding: 12 }} className="sb-meta">
-                      {formatDate(l.deadline)}
-                    </td>
-                    <td style={{ padding: 12, textAlign: 'right', whiteSpace: 'nowrap' }}>
-                      <button
-                        type="button"
-                        className="sb-btn"
-                        onClick={() => navigate(`/app/listings/${l.id}/edit`)}
-                      >
-                        Edit
-                      </button>{' '}
-                      {l.status === 'published' && isOpen(l) && (
-                        <button type="button" className="sb-btn" onClick={() => void close(l)}>
-                          Close
-                        </button>
-                      )}
-                      {l.status === 'draft' && (
-                        <button type="button" className="sb-btn" onClick={() => void remove(l)}>
-                          Delete
-                        </button>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <ul className="sb-mine-list">
+          {items.map((l) => {
+            const s = status(l);
+            const live = l.status === 'published' && isOpen(l);
+            const deadline = deadlineLabel(l.deadline);
+            return (
+              <li key={l.id} className="sb-card sb-mine">
+                <img className="sb-mine-img" src={listingImage(l.sports)} alt="" loading="lazy" />
+                <div className="sb-mine-body">
+                  <button
+                    type="button"
+                    className="auth-link"
+                    onClick={() => navigate(`/app/listings/${l.id}`)}
+                  >
+                    {l.title}
+                  </button>
+                  <div className="sb-meta">
+                    {l.type} · {l.sports.join(', ')}
+                  </div>
+                  <div className="sb-mine-status">
+                    <span className={`v-badge ${s.cls}`}>{s.label}</span>
+                    {s.hint && <span className="sb-meta">{s.hint}</span>}
+                  </div>
+                </div>
+                <div className="sb-mine-closes">
+                  <small>Closes</small>
+                  <span>{formatDate(l.deadline)}</span>
+                  {live && <span className={`sb-countdown is-${deadline.tone}`}>{deadline.text}</span>}
+                </div>
+                <div className="sb-mine-actions">
+                  <button
+                    type="button"
+                    className="sb-btn"
+                    onClick={() => navigate(`/app/listings/${l.id}/edit`)}
+                  >
+                    Edit
+                  </button>
+                  {live && (
+                    <button type="button" className="sb-btn" onClick={() => void close(l)}>
+                      Close
+                    </button>
+                  )}
+                  {l.status === 'draft' && (
+                    <button type="button" className="sb-btn" onClick={() => void remove(l)}>
+                      Delete
+                    </button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       )}
     </section>
   );

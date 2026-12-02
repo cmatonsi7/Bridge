@@ -135,103 +135,127 @@ export function ListingForm({ kind, initial, onSubmit, onCancel }: Props) {
   );
 
   return (
-    <form onSubmit={(e) => void submit('published', e)} noValidate>
-      <div className="sb-form-grid">
-        {input('title', 'Title', 120, {
-          placeholder:
-            kind === 'programme' ? 'e.g. December Football Holiday Camp' : 'e.g. U17 Provincial Trials',
-        })}
-        <div className="sb-field">
-          <label htmlFor="lf-type">Type</label>
-          <select id="lf-type" value={f.type} onChange={(e) => set('type', e.target.value as ListingType)}>
-            {LISTING_TYPES.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </div>
-        {input('city', 'City / town', 60)}
-        <div className="sb-field">
-          <label htmlFor="lf-province">Province</label>
-          <select
-            id="lf-province"
-            value={f.province}
-            aria-invalid={errors.province ? true : undefined}
-            onChange={(e) => set('province', e.target.value as Province | '')}
-          >
-            <option value="">Select province</option>
-            {PROVINCES.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </select>
-          {errors.province && <span className="field-error">Select a province</span>}
-        </div>
-        {ageField('ageMin', 'Minimum age')}
-        {ageField('ageMax', 'Maximum age')}
-        {dateField('deadline', 'Closing date')}
-        {dateField('startDate', 'Start date (optional)')}
-        {dateField('endDate', 'End date (optional)')}
-        <div className="sb-field">
-          <label htmlFor="lf-cost">Cost</label>
-          <select
-            id="lf-cost"
-            value={f.isFree ? 'free' : 'paid'}
-            onChange={(e) => set('isFree', e.target.value === 'free')}
-          >
-            <option value="free">Free</option>
-            <option value="paid">Paid</option>
-          </select>
-        </div>
-        {!f.isFree && (
+    <form className="sb-lf" onSubmit={(e) => void submit('published', e)} noValidate>
+      <section className="sb-lf-sec" aria-labelledby="lf-h-basics">
+        <h2 id="lf-h-basics">The basics</h2>
+        <p className="sb-lf-hint">A clear title and the right sport help families find it.</p>
+        <div className="sb-form-grid">
+          {input('title', 'Title', 120, {
+            placeholder:
+              kind === 'programme' ? 'e.g. December Football Holiday Camp' : 'e.g. U17 Provincial Trials',
+          })}
           <div className="sb-field">
-            <label htmlFor="lf-price">Price (rand)</label>
-            <input
-              id="lf-price"
-              type="number"
-              inputMode="numeric"
-              min={1}
-              value={f.priceZar}
-              aria-invalid={errors.priceZar ? true : undefined}
-              onChange={(e) => set('priceZar', e.target.value)}
-            />
-            {err('priceZar')}
+            <label htmlFor="lf-type">Type</label>
+            <select id="lf-type" value={f.type} onChange={(e) => set('type', e.target.value as ListingType)}>
+              {LISTING_TYPES.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
           </div>
-        )}
-        <div className="sb-field full">
-          <label htmlFor="lf-description">Description</label>
-          <textarea
-            id="lf-description"
-            value={f.description}
-            maxLength={3000}
-            aria-invalid={errors.description ? true : undefined}
-            placeholder="Who it's for, what's involved, what to bring and how selection works."
-            onChange={(e) => set('description', e.target.value)}
+          <ChipPicker
+            id="lf-sports"
+            label="Sports"
+            options={SPORTS}
+            value={f.sports}
+            onChange={(v) => set('sports', v)}
+            max={5}
+            error={errors.sports}
           />
-          <span className="sb-field-hint">{f.description.length}/3000</span>
-          {err('description')}
         </div>
-        <ChipPicker
-          id="lf-sports"
-          label="Sports"
-          options={SPORTS}
-          value={f.sports}
-          onChange={(v) => set('sports', v)}
-          max={5}
-          error={errors.sports}
-        />
-        <ChipPicker
-          id="lf-incl"
-          label="Included (optional)"
-          options={LISTING_INCLUSIONS}
-          value={f.inclusions}
-          onChange={(v) => set('inclusions', v)}
-          error={errors.inclusions}
-        />
-      </div>
-      <div className="sb-form-actions">
+      </section>
+      <section className="sb-lf-sec" aria-labelledby="lf-h-where">
+        <h2 id="lf-h-where">When and where</h2>
+        <p className="sb-lf-hint">
+          Applications close on the closing date. Start and end dates are optional.
+        </p>
+        <div className="sb-form-grid">
+          {input('city', 'City / town', 60)}
+          <div className="sb-field">
+            <label htmlFor="lf-province">Province</label>
+            <select
+              id="lf-province"
+              value={f.province}
+              aria-invalid={errors.province ? true : undefined}
+              onChange={(e) => set('province', e.target.value as Province | '')}
+            >
+              <option value="">Select province</option>
+              {PROVINCES.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
+            {errors.province && <span className="field-error">Select a province</span>}
+          </div>
+          {dateField('deadline', 'Closing date')}
+          {dateField('startDate', 'Start date (optional)')}
+          {dateField('endDate', 'End date (optional)')}
+        </div>
+      </section>
+      <section className="sb-lf-sec" aria-labelledby="lf-h-who">
+        <h2 id="lf-h-who">Who it’s for, and the cost</h2>
+        <p className="sb-lf-hint">Families only see listings that fit the athlete’s age.</p>
+        <div className="sb-form-grid">
+          {ageField('ageMin', 'Minimum age')}
+          {ageField('ageMax', 'Maximum age')}
+          <div className="sb-field">
+            <label htmlFor="lf-cost">Cost</label>
+            <select
+              id="lf-cost"
+              value={f.isFree ? 'free' : 'paid'}
+              onChange={(e) => set('isFree', e.target.value === 'free')}
+            >
+              <option value="free">Free</option>
+              <option value="paid">Paid</option>
+            </select>
+          </div>
+          {!f.isFree && (
+            <div className="sb-field">
+              <label htmlFor="lf-price">Price (rand)</label>
+              <input
+                id="lf-price"
+                type="number"
+                inputMode="numeric"
+                min={1}
+                value={f.priceZar}
+                aria-invalid={errors.priceZar ? true : undefined}
+                onChange={(e) => set('priceZar', e.target.value)}
+              />
+              {err('priceZar')}
+            </div>
+          )}
+        </div>
+      </section>
+      <section className="sb-lf-sec" aria-labelledby="lf-h-about">
+        <h2 id="lf-h-about">About it</h2>
+        <p className="sb-lf-hint">What happens, what to bring, and how selection works.</p>
+        <div className="sb-form-grid">
+          <div className="sb-field full">
+            <label htmlFor="lf-description">Description</label>
+            <textarea
+              id="lf-description"
+              value={f.description}
+              maxLength={3000}
+              aria-invalid={errors.description ? true : undefined}
+              placeholder="Who it's for, what's involved, what to bring and how selection works."
+              onChange={(e) => set('description', e.target.value)}
+            />
+            <span className="sb-field-hint">{f.description.length}/3000</span>
+            {err('description')}
+          </div>
+          <ChipPicker
+            id="lf-incl"
+            label="Included (optional)"
+            options={LISTING_INCLUSIONS}
+            value={f.inclusions}
+            onChange={(v) => set('inclusions', v)}
+            error={errors.inclusions}
+          />
+        </div>
+      </section>
+      <div className="sb-form-actions sb-lf-actions">
         {msg && (
           <span className="sb-form-status err" role="alert">
             {msg}

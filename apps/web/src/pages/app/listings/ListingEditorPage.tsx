@@ -45,7 +45,7 @@ export default function ListingEditorPage() {
           </p>
         </div>
       </div>
-      <div className="sb-card sb-form-card">
+      <div className="sb-lf-wrap">
         <ListingForm
           kind={kind}
           initial={editing ?? undefined}

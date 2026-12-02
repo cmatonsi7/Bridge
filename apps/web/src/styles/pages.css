@@ -1119,3 +1119,208 @@
     padding: 18px;
   }
 }
+
+/* ==========================================================================
+   An organisation's own listings: one card per listing instead of a table
+   ========================================================================== */
+
+#sbApp .sb-dash .sb-mine-stats {
+  margin-bottom: 16px;
+}
+#sbApp .sb-dash .sb-mine-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+#sbApp .sb-dash .sb-mine {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 130px 160px;
+  gap: 18px;
+  align-items: center;
+  padding: 14px 18px 14px 14px;
+}
+#sbApp .sb-dash .sb-mine-img {
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  object-position: 50% 12%;
+  border-radius: 10px;
+  background: #dfe8e2;
+}
+#sbApp .sb-dash .sb-mine-body {
+  min-width: 0;
+}
+#sbApp .sb-dash .sb-mine-body .auth-link {
+  display: block;
+  max-width: 100%;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+#sbApp .sb-dash .sb-mine-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+#sbApp .sb-dash .sb-mine-closes {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  font-weight: 700;
+  font-size: 13.5px;
+  min-width: 112px;
+}
+#sbApp .sb-dash .sb-mine-closes small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dash-muted);
+}
+#sbApp .sb-dash .sb-mine-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  #sbApp .sb-dash .sb-mine {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 12px 14px;
+  }
+  #sbApp .sb-dash .sb-mine-img {
+    width: 76px;
+    height: 64px;
+  }
+  #sbApp .sb-dash .sb-mine-closes {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+  }
+  #sbApp .sb-dash .sb-mine-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Listing editor: four short sections instead of one long form
+   ========================================================================== */
+
+#sbApp .sb-dash .sb-lf {
+  display: grid;
+  gap: 16px;
+}
+#sbApp .sb-dash .sb-lf-sec {
+  background: #fff;
+  border: 1px solid var(--sb-line);
+  border-radius: 14px;
+  padding: 22px 26px 26px;
+}
+#sbApp .sb-dash .sb-lf-sec h2 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+#sbApp .sb-dash .sb-lf-hint {
+  margin: 4px 0 18px;
+  font-size: 13.5px;
+  color: var(--dash-muted);
+}
+#sbApp .sb-dash .sb-lf .sb-field label {
+  margin-bottom: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #31423a;
+}
+#sbApp .sb-dash .sb-lf .sb-field input,
+#sbApp .sb-dash .sb-lf .sb-field select,
+#sbApp .sb-dash .sb-lf .sb-field textarea {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #dde5e0;
+  font-family: inherit;
+  font-size: 14.5px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+#sbApp .sb-dash .sb-lf .sb-field input:hover,
+#sbApp .sb-dash .sb-lf .sb-field select:hover,
+#sbApp .sb-dash .sb-lf .sb-field textarea:hover {
+  border-color: #c4d3ca;
+}
+#sbApp .sb-dash .sb-lf .sb-field input:focus,
+#sbApp .sb-dash .sb-lf .sb-field select:focus,
+#sbApp .sb-dash .sb-lf .sb-field textarea:focus {
+  border-color: var(--sb-green);
+  box-shadow: 0 0 0 3px rgba(0, 107, 53, 0.12);
+  outline: none;
+}
+#sbApp .sb-dash .sb-lf .sb-field textarea {
+  min-height: 150px;
+  line-height: 1.6;
+}
+#sbApp .sb-dash .sb-lf-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--sb-line);
+  border-radius: 14px;
+  box-shadow: 0 -4px 18px rgba(0, 61, 34, 0.06);
+}
+
+@media (max-width: 760px) {
+  #sbApp .sb-dash .sb-lf-sec {
+    padding: 18px 16px 20px;
+  }
+}
+
+/* Chips in the listing editor: bigger targets, and a clear "chosen" state. */
+#sbApp .sb-dash .sb-lf .sb-chip {
+  padding: 8px 15px;
+  font-size: 13.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.12s ease;
+}
+#sbApp .sb-dash .sb-lf .sb-chip:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #b9cfc2;
+}
+#sbApp .sb-dash .sb-lf .sb-chip[aria-pressed='true'] {
+  background: var(--sb-green);
+  border-color: var(--sb-green);
+  color: #fff;
+}
+#sbApp .sb-dash .sb-lf .sb-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  #sbApp .sb-dash .sb-mine-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #sbApp .sb-dash .sb-mine-stats .sb-stat {
+    padding: 12px 14px;
+  }
+  #sbApp .sb-dash .sb-mine-stats .sb-stat-value {
+    font-size: 24px;
+  }
+}
