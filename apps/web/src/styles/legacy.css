@@ -603,7 +603,7 @@ button.link {
 .cta {
   background:
     linear-gradient(90deg, rgba(0, 61, 34, 0.97), rgba(0, 61, 34, 0.78)),
-    url('/images/community.webp') center center / cover;
+    url('/images/community.webp') center 15% / cover;
   color: rgb(255, 255, 255);
   padding: 85px 0px;
 }
@@ -2538,7 +2538,7 @@ button.link {
   align-items: center;
   position: relative;
   overflow: hidden;
-  background-position: center center;
+  background-position: center 15%;
   background-size: cover;
 }
 .role-hero::before {
@@ -6583,4 +6583,33 @@ h3 .icon,
   max-width: 1040px;
   margin-inline: auto;
   justify-content: center;
+}
+
+/* sheet 23 card-photo-focal-point
+ *
+ * Card frames are far wider than the 3:2 photos they hold — the sport showcase card is 2.25:1, the
+ * discover and listing cards about 1.8:1 — so `cover` has to discard a third of the photo's height.
+ * Centred, it takes that slice out of the middle, which lands squarely on people's heads: a standing
+ * subject's face sits in the top quarter of a sports photo, not the middle.
+ *
+ * Anchoring the crop near the top keeps faces in frame and drops ground instead, which is what these
+ * cards can afford to lose. 12% rather than 0% leaves a little headroom, so a subject whose head is
+ * already close to the top edge is not pressed flush against it.
+ *
+ * This is set on the card classes rather than on particular filenames, so photos organisations upload
+ * later are framed the same way. Role cards are deliberately left out: their photos are composed
+ * lower and already read well centred.
+ */
+.op-card img,
+.programme-card img,
+.p-card img,
+.discover-card img,
+.sb-sport-showcase-card img,
+.sb-extra-sport-card img,
+#home .sb-sport-showcase-card > img,
+#home .sb-extra-sport-card > img,
+#discover .discover-card > img,
+#opportunities .feature-grid > article > img,
+#opportunities .feature-grid .op-card > img {
+  object-position: 50% 12%;
 }

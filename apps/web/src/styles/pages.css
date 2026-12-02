@@ -950,3 +950,9 @@
     gap: 12px;
   }
 }
+
+/* Listing photos: keep faces in frame (same crop as the other card photos, see legacy.css
+   "card-photo-focal-point"). */
+#sbApp .sb-op-img img {
+  object-position: 50% 12%;
+}
