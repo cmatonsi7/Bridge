@@ -1324,3 +1324,93 @@
     font-size: 24px;
   }
 }
+
+/* ==========================================================================
+   My Progress: a hero with the ring, then the checklist, then the trophy shelf
+   ========================================================================== */
+
+#sbApp .sb-dash .sb-progress-hero {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 32px;
+  margin-bottom: 16px;
+  border: 0;
+  color: #fff;
+  background: radial-gradient(420px 220px at 88% 0%, rgba(245, 185, 0, 0.22), transparent 70%),
+    linear-gradient(135deg, var(--sb-deep), #00562b);
+  box-shadow: 0 8px 28px rgba(0, 61, 34, 0.18);
+}
+#sbApp .sb-dash .sb-progress-hero .sb-ring {
+  width: 132px;
+  height: 132px;
+  flex: 0 0 132px;
+}
+#sbApp .sb-dash .sb-progress-hero .sb-ring::after {
+  background: var(--sb-deep);
+  inset: 12px;
+}
+#sbApp .sb-dash .sb-progress-hero .sb-ring span {
+  color: #fff;
+  font-size: 30px;
+}
+#sbApp .sb-dash .sb-progress-hero-body h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+#sbApp .sb-dash .sb-progress-hero-body p {
+  margin: 0 0 16px;
+  max-width: 520px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+#sbApp .sb-dash .sb-progress-hero:hover {
+  border-color: transparent;
+}
+#sbApp .sb-dash .sb-progress-card .sb-checks {
+  grid-template-columns: minmax(0, 1fr);
+}
+#sbApp .sb-dash .sb-progress-card .sb-empty-state {
+  padding: 18px 8px 8px;
+}
+
+#sbApp .sb-dash .sb-trophy {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+#sbApp .sb-dash .sb-trophy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+#sbApp .sb-dash .sb-trophy-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--sb-gold-soft);
+  color: var(--dash-todo-ink, #6b5000);
+}
+#sbApp .sb-dash .sb-trophy-mark .icon {
+  width: 20px;
+  height: 20px;
+}
+#sbApp .sb-dash .sb-trophy h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+  #sbApp .sb-dash .sb-progress-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px 20px;
+  }
+}

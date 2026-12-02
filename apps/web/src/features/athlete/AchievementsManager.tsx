@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from 'react';
+import { Trophy } from 'lucide-react';
+import { EmptyState } from '../../components/EmptyState';
 import {
   addAchievement,
   deleteAchievement,
@@ -142,10 +144,10 @@ export function AchievementsManager({
         </p>
       )}
       {items.length === 0 && !adding ? (
-        <div className="sb-card sb-empty">
+        <EmptyState icon={Trophy} title="Your trophy shelf is empty">
           No achievements yet. Add trophies, selections, awards or milestones so coaches and clubs can see
           your progress.
-        </div>
+        </EmptyState>
       ) : (
         <div className="sb-grid-3">
           {items.map((a) =>
@@ -166,9 +168,14 @@ export function AchievementsManager({
                 />
               </div>
             ) : (
-              <div className="sb-card" style={{ padding: 16 }} key={a.id}>
-                <span className="sb-tag">{a.year}</span>
-                <h3 style={{ fontSize: 14.5, margin: '10px 0 4px' }}>{a.title}</h3>
+              <div className="sb-card sb-trophy" key={a.id}>
+                <div className="sb-trophy-top">
+                  <span className="sb-trophy-mark" aria-hidden="true">
+                    <Trophy className="icon" />
+                  </span>
+                  <span className="sb-tag">{a.year}</span>
+                </div>
+                <h3>{a.title}</h3>
                 <p className="sb-meta">
                   {[a.organisation, a.detail].filter(Boolean).join(' · ') || '\u00a0'}
                 </p>
