@@ -542,6 +542,8 @@ describe('static asset serving (stale-cache protection)', () => {
   fs.mkdirSync(pathMod.join(dist, 'assets'), { recursive: true });
   fs.writeFileSync(pathMod.join(dist, 'index.html'), '<!doctype html><title>SportBridge</title>');
   fs.writeFileSync(pathMod.join(dist, 'assets', 'index-REAL.js'), 'export const ok = 1;');
+  fs.mkdirSync(pathMod.join(dist, 'images'), { recursive: true });
+  fs.writeFileSync(pathMod.join(dist, 'images', 'cricket-user-image.webp'), 'not-really-an-image');
 
   const f = fakes();
   const appWithDist = createApp({
@@ -556,6 +558,17 @@ describe('static asset serving (stale-cache protection)', () => {
     const r = await request(appWithDist).get('/assets/index-REAL.js');
     expect(r.status).toBe(200);
     expect(r.headers['content-type']).toMatch(/javascript/);
+  });
+
+  it('makes browsers recheck photos that keep their file name, so a replaced photo shows up at once', async () => {
+    const r = await request(appWithDist).get('/images/cricket-user-image.webp');
+    expect(r.status).toBe(200);
+    expect(r.headers['cache-control']).toBe('no-cache');
+    expect(r.headers['etag']).toBeTruthy();
+    const again = await request(appWithDist)
+      .get('/images/cricket-user-image.webp')
+      .set('If-None-Match', r.headers['etag'] as string);
+    expect(again.status).toBe(304);
   });
 
   it('404s a missing asset instead of serving the SPA shell', async () => {

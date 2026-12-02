@@ -142,8 +142,17 @@ export function createApp(deps: AppDeps) {
       '/assets',
       express.static(path.join(dist, 'assets'), { immutable: true, maxAge: '1y', fallthrough: true }),
     );
-    // Other static files (images, favicon).
-    app.use(express.static(dist, { index: false, maxAge: '1h', fallthrough: true }));
+    // Other static files (images, favicon). These keep their names when a photo is replaced, so
+    // they must be revalidated on every visit (a cheap 304 when nothing changed) rather than
+    // cached for an hour, or visitors keep seeing the old picture after a deploy.
+    app.use(
+      express.static(dist, {
+        index: false,
+        fallthrough: true,
+        etag: true,
+        setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache'),
+      }),
+    );
     // Anything that still looks like a file gets a real 404 rather than the SPA shell below.
     // This matters after a redeploy: a browser holding a stale index.html asks for chunk
     // filenames that no longer exist. Falling through would answer with index.html at status 200,
