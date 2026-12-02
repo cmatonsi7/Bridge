@@ -3,6 +3,7 @@ import { Calendar, MapPin, Tag, Users } from 'lucide-react';
 import { formatDate, formatPrice, isOpen } from '@sportbridge/shared';
 import type { ListingWithId } from './listingsService';
 import { listingImage } from './listingImage';
+import { deadlineLabel } from './deadline';
 
 /** Full listing details, shared by the in-app and public detail pages. `actions` renders the buttons. */
 export function ListingDetails({
@@ -15,6 +16,7 @@ export function ListingDetails({
   publicSite?: boolean;
 }) {
   const open = isOpen(l);
+  if (!publicSite) return <SignedInDetails listing={l} actions={actions} open={open} />;
   const card = publicSite ? 'op-card' : 'sb-card';
   const meta = publicSite ? 'meta' : 'sb-meta';
   return (
@@ -79,6 +81,110 @@ export function ListingDetails({
         {actions && (
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 20 }}>{actions}</div>
         )}
+      </div>
+    </div>
+  );
+}
+
+/** The signed-in layout: a photo banner with the headline, the story on the left, the decision on the right. */
+function SignedInDetails({
+  listing: l,
+  actions,
+  open,
+}: {
+  listing: ListingWithId;
+  actions?: ReactNode;
+  open: boolean;
+}) {
+  const deadline = deadlineLabel(l.deadline);
+  const noun = l.kind === 'programme' ? 'programme' : 'opportunity';
+  return (
+    <div className="sb-ld">
+      <div className="sb-ld-hero">
+        <img src={listingImage(l.sports)} alt="" />
+        <div className="sb-ld-hero-body">
+          <div className="sb-ld-tags">
+            <span className="sb-tag">{l.type.toUpperCase()}</span>
+            {l.status === 'draft' && <span className="v-badge pending">Draft — not visible to others</span>}
+            {!open && l.status !== 'draft' && <span className="v-badge pending">Closed</span>}
+          </div>
+          <h1>{l.title}</h1>
+          <p className="sb-ld-org">
+            {l.orgName}{' '}
+            <span className={`v-badge ${l.orgVerified ? 'ok' : 'pending'}`}>
+              {l.orgVerified ? 'Verified organisation' : 'Organisation not yet verified'}
+            </span>
+          </p>
+        </div>
+      </div>
+      <div className="sb-ld-grid">
+        <div className="sb-ld-main">
+          <section className="sb-card sb-ld-card" aria-label={`About this ${noun}`}>
+            <h2>About this {noun}</h2>
+            <p className="sb-ld-desc">{l.description}</p>
+            <div className="sb-pill-row">
+              {l.sports.map((s) => (
+                <span className="sb-pill" key={s}>
+                  {s}
+                </span>
+              ))}
+              {l.inclusions.map((i) => (
+                <span className="sb-pill" key={i}>
+                  Includes {i.toLowerCase()}
+                </span>
+              ))}
+            </div>
+          </section>
+        </div>
+        <aside className="sb-ld-side">
+          <div className="sb-card sb-ld-action">
+            <div className="sb-ld-price-row">
+              <span className="sb-ld-price">{formatPrice(l)}</span>
+              <span className={`sb-countdown is-${deadline.tone}`}>{deadline.text}</span>
+            </div>
+            <ul className="sb-ld-facts">
+              <li>
+                <MapPin className="icon" aria-hidden="true" />
+                <span>
+                  <small>Where</small>
+                  {l.city}, {l.province}
+                </span>
+              </li>
+              <li>
+                <Calendar className="icon" aria-hidden="true" />
+                <span>
+                  <small>Applications close</small>
+                  {formatDate(l.deadline)}
+                </span>
+              </li>
+              {l.startDate && (
+                <li>
+                  <Calendar className="icon" aria-hidden="true" />
+                  <span>
+                    <small>Takes place</small>
+                    {formatDate(l.startDate)}
+                    {l.endDate ? ` – ${formatDate(l.endDate)}` : ''}
+                  </span>
+                </li>
+              )}
+              <li>
+                <Users className="icon" aria-hidden="true" />
+                <span>
+                  <small>Ages</small>
+                  {l.ageMin}–{l.ageMax}
+                </span>
+              </li>
+              <li>
+                <Tag className="icon" aria-hidden="true" />
+                <span>
+                  <small>Cost</small>
+                  {formatPrice(l)}
+                </span>
+              </li>
+            </ul>
+            {actions && <div className="sb-ld-actions">{actions}</div>}
+          </div>
+        </aside>
       </div>
     </div>
   );

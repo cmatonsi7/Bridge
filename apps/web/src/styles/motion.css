@@ -363,3 +363,8 @@
     display: none;
   }
 }
+
+/* Listing detail: the decision card arrives just after the story. */
+#sbApp .sb-ld-side {
+  animation: sb-rise var(--t-slow) var(--ease-out) 0.18s both;
+}

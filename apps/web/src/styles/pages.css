@@ -956,3 +956,166 @@
 #sbApp .sb-op-img img {
   object-position: 50% 12%;
 }
+
+/* ==========================================================================
+   Listing detail (signed in): photo banner, story on the left, decision on the right
+   ========================================================================== */
+
+#sbApp .sb-dash .sb-ld-hero {
+  position: relative;
+  min-height: 250px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: var(--sb-deep);
+  box-shadow: 0 6px 24px rgba(0, 61, 34, 0.12);
+}
+#sbApp .sb-dash .sb-ld-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+#sbApp .sb-dash .sb-ld-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 31, 17, 0.08) 20%, rgba(0, 31, 17, 0.86) 100%);
+}
+#sbApp .sb-dash .sb-ld-hero-body {
+  position: relative;
+  z-index: 1;
+  padding: 24px 28px;
+  color: #fff;
+  width: 100%;
+}
+#sbApp .sb-dash .sb-ld-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+#sbApp .sb-dash .sb-ld-hero h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+#sbApp .sb-dash .sb-ld-org {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+}
+#sbApp .sb-dash .sb-ld-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+  margin-top: 20px;
+}
+#sbApp .sb-dash .sb-ld-card {
+  padding: 24px 26px;
+}
+#sbApp .sb-dash .sb-ld-card h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+#sbApp .sb-dash .sb-ld-desc {
+  white-space: pre-line;
+  line-height: 1.75;
+  margin: 0 0 18px;
+  color: var(--sb-ink);
+}
+#sbApp .sb-dash .sb-ld-side {
+  position: sticky;
+  top: 84px;
+}
+#sbApp .sb-dash .sb-ld-action {
+  padding: 22px;
+  border-top: 3px solid var(--sb-gold);
+}
+#sbApp .sb-dash .sb-ld-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+#sbApp .sb-dash .sb-ld-price {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--sb-deep);
+}
+#sbApp .sb-dash .sb-ld-facts {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+#sbApp .sb-dash .sb-ld-facts li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-weight: 600;
+  font-size: 14px;
+}
+#sbApp .sb-dash .sb-ld-facts .icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--dash-done-bg, #e4f5ea);
+  color: var(--sb-green);
+}
+#sbApp .sb-dash .sb-ld-facts small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dash-muted);
+}
+#sbApp .sb-dash .sb-ld-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--sb-line);
+  padding-top: 16px;
+}
+#sbApp .sb-dash .sb-ld-actions .sb-btn {
+  width: 100%;
+  justify-content: center;
+}
+#sbApp .sb-dash .sb-ld-actions .sb-form-card {
+  padding: 14px;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  #sbApp .sb-dash .sb-ld-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #sbApp .sb-dash .sb-ld-side {
+    position: static;
+    order: -1;
+  }
+  #sbApp .sb-dash .sb-ld-hero {
+    min-height: 210px;
+  }
+  #sbApp .sb-dash .sb-ld-hero h1 {
+    font-size: 24px;
+  }
+  #sbApp .sb-dash .sb-ld-hero-body {
+    padding: 18px;
+  }
+}
