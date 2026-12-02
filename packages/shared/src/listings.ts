@@ -53,6 +53,19 @@ const optionalDate = (label: string) =>
 
 export const todayIso = (now = new Date()) => now.toISOString().slice(0, 10);
 
+/**
+ * How far into the future a listing's dates can be set. Used as the date inputs' `max`, mainly so the
+ * browser's native year field can't be typed past 4 digits — without a `max`, Chrome accepts years up
+ * to 275760 (its own Date range), and a stray extra keystroke in the year segment produces something
+ * like "200000", which then just fails the closing-date check with no indication of what went wrong.
+ * Three years comfortably covers any trial, bursary or programme an organisation would list.
+ */
+export const maxListingDateIso = (now = new Date()) => {
+  const d = new Date(now);
+  d.setUTCFullYear(d.getUTCFullYear() + 3);
+  return d.toISOString().slice(0, 10);
+};
+
 /** Fields an organisation edits (listings/{id}). Ownership and org details are added by the service. */
 export const listingSchema = z
   .object({
