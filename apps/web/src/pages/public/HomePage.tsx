@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 // Migrated from the SportBridge HTML prototype (rendered markup) by tools/html_to_jsx.py. Maintained by hand.
 import {
   Building2,
@@ -544,9 +545,9 @@ export default function HomePage() {
                   Is SportBridge POPIA compliant?<span className="plus">+</span>
                 </button>
                 <div className="faq-a">
-                  The Privacy & POPIA notice has not been published yet. In the meantime, under-18s are never
-                  listed, organisations never see a child’s contact details, and contact details are never
-                  shown on public pages.
+                  SportBridge processes personal information in line with POPIA, as set out in the{' '}
+                  <Link to="/privacy">Privacy Policy</Link>. Under-18s are never listed, organisations never
+                  see a child’s contact details, and contact details are never shown on public pages.
                 </div>
               </div>
               <div className="faq-item">

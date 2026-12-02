@@ -3,7 +3,7 @@ import { Facebook, Instagram, Linkedin, Mail } from 'lucide-react';
 
 /**
  * Public site footer (prototype .footer-v2). Every link points at a page that exists;
- * legal pages are not written yet, so those are listed as plain text rather than dead links.
+ * the safety and child-protection page is not written yet, so it is plain text rather than a dead link.
  */
 const PLATFORM = [
   { to: '/opportunities', label: 'Opportunities' },
@@ -23,10 +23,14 @@ const FOR_YOU = [
 const COMPANY = [
   { to: '/about', label: 'About SportBridge' },
   { to: '/resources', label: 'Resources' },
+  { to: '/contact', label: 'Contact' },
+  { to: '/privacy', label: 'Privacy Policy' },
+  { to: '/terms', label: 'Terms and Conditions' },
+  { to: '/refunds', label: 'Refund Policy' },
 ];
 
-/** Still to be written by the client's legal adviser; shown as text so nothing links nowhere. */
-const LEGAL_PENDING = ['Safety & Child Protection', 'Privacy & POPIA', 'Terms of Use'];
+/** Still to be written; shown as text so nothing links nowhere. */
+const LEGAL_PENDING = ['Safety & Child Protection'];
 
 export function SiteFooter() {
   const year = new Date().getFullYear();

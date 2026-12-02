@@ -50,6 +50,10 @@ const router = createBrowserRouter([
       { path: '/clubs', element: <Navigate to="/features/organisations" replace /> },
       { path: '/organisations/:key', element: page(() => import('../pages/public/OrganisationPage')) },
       { path: '/resources', element: page(() => import('../pages/public/ResourcesPage')) },
+      { path: '/privacy', element: page(() => import('../pages/public/PrivacyPage')) },
+      { path: '/terms', element: page(() => import('../pages/public/TermsPage')) },
+      { path: '/refunds', element: page(() => import('../pages/public/RefundsPage')) },
+      { path: '/contact', element: page(() => import('../pages/public/ContactPage')) },
       {
         path: '/listings/:listingId',
         element: page(() => import('../pages/public/PublicListingDetailPage')),

@@ -4,6 +4,7 @@
 @import './signed-in-scale.css';
 @import './dashboard.css';
 @import './pages.css';
+@import './legal.css';
 @import './motion.css';
 
 @tailwind base;

@@ -33,15 +33,21 @@ describe('SiteFooter', () => {
     for (const href of hrefs) expect(realRoutes.has(href), `${href} is not a route`).toBe(true);
   });
 
-  it('lists the legal pages as text, not as links that go nowhere', () => {
+  it('links the published legal pages and leaves the unwritten one as text', () => {
     render(
       <MemoryRouter>
         <SiteFooter />
       </MemoryRouter>,
     );
-    for (const label of ['Safety & Child Protection', 'Privacy & POPIA', 'Terms of Use']) {
-      expect(screen.getByText(label)).toBeTruthy();
-      expect(screen.queryByRole('link', { name: label })).toBeNull();
-    }
+    const links: [string, string][] = [
+      ['Privacy Policy', '/privacy'],
+      ['Terms and Conditions', '/terms'],
+      ['Refund Policy', '/refunds'],
+      ['Contact', '/contact'],
+    ];
+    for (const [label, href] of links)
+      expect(screen.getByRole('link', { name: label }).getAttribute('href')).toBe(href);
+    expect(screen.getByText('Safety & Child Protection')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Safety & Child Protection' })).toBeNull();
   });
 });

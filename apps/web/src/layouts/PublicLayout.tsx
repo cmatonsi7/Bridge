@@ -18,6 +18,10 @@ const TITLES: Record<string, string> = {
   '/opportunities': 'Opportunities',
   '/programmes': 'Holiday programmes',
   '/resources': 'Resources',
+  '/privacy': 'Privacy Policy',
+  '/terms': 'Terms and Conditions',
+  '/refunds': 'Refund Policy',
+  '/contact': 'Contact',
 };
 
 /** Public site frame: prototype header, page content, and the shared "Join SportBridge" call to action. */

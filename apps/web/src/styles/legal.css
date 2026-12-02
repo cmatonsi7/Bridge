@@ -1,0 +1,222 @@
+/* Public legal and contact pages: long reading text, a contents list beside it. */
+
+.lg-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+  font-family: var(--sb-font);
+  color: var(--sb-ink, #10221a);
+}
+.lg-head {
+  max-width: 760px;
+  margin-bottom: 36px;
+}
+.lg-head h1 {
+  margin: 10px 0 10px;
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.lg-dates {
+  margin: 0;
+  color: #4f5e56;
+  font-weight: 600;
+}
+.lg-status {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fff3c7;
+  color: #6b5000;
+  font-size: 13px;
+  font-weight: 700;
+}
+.lg-lead {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #3c4b43;
+}
+.lg-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.lg-toc {
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid #e2e9e5;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 14px;
+}
+.lg-toc ol {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 7px;
+}
+.lg-toc a {
+  color: #31423a;
+  text-decoration: none;
+}
+.lg-toc a:hover {
+  color: #006b35;
+  text-decoration: underline;
+}
+.lg-others {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e9e5;
+  font-weight: 700;
+}
+.lg-others a {
+  color: #006b35;
+}
+.lg-body {
+  max-width: 760px;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.lg-body h2 {
+  margin: 40px 0 12px;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 100px;
+}
+.lg-body h2:first-child {
+  margin-top: 0;
+}
+.lg-body h3 {
+  margin: 24px 0 8px;
+  font-size: 17px;
+}
+.lg-body p {
+  margin: 0 0 14px;
+}
+.lg-body a {
+  color: #006b35;
+  font-weight: 600;
+}
+.lg-list {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+.lg-list li {
+  margin-bottom: 6px;
+}
+.lg-list li::marker {
+  color: #006b35;
+}
+.lg-kv {
+  margin: 0 0 18px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #f2f6f3;
+  display: grid;
+  gap: 8px;
+}
+.lg-kv div {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 14px;
+}
+.lg-kv dt {
+  font-weight: 700;
+  color: #31423a;
+}
+.lg-kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.lg-contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 44px;
+}
+.lg-contact-card {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 22px;
+  border: 1px solid #e2e9e5;
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+a.lg-contact-card:hover {
+  border-color: #b9cfc2;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 61, 34, 0.08);
+}
+.lg-contact-card .icon {
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: #e4f5ea;
+  color: #006b35;
+}
+.lg-contact-card small {
+  color: #4f5e56;
+  font-weight: 600;
+}
+.lg-contact-card strong {
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.lg-areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 28px;
+  margin-bottom: 10px;
+}
+.lg-areas h3 {
+  margin: 12px 0 2px;
+  font-size: 15.5px;
+}
+.lg-areas p {
+  margin: 0;
+  color: #3c4b43;
+}
+.lg-contact-body {
+  max-width: 860px;
+}
+
+@media (max-width: 900px) {
+  .lg-page {
+    padding: 36px 18px 60px;
+  }
+  .lg-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .lg-toc {
+    position: static;
+    max-height: none;
+  }
+  .lg-kv div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .lg-contact-cards,
+  .lg-areas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

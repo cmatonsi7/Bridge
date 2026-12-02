@@ -129,9 +129,9 @@ describe('Home: no promises about features that do not exist yet', () => {
     expect(answer).toMatch(/nothing is charged/);
   });
 
-  it('is honest that the privacy notice is not published yet', () => {
+  it('points the POPIA question at the published Privacy Policy', () => {
     home();
-    expect(screen.getByText(/Privacy & POPIA notice has not been published yet/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Privacy Policy' }).getAttribute('href')).toBe('/privacy');
   });
 });
 
