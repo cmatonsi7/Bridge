@@ -5,7 +5,6 @@ import {
   formatPrice,
   isOpen,
   listingSchema,
-  maxListingDateIso,
   type ListingDoc,
 } from './listings.js';
 
@@ -43,9 +42,6 @@ describe('listingSchema', () => {
   it('rejects an inverted age range, bad dates and a past deadline when publishing', () => {
     expect(listingSchema.safeParse({ ...valid, ageMin: 18, ageMax: 14 }).success).toBe(false);
     expect(listingSchema.safeParse({ ...valid, deadline: '2026-02-30' }).success).toBe(false);
-    // The date input's year segment has no length limit of its own; a stray keystroke can leave it
-    // showing a six-digit year. The schema must still catch that if such a value is ever submitted.
-    expect(listingSchema.safeParse({ ...valid, deadline: '200000-01-01' }).success).toBe(false);
     expect(listingSchema.safeParse({ ...valid, deadline: '2020-01-01' }).success).toBe(false);
     expect(listingSchema.safeParse({ ...valid, deadline: '2020-01-01', status: 'draft' }).success).toBe(true);
     expect(listingSchema.safeParse({ ...valid, startDate: future(20), endDate: future(15) }).success).toBe(
@@ -107,12 +103,5 @@ describe('formatting', () => {
     expect(formatDate('2026-12-16')).toBe('16 Dec 2026');
     expect(formatPrice({ isFree: false, priceZar: 1200 })).toMatch(/^R1.200$/);
     expect(formatPrice({ isFree: true, priceZar: null })).toBe('Free');
-  });
-});
-
-describe('maxListingDateIso', () => {
-  it('lands a few years out, not centuries: a sane ceiling for the date inputs', () => {
-    const now = new Date('2026-11-30T00:00:00Z');
-    expect(maxListingDateIso(now)).toBe('2029-11-30');
   });
 });

@@ -5,7 +5,6 @@ import {
   PROVINCES,
   SPORTS,
   listingSchema,
-  maxListingDateIso,
   todayIso,
   type ListingDoc,
   type ListingInclusion,
@@ -110,7 +109,6 @@ export function ListingForm({ kind, initial, onSubmit, onCancel }: Props) {
         type="date"
         value={f[k]}
         min={k === 'deadline' ? todayIso() : undefined}
-        max={maxListingDateIso()}
         aria-invalid={errors[k] ? true : undefined}
         onChange={(e) => set(k, e.target.value)}
       />
