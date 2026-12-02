@@ -374,7 +374,7 @@ function Browse({ uid }: { uid: string }) {
   return (
     <div className="sb-card-list" style={{ display: 'grid', gap: 14 }}>
       {list.map((r) => (
-        <div key={r.id}>
+        <div key={r.id} className="sb-support">
           <RequestCard r={r} />
           <OfferBox r={r} offered={offered.has(r.id)} />
         </div>

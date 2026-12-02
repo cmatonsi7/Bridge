@@ -111,6 +111,84 @@ const LISTING_CLOSED = 'demoGolfWinterSeries';
 const LISTING_DRAFT = 'demoGolfJuniorOpenDraft';
 const GUARDIAN_LINK = 'demoGuardianLinkPetersen';
 const SPONSORSHIP = 'demoGolfSponsorshipRequest';
+const showcaseRequestId = (personUid: string) => `${personUid}_Support`;
+
+type ShowcaseSupport = {
+  person: string;
+  title: string;
+  story: string;
+  category: 'Kit & equipment' | 'Transport' | 'Fees' | 'Tournament or travel' | 'Coaching' | 'Other';
+  amountZar: number;
+  daysLeft: number;
+  /** The demo coach's pending offer on this request, when there is one. */
+  offerFromCoach?: string;
+};
+const SHOWCASE_SPONSORSHIP: ShowcaseSupport[] = [
+  {
+    person: 'demoShowPersonThabo',
+    title: 'Racing spikes and a travel fund for the provincial champs',
+    story:
+      'I qualified for the provincial athletics championships in the 800m and my spikes are two seasons old ' +
+      'and split at the toe. A new pair and bus fare for the three-day meet comes to about R2 400.',
+    category: 'Kit & equipment',
+    amountZar: 2400,
+    daysLeft: 26,
+    offerFromCoach:
+      'I can cover the spikes. Tell me your shoe size and I will have them sent to the club by Friday.',
+  },
+  {
+    person: 'demoShowPersonZanele',
+    title: 'Registration and bibs for the district netball league',
+    story:
+      'Our club asks every player to pay R850 in league fees and R300 for a bib and bag. I am a first-year ' +
+      'student and my bursary does not stretch to sport costs this term.',
+    category: 'Fees',
+    amountZar: 1150,
+    daysLeft: 19,
+  },
+  {
+    person: 'demoShowPersonJaco',
+    title: 'Transport to Saturday training for the second half of the season',
+    story:
+      'I train with a union squad that is 70 km from home and I rely on lifts that are no longer available. ' +
+      'Petrol or a taxi pass for the remaining 16 Saturdays comes to R3 200.',
+    category: 'Transport',
+    amountZar: 3200,
+    daysLeft: 22,
+  },
+  {
+    person: 'demoShowPersonLerato',
+    title: 'A coach for stroke technique over six weeks',
+    story:
+      'I am a 200m butterfly swimmer and my turns are costing me about a second. A technique coach charges ' +
+      'R350 a session and I would like six sessions before the national qualifiers.',
+    category: 'Coaching',
+    amountZar: 2100,
+    daysLeft: 17,
+    offerFromCoach:
+      'Happy to put two sessions towards this and introduce you to a stroke coach I trust in Durban.',
+  },
+  {
+    person: 'demoShowPersonKagiso',
+    title: 'Flights and entry for the national road race',
+    story:
+      'I have been selected for the national road championships in the Western Cape. Travel, entry and a ' +
+      'bike service make up the R7 800 I still need to raise before the entry deadline.',
+    category: 'Tournament or travel',
+    amountZar: 7800,
+    daysLeft: 12,
+  },
+  {
+    person: 'demoShowPersonSibusiso',
+    title: 'Gloves, wraps and headgear for amateur bouts',
+    story:
+      'I have outgrown the shared gym gloves and my club requires my own kit before I can enter the next ' +
+      'amateur card. A fitted set comes to about R1 900.',
+    category: 'Kit & equipment',
+    amountZar: 1900,
+    daysLeft: 24,
+  },
+];
 
 /**
  * A wider set of organisations, listings and listed people across other sports and provinces.
@@ -2466,6 +2544,52 @@ export function buildDemoData(uid: DemoUids): Record<string, Record<string, unkn
     updatedAt: hoursAgo(8),
   });
 
+  // More requests on the board, so the Requests for support tab has something to scroll through.
+  // Every asker is an adult from the showcase people; none is made on behalf of a child.
+  SHOWCASE_SPONSORSHIP.forEach((r, i) => {
+    const person = SHOWCASE_PEOPLE.find((x) => x.uid === r.person)!;
+    const [first, ...rest] = person.displayName.split(' ');
+    const id = showcaseRequestId(r.person);
+    const expiresAt = new Date(now);
+    expiresAt.setUTCDate(expiresAt.getUTCDate() + r.daysLeft);
+    const offered = r.offerFromCoach ? 1 : 0;
+    set(`sponsorshipRequests/${id}`, {
+      requesterUid: person.uid,
+      athleteUid: person.uid,
+      forChild: false,
+      displayName: `${first} ${rest[rest.length - 1]!.charAt(0)}.`,
+      ageBand: 'Adult',
+      title: r.title,
+      story: r.story,
+      category: r.category,
+      amountZar: r.amountZar,
+      sport: person.sports[0],
+      province: person.province,
+      status: 'open',
+      offerCount: offered,
+      reportCount: 0,
+      reviewNote: null,
+      createdAt: hoursAgo(24 * (3 + i * 2)),
+      updatedAt: hoursAgo(24 * (1 + i)),
+      expiresAt: expiresAt.toISOString(),
+    });
+    if (r.offerFromCoach) {
+      set(`sponsorshipOffers/${offerId(id, uid.coach)}`, {
+        requestId: id,
+        requestTitle: r.title,
+        requesterUid: person.uid,
+        offererUid: uid.coach,
+        offererName: displayNameOf(PEOPLE.coach),
+        offererRole: 'coach',
+        message: r.offerFromCoach,
+        status: 'pending',
+        contacts: null,
+        createdAt: hoursAgo(24 * (1 + i)),
+        updatedAt: hoursAgo(24 * (1 + i)),
+      });
+    }
+  });
+
   // ---- notifications ---------------------------------------------------------
 
   const notify = (
@@ -2768,6 +2892,9 @@ async function reset(db: Firestore, auth: Auth) {
   }
   await deleteRecursive(db, `guardianLinks/${GUARDIAN_LINK}`).catch(() => undefined);
   await deleteRecursive(db, `sponsorshipRequests/${SPONSORSHIP}`).catch(() => undefined);
+  for (const r of SHOWCASE_SPONSORSHIP) {
+    await deleteRecursive(db, `sponsorshipRequests/${showcaseRequestId(r.person)}`).catch(() => undefined);
+  }
 
   // Anything whose id is derived from the demo accounts: applications, connections, threads, offers.
   for (const collection of ['applications', 'connections', 'sponsorshipOffers', 'messageThreads']) {

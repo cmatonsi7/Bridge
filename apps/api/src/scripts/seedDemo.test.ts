@@ -370,6 +370,20 @@ describe('demo seed — sponsorship, membership and calendar', () => {
     expect(request.displayName).toMatch(/^\S+ \S\.$/);
   });
 
+  it('fills the support board with valid requests from adults, each with a matching offer count', () => {
+    const requests = topLevel('sponsorshipRequests');
+    expect(requests.length).toBeGreaterThanOrEqual(7);
+    for (const [path, request] of requests) {
+      const parsed = sponsorshipRequestSchema.safeParse(request);
+      expect(parsed.success, `${path}: ${JSON.stringify(parsed.error?.issues)}`).toBe(true);
+      expect(request.status, path).toBe('open');
+      expect(new Date(request.expiresAt as string).getTime(), path).toBeGreaterThan(Date.now());
+      const id = path.split('/')[1]!;
+      const offers = topLevel('sponsorshipOffers').filter(([, o]) => o.requestId === id);
+      expect(request.offerCount, path).toBe(offers.length);
+    }
+  });
+
   it('counts the offers on the request correctly', () => {
     const [reqPath, request] = topLevel('sponsorshipRequests')[0]!;
     const requestId = reqPath.split('/')[1]!;
