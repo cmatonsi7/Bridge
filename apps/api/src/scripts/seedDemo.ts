@@ -123,13 +123,6 @@ const SPONSORSHIP = 'demoGolfSponsorshipRequest';
 const SHOWCASE_ORGS = [
   {
     id: 'demoOrgCapeTownSchoolsRugby',
-    contactEmail: 'demo.ctschoolsrugby@sportbridge.test',
-    contactPhone: '+27215550201',
-    website: 'https://example.org/ct-schools-rugby',
-    ageGroups: ['Under 13', 'Under 16', 'Under 19'],
-    description:
-      'Schools rugby across the Cape metro. We run the inter-schools leagues, select metro sides at ' +
-      'every age group, and host coaching clinics for school staff through the season.',
     name: 'Cape Town Schools Rugby Union',
     orgType: 'federation',
     sports: ['Rugby'],
@@ -138,16 +131,16 @@ const SHOWCASE_ORGS = [
     headline: 'Schools rugby across the Cape metro: leagues, trials and provincial weeks.',
     tags: ['Trials', 'Teams & Leagues', 'Coaching Clinics'],
     verified: true,
+    contactEmail: 'demo.ctschoolsrugby@sportbridge.test',
+    contactPhone: '+27215550201',
+    website: 'https://example.org/ctschoolsrugby',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'Schools rugby across the Cape metro. We run the inter-schools leagues, select metro sides at ' +
+      'every age group, and host coaching clinics for school staff through the season.',
   },
   {
     id: 'demoOrgSowetoFootballAcademy',
-    contactEmail: 'demo.sowetofootball@sportbridge.test',
-    contactPhone: '+27115550202',
-    website: 'https://example.org/soweto-football',
-    ageGroups: ['Under 13', 'Under 16', 'Under 19'],
-    description:
-      'A free community football academy running weekday training for boys and girls from eleven ' +
-      'upwards, with holiday camps in every school break and transport from four points in Soweto.',
     name: 'Soweto Football Academy',
     orgType: 'academy',
     sports: ['Football'],
@@ -156,16 +149,16 @@ const SHOWCASE_ORGS = [
     headline: 'A free community football academy running weekday training for boys and girls.',
     tags: ['Academy Programmes', 'Holiday Camps', 'Trials'],
     verified: true,
+    contactEmail: 'demo.sowetofootball@sportbridge.test',
+    contactPhone: '+27115550202',
+    website: 'https://example.org/sowetofootball',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'A free community football academy running weekday training for boys and girls from eleven ' +
+      'upwards, with holiday camps in every school break and transport from four points in Soweto.',
   },
   {
     id: 'demoOrgKZNAquatics',
-    contactEmail: 'demo.kznaquatics@sportbridge.test',
-    contactPhone: '+27315550203',
-    website: 'https://example.org/kzn-aquatics',
-    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
-    description:
-      'The provincial swimming body for KwaZulu-Natal. We sanction meets, select and manage the ' +
-      'provincial squads, and run a bursary for swimmers who need help with pool and club fees.',
     name: 'KwaZulu-Natal Aquatics',
     orgType: 'federation',
     sports: ['Swimming'],
@@ -174,16 +167,16 @@ const SHOWCASE_ORGS = [
     headline: 'The provincial swimming body for KwaZulu-Natal.',
     tags: ['Trials', 'Teams & Leagues', 'Scholarships & Bursaries'],
     verified: true,
+    contactEmail: 'demo.kznaquatics@sportbridge.test',
+    contactPhone: '+27315550203',
+    website: 'https://example.org/kznaquatics',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'The provincial swimming body for KwaZulu-Natal. We sanction meets, select and manage the ' +
+      'provincial squads, and run a bursary for swimmers who need help with pool and club fees.',
   },
   {
     id: 'demoOrgEasternCapeAthletics',
-    contactEmail: 'demo.ecathletics@sportbridge.test',
-    contactPhone: '+27415550204',
-    website: 'https://example.org/ec-athletics',
-    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
-    description:
-      'Track and field development across the Eastern Cape, from open talent days in the townships ' +
-      'to squad training blocks for runners, jumpers and throwers heading for national meets.',
     name: 'Eastern Cape Athletics',
     orgType: 'federation',
     sports: ['Athletics'],
@@ -192,16 +185,16 @@ const SHOWCASE_ORGS = [
     headline: 'Track and field development across the Eastern Cape.',
     tags: ['Trials', 'Coaching Clinics', 'Academy Programmes'],
     verified: true,
+    contactEmail: 'demo.ecathletics@sportbridge.test',
+    contactPhone: '+27415550204',
+    website: 'https://example.org/ecathletics',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'Track and field development across the Eastern Cape, from open talent days in the townships to ' +
+      'squad training blocks for runners, jumpers and throwers heading for national meets.',
   },
   {
     id: 'demoOrgPretoriaNetballClub',
-    contactEmail: 'demo.pretorianetball@sportbridge.test',
-    contactPhone: '+27125550205',
-    website: 'https://example.org/pretoria-netball',
-    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
-    description:
-      'A community netball club fielding sides from under-12 to senior in the Tshwane league, with ' +
-      'skills camps for younger players in the school holidays.',
     name: 'Pretoria Netball Club',
     orgType: 'club',
     sports: ['Netball'],
@@ -210,16 +203,16 @@ const SHOWCASE_ORGS = [
     headline: 'A community netball club fielding sides from under-12 to senior.',
     tags: ['Teams & Leagues', 'Trials', 'Holiday Camps'],
     verified: false,
+    contactEmail: 'demo.pretorianetball@sportbridge.test',
+    contactPhone: '+27125550205',
+    website: 'https://example.org/pretorianetball',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'A community netball club fielding sides from under-12 to senior in the Tshwane league, with ' +
+      'skills camps for younger players in the school holidays.',
   },
   {
     id: 'demoOrgBolandCricket',
-    contactEmail: 'demo.bolandcricket@sportbridge.test',
-    contactPhone: '+27215550206',
-    website: 'https://example.org/boland-cricket',
-    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
-    description:
-      'Cricket in the Boland region, from school level to the senior provincial side. We run a ' +
-      'season-long academy and place one scholarship player a year at a partner high school.',
     name: 'Boland Cricket',
     orgType: 'federation',
     sports: ['Cricket'],
@@ -228,12 +221,167 @@ const SHOWCASE_ORGS = [
     headline: 'Cricket in the Boland region, from school level to the senior provincial side.',
     tags: ['Trials', 'Academy Programmes', 'Scholarships & Bursaries'],
     verified: true,
+    contactEmail: 'demo.bolandcricket@sportbridge.test',
+    contactPhone: '+27215550206',
+    website: 'https://example.org/bolandcricket',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'Cricket in the Boland region, from school level to the senior provincial side. We run a ' +
+      'season-long academy and place one scholarship player a year at a partner high school.',
+  },
+  {
+    id: 'demoOrgFreeStateHockey',
+    name: 'Free State Hockey',
+    orgType: 'federation',
+    sports: ['Hockey'],
+    province: 'Free State',
+    city: 'Bloemfontein',
+    headline: 'Provincial hockey for men, women and juniors in the Free State.',
+    tags: ['Trials', 'Teams & Leagues', 'Coaching Clinics'],
+    verified: true,
+    contactEmail: 'demo.fshockey@sportbridge.test',
+    contactPhone: '+27515550207',
+    website: 'https://example.org/fshockey',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'Provincial hockey for men, women and juniors in the Free State. We run the provincial leagues, ' +
+      'select the teams for the inter-provincial tournaments, and train umpires each pre-season.',
+  },
+  {
+    id: 'demoOrgLimpopoYouthSport',
+    name: 'Limpopo Youth Sport Trust',
+    orgType: 'other',
+    sports: ['Athletics', 'Football', 'Netball'],
+    province: 'Limpopo',
+    city: 'Polokwane',
+    headline: 'A trust funding kit, transport and coaching for rural school sport in Limpopo.',
+    tags: ['Scholarships & Bursaries', 'Holiday Camps', 'Coaching Clinics'],
+    verified: true,
+    contactEmail: 'demo.limpopoyouth@sportbridge.test',
+    contactPhone: '+27155550208',
+    website: 'https://example.org/limpopoyouth',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'A trust funding kit, transport and coaching for rural school sport across Limpopo. We work with ' +
+      'sixty schools, supply equipment each season, and send promising players to provincial trials at ' +
+      'no cost to the family.',
+  },
+  {
+    id: 'demoOrgDurbanTennisCentre',
+    name: 'Durban Tennis Centre',
+    orgType: 'club',
+    sports: ['Tennis'],
+    province: 'KwaZulu-Natal',
+    city: 'Durban',
+    headline: 'Eight courts, a junior programme and open club play seven days a week.',
+    tags: ['Academy Programmes', 'Facility Hire', 'Teams & Leagues'],
+    verified: true,
+    contactEmail: 'demo.durbantennis@sportbridge.test',
+    contactPhone: '+27315550209',
+    website: 'https://example.org/durbantennis',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'Eight hard courts in Durban North, with a junior programme running every weekday afternoon, ' +
+      'adult leagues midweek, and open club play at weekends. Rackets can be borrowed for a first ' +
+      'session.',
+  },
+  {
+    id: 'demoOrgStellenboschHP',
+    name: 'Stellenbosch High Performance Centre',
+    orgType: 'sports_facility',
+    sports: ['Rugby', 'Athletics', 'Cricket'],
+    province: 'Western Cape',
+    city: 'Stellenbosch',
+    headline: 'Strength, conditioning and sports science for provincial and national squads.',
+    tags: ['Sports Science', 'Facility Hire', 'Academy Programmes'],
+    verified: true,
+    contactEmail: 'demo.stellenboschhp@sportbridge.test',
+    contactPhone: '+27215550210',
+    website: 'https://example.org/stellenboschhp',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'Strength, conditioning and sports science for provincial and national squads, with a gym, an ' +
+      'indoor track and a testing lab. Individual athletes can book testing blocks between squad camps.',
+  },
+  {
+    id: 'demoOrgJohannesburgBasketball',
+    name: 'Johannesburg Basketball League',
+    orgType: 'federation',
+    sports: ['Basketball'],
+    province: 'Gauteng',
+    city: 'Johannesburg',
+    headline: 'The city league for school, club and open basketball sides.',
+    tags: ['Teams & Leagues', 'Trials', 'Coaching Clinics'],
+    verified: false,
+    contactEmail: 'demo.jhbbasketball@sportbridge.test',
+    contactPhone: '+27115550211',
+    website: 'https://example.org/jhbbasketball',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'The city league for school, club and open basketball sides, running from March to September ' +
+      'across four divisions, with a selection weekend for the Johannesburg representative teams each ' +
+      'year.',
+  },
+  {
+    id: 'demoOrgNorthWestCycling',
+    name: 'North West Cycling Academy',
+    orgType: 'academy',
+    sports: ['Cycling'],
+    province: 'North West',
+    city: 'Potchefstroom',
+    headline: 'Road and track cycling development on the Highveld.',
+    tags: ['Academy Programmes', 'Trials', 'Sports Science'],
+    verified: true,
+    contactEmail: 'demo.nwcycling@sportbridge.test',
+    contactPhone: '+27185550212',
+    website: 'https://example.org/nwcycling',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'Road and track cycling development on the Highveld, with structured training blocks, race ' +
+      'entries and bike maintenance workshops. Loan bikes are available for riders joining the junior ' +
+      'squad.',
+  },
+  {
+    id: 'demoOrgMpumalangaSchoolsSport',
+    name: 'Mpumalanga Schools Sport',
+    orgType: 'federation',
+    sports: ['Football', 'Netball', 'Athletics'],
+    province: 'Mpumalanga',
+    city: 'Mbombela',
+    headline: 'Inter-school competition and provincial selection across Mpumalanga.',
+    tags: ['Teams & Leagues', 'Trials', 'Holiday Camps'],
+    verified: true,
+    contactEmail: 'demo.mpschools@sportbridge.test',
+    contactPhone: '+27135550213',
+    website: 'https://example.org/mpschools',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'Inter-school competition and provincial selection across Mpumalanga, covering football, netball ' +
+      'and athletics from under-13 upwards, with regional festivals each term.',
+  },
+  {
+    id: 'demoOrgKimberleyBoxing',
+    name: 'Kimberley Boxing Club',
+    orgType: 'club',
+    sports: ['Boxing'],
+    province: 'Northern Cape',
+    city: 'Kimberley',
+    headline: 'An amateur boxing club training youth and senior fighters.',
+    tags: ['Academy Programmes', 'Teams & Leagues', 'Facility Hire'],
+    verified: false,
+    contactEmail: 'demo.kimberleyboxing@sportbridge.test',
+    contactPhone: '+27535550214',
+    website: 'https://example.org/kimberleyboxing',
+    ageGroups: ['Under 13', 'Under 16', 'Under 19', 'Adults'],
+    description:
+      'An amateur boxing club training youth and senior fighters six evenings a week, affiliated to the ' +
+      'provincial federation, with sparring nights open to visiting clubs.',
   },
 ] as const;
 
 const SHOWCASE_LISTINGS = [
   {
-    id: 'demoShowRugbyCraven',
+    id: 'demoShowRugbyTrials',
     org: 'demoOrgCapeTownSchoolsRugby',
     kind: 'opportunity',
     type: 'Trial',
@@ -254,6 +402,50 @@ const SHOWCASE_LISTINGS = [
     isFree: true,
     priceZar: null,
     inclusions: ['Certificate'],
+  },
+  {
+    id: 'demoShowRugbyClinic',
+    org: 'demoOrgCapeTownSchoolsRugby',
+    kind: 'programme',
+    type: 'Programme',
+    title: 'Schools Rugby Coaching Clinic',
+    description:
+      'A one-day clinic for school coaches and senior players who help run training. Covers safe ' +
+      'contact, scrum technique and session planning, led by two union coaches. Counts towards the ' +
+      'union coaching record and includes a printed set of session plans for the season.',
+    sports: ['Rugby'],
+    province: 'Western Cape',
+    city: 'Stellenbosch',
+    ageMin: 16,
+    ageMax: 60,
+    inDays: 13,
+    startIn: 21,
+    endIn: 21,
+    isFree: false,
+    priceZar: 350,
+    inclusions: ['Meals', 'Certificate'],
+  },
+  {
+    id: 'demoShowRugbySevens',
+    org: 'demoOrgCapeTownSchoolsRugby',
+    kind: 'opportunity',
+    type: 'Talent ID',
+    title: 'Metro Sevens Selection Day',
+    description:
+      'A one-day sevens tournament used to pick the metro squad for the national schools sevens. Mixed ' +
+      'teams are drawn on the morning so selectors see players alongside people they have never played ' +
+      'with. Six matches each, with water and a light lunch provided.',
+    sports: ['Rugby'],
+    province: 'Western Cape',
+    city: 'Bellville',
+    ageMin: 15,
+    ageMax: 18,
+    inDays: 4,
+    startIn: 12,
+    endIn: 12,
+    isFree: true,
+    priceZar: null,
+    inclusions: ['Meals'],
   },
   {
     id: 'demoShowFootballOpenDay',
@@ -279,16 +471,16 @@ const SHOWCASE_LISTINGS = [
     inclusions: ['Transport', 'Meals'],
   },
   {
-    id: 'demoShowFootballHolidayCamp',
+    id: 'demoShowFootballCamp',
     org: 'demoOrgSowetoFootballAcademy',
     kind: 'programme',
     type: 'Programme',
     title: 'December Football Holiday Camp',
     description:
-      'A five-day holiday camp over the December break, running from eight in the morning to one in ' +
-      'the afternoon. Mornings are technical work in small groups by age; afternoons are tournament ' +
-      'play. A hot lunch is included every day and transport runs from four pick-up points across ' +
-      'Soweto. Places are limited to sixty players.',
+      'A five-day holiday camp over the December break, running from eight in the morning to one in the ' +
+      'afternoon. Mornings are technical work in small groups by age; afternoons are tournament play. A ' +
+      'hot lunch is included every day and transport runs from four pick-up points across Soweto. ' +
+      'Places are limited to sixty players.',
     sports: ['Football'],
     province: 'Gauteng',
     city: 'Soweto',
@@ -302,16 +494,38 @@ const SHOWCASE_LISTINGS = [
     inclusions: ['Meals', 'Kit', 'Transport'],
   },
   {
-    id: 'demoShowSwimProvincialTrials',
+    id: 'demoShowFootballGirls',
+    org: 'demoOrgSowetoFootballAcademy',
+    kind: 'programme',
+    type: 'Programme',
+    title: 'Girls Football Development Squad',
+    description:
+      'A term-long squad for girls who have played before and want structured coaching. Two sessions a ' +
+      'week plus a fixture most Saturdays in the regional girls league. Kit is provided for the season ' +
+      'and returned at the end of it.',
+    sports: ['Football'],
+    province: 'Gauteng',
+    city: 'Soweto',
+    ageMin: 12,
+    ageMax: 17,
+    inDays: 9,
+    startIn: 18,
+    endIn: 110,
+    isFree: true,
+    priceZar: null,
+    inclusions: ['Kit', 'Transport'],
+  },
+  {
+    id: 'demoShowSwimTrials',
     org: 'demoOrgKZNAquatics',
     kind: 'opportunity',
     type: 'Trial',
     title: 'KZN Provincial Swimming Trials',
     description:
       'Qualifying gala for the provincial squad across all four strokes. Swimmers must have a time ' +
-      'recorded at a sanctioned meet within the last twelve months and be registered with a club. ' +
-      'Heats run in the morning and finals in the late afternoon. Squad selections are published ' +
-      'within a week of the gala.',
+      'recorded at a sanctioned meet within the last twelve months and be registered with a club. Heats ' +
+      'run in the morning and finals in the late afternoon. Squad selections are published within a ' +
+      'week of the gala.',
     sports: ['Swimming'],
     province: 'KwaZulu-Natal',
     city: 'Durban',
@@ -331,10 +545,10 @@ const SHOWCASE_LISTINGS = [
     type: 'Bursary',
     title: 'Learn-to-Swim Coaching Bursary',
     description:
-      'Covers pool fees, club membership and squad coaching for a year, for swimmers aged 10 to 16 ' +
-      'who are already training and need help to keep going. Assessed on commitment, attendance and ' +
-      'genuine need rather than times alone. A short motivation from the swimmer and a note from a ' +
-      'coach or teacher are required.',
+      'Covers pool fees, club membership and squad coaching for a year, for swimmers aged 10 to 16 who ' +
+      'are already training and need help to keep going. Assessed on commitment, attendance and genuine ' +
+      'need rather than times alone. A short motivation from the swimmer and a note from a coach or ' +
+      'teacher are required.',
     sports: ['Swimming'],
     province: 'KwaZulu-Natal',
     city: 'Pietermaritzburg',
@@ -348,7 +562,29 @@ const SHOWCASE_LISTINGS = [
     inclusions: [],
   },
   {
-    id: 'demoShowAthleticsTrackDay',
+    id: 'demoShowSwimOpenWater',
+    org: 'demoOrgKZNAquatics',
+    kind: 'opportunity',
+    type: 'High Performance',
+    title: 'Open Water Squad Assessment',
+    description:
+      'An assessment for swimmers moving from the pool to open water, held in the bay under supervision ' +
+      'with boats on the water. Covers sighting, pack swimming and a timed two-kilometre swim. Swimmers ' +
+      'must already be able to swim 1500m in the pool without stopping.',
+    sports: ['Swimming'],
+    province: 'KwaZulu-Natal',
+    city: 'Durban',
+    ageMin: 15,
+    ageMax: 24,
+    inDays: 17,
+    startIn: 28,
+    endIn: 28,
+    isFree: false,
+    priceZar: 220,
+    inclusions: ['Certificate'],
+  },
+  {
+    id: 'demoShowAthleticsTalent',
     org: 'demoOrgEasternCapeAthletics',
     kind: 'opportunity',
     type: 'Talent ID',
@@ -377,10 +613,10 @@ const SHOWCASE_LISTINGS = [
     type: 'Programme',
     title: 'Middle Distance Squad — Summer Block',
     description:
-      'A twelve-week training block for 800m and 1500m runners, three supervised sessions a week on ' +
-      'the track plus a long run set each weekend. Includes a strength session in the gym, race ' +
-      'planning and entry to three regional meets over the block. Runners need a season best or a ' +
-      'school time to join.',
+      'A twelve-week training block for 800m and 1500m runners, three supervised sessions a week on the ' +
+      'track plus a long run set each weekend. Includes a strength session in the gym, race planning ' +
+      'and entry to three regional meets over the block. Runners need a season best or a school time to ' +
+      'join.',
     sports: ['Athletics'],
     province: 'Eastern Cape',
     city: 'Gqeberha',
@@ -394,16 +630,38 @@ const SHOWCASE_LISTINGS = [
     inclusions: ['Kit'],
   },
   {
+    id: 'demoShowAthleticsThrows',
+    org: 'demoOrgEasternCapeAthletics',
+    kind: 'programme',
+    type: 'Programme',
+    title: 'Throws Coaching Clinic',
+    description:
+      'Two days on shot put, discus and javelin with a national throws coach. Technique work in the ' +
+      'morning, video review after lunch, and a competition on the second afternoon. Implements are ' +
+      'supplied; athletes bring their own trainers and a notebook.',
+    sports: ['Athletics'],
+    province: 'Eastern Cape',
+    city: 'East London',
+    ageMin: 14,
+    ageMax: 22,
+    inDays: 26,
+    startIn: 38,
+    endIn: 39,
+    isFree: false,
+    priceZar: 540,
+    inclusions: ['Meals', 'Certificate'],
+  },
+  {
     id: 'demoShowNetballTrials',
     org: 'demoOrgPretoriaNetballClub',
     kind: 'opportunity',
     type: 'Trial',
     title: 'Pretoria Netball Club Senior Trials',
     description:
-      'Trials for the club senior and under-19 sides for the coming league season. Players run ' +
-      'through positional drills and then play three short matches so the coaches can see them in ' +
-      'each position they can cover. Bring takkies with good grip and a water bottle. Club fees are ' +
-      'payable only once a place is accepted.',
+      'Trials for the club senior and under-19 sides for the coming league season. Players run through ' +
+      'positional drills and then play three short matches so the coaches can see them in each position ' +
+      'they can cover. Bring takkies with good grip and a water bottle. Club fees are payable only once ' +
+      'a place is accepted.',
     sports: ['Netball'],
     province: 'Gauteng',
     city: 'Pretoria',
@@ -423,9 +681,9 @@ const SHOWCASE_LISTINGS = [
     type: 'Programme',
     title: 'Junior Netball Skills Camp',
     description:
-      'Three days of shooting, footwork and defence for younger players, in groups of no more than ' +
-      'ten. Each group stays with the same coach for the whole camp so the feedback carries across ' +
-      'the days. Ends with a round robin on the last afternoon that parents are welcome to watch.',
+      'Three days of shooting, footwork and defence for younger players, in groups of no more than ten. ' +
+      'Each group stays with the same coach for the whole camp so the feedback carries across the days. ' +
+      'Ends with a round robin on the last afternoon that parents are welcome to watch.',
     sports: ['Netball'],
     province: 'Gauteng',
     city: 'Pretoria',
@@ -445,10 +703,10 @@ const SHOWCASE_LISTINGS = [
     type: 'Programme',
     title: 'Boland Cricket Academy — Season Intake',
     description:
-      'A season-long academy place for batters, bowlers and keepers aged 15 to 19. Two skills ' +
-      'sessions and one strength session a week, video analysis once a month, and selection for the ' +
-      'academy side in the regional league. Players are assessed at a trial before places are ' +
-      'confirmed, and the fee can be paid in three instalments.',
+      'A season-long academy place for batters, bowlers and keepers aged 15 to 19. Two skills sessions ' +
+      'and one strength session a week, video analysis once a month, and selection for the academy side ' +
+      'in the regional league. Players are assessed at a trial before places are confirmed, and the fee ' +
+      'can be paid in three instalments.',
     sports: ['Cricket'],
     province: 'Western Cape',
     city: 'Paarl',
@@ -462,7 +720,7 @@ const SHOWCASE_LISTINGS = [
     inclusions: ['Kit', 'Equipment'],
   },
   {
-    id: 'demoShowCricketBursary',
+    id: 'demoShowCricketScholarship',
     org: 'demoOrgBolandCricket',
     kind: 'opportunity',
     type: 'Scholarship',
@@ -470,8 +728,8 @@ const SHOWCASE_LISTINGS = [
     description:
       'A scholarship placing one player a year at a partner high school in the Boland with fees, ' +
       'boarding and cricket kit covered. Open to players in Grade 7 or 8 who are already playing ' +
-      'representative cricket. Shortlisted players attend an assessment day and an interview with ' +
-      'the school and the union together.',
+      'representative cricket. Shortlisted players attend an assessment day and an interview with the ' +
+      'school and the union together.',
     sports: ['Cricket'],
     province: 'Western Cape',
     city: 'Paarl',
@@ -485,26 +743,379 @@ const SHOWCASE_LISTINGS = [
     inclusions: [],
   },
   {
-    id: 'demoShowRugbyClinic',
-    org: 'demoOrgCapeTownSchoolsRugby',
+    id: 'demoShowCricketWomens',
+    org: 'demoOrgBolandCricket',
+    kind: 'opportunity',
+    type: 'Trial',
+    title: 'Women’s Provincial Cricket Trials',
+    description:
+      'Selection trials for the Boland women’s side. Two days of net sessions, fielding assessment and ' +
+      'a middle practice. Open to players registered with a club in the region, and to school players ' +
+      'in Grade 11 or above with a coach’s recommendation.',
+    sports: ['Cricket'],
+    province: 'Western Cape',
+    city: 'Worcester',
+    ageMin: 16,
+    ageMax: 32,
+    inDays: 12,
+    startIn: 23,
+    endIn: 24,
+    isFree: true,
+    priceZar: null,
+    inclusions: ['Meals'],
+  },
+  {
+    id: 'demoShowHockeyTrials',
+    org: 'demoOrgFreeStateHockey',
+    kind: 'opportunity',
+    type: 'Trial',
+    title: 'Free State Under-18 Hockey Trials',
+    description:
+      'Provincial trials for the under-18 boys and girls sides ahead of the inter-provincial ' +
+      'tournament. Two sessions of skills and small-sided games, then full matches with selectors on ' +
+      'both sidelines. Players need their own stick, shin pads and a gumguard; goalkeepers must bring ' +
+      'full kit.',
+    sports: ['Hockey'],
+    province: 'Free State',
+    city: 'Bloemfontein',
+    ageMin: 15,
+    ageMax: 18,
+    inDays: 10,
+    startIn: 20,
+    endIn: 21,
+    isFree: true,
+    priceZar: null,
+    inclusions: [],
+  },
+  {
+    id: 'demoShowHockeyUmpires',
+    org: 'demoOrgFreeStateHockey',
     kind: 'programme',
     type: 'Programme',
-    title: 'Schools Rugby Coaching Clinic',
+    title: 'Junior Umpire Training Course',
     description:
-      'A one-day clinic for school coaches and senior players who help run training. Covers safe ' +
-      'contact, scrum technique and session planning, led by two union coaches. Counts towards the ' +
-      'union coaching record and includes a printed set of session plans for the season.',
-    sports: ['Rugby'],
+      'A weekend course for players aged 16 and over who want to umpire school and club hockey. Rules, ' +
+      'positioning and match management, with supervised umpiring of two real matches on the Sunday. ' +
+      'Successful candidates are added to the provincial umpire list.',
+    sports: ['Hockey'],
+    province: 'Free State',
+    city: 'Bloemfontein',
+    ageMin: 16,
+    ageMax: 30,
+    inDays: 24,
+    startIn: 33,
+    endIn: 34,
+    isFree: false,
+    priceZar: 280,
+    inclusions: ['Certificate'],
+  },
+  {
+    id: 'demoShowLimpopoKit',
+    org: 'demoOrgLimpopoYouthSport',
+    kind: 'opportunity',
+    type: 'Bursary',
+    title: 'Rural Schools Sport Kit Grant',
+    description:
+      'A grant of kit, balls and training equipment for a school team that cannot otherwise field a ' +
+      'side. Applications come from the school or a coach on its behalf, and are assessed on need and ' +
+      'on whether there is someone to run training once the kit arrives. Successful schools are visited ' +
+      'once a term.',
+    sports: ['Football', 'Netball', 'Athletics'],
+    province: 'Limpopo',
+    city: 'Polokwane',
+    ageMin: 10,
+    ageMax: 18,
+    inDays: 20,
+    startIn: null,
+    endIn: null,
+    isFree: true,
+    priceZar: null,
+    inclusions: ['Kit', 'Equipment'],
+  },
+  {
+    id: 'demoShowLimpopoCamp',
+    org: 'demoOrgLimpopoYouthSport',
+    kind: 'programme',
+    type: 'Programme',
+    title: 'Provincial Trials Preparation Camp',
+    description:
+      'A four-day residential camp for rural players invited to provincial trials, covering training, ' +
+      'nutrition on a budget, and what selectors actually look for. Transport, meals and accommodation ' +
+      'are covered by the trust. Places are allocated through partner schools.',
+    sports: ['Athletics', 'Football', 'Netball'],
+    province: 'Limpopo',
+    city: 'Tzaneen',
+    ageMin: 13,
+    ageMax: 18,
+    inDays: 7,
+    startIn: 21,
+    endIn: 24,
+    isFree: true,
+    priceZar: null,
+    inclusions: ['Transport', 'Meals', 'Kit'],
+  },
+  {
+    id: 'demoShowTennisJunior',
+    org: 'demoOrgDurbanTennisCentre',
+    kind: 'programme',
+    type: 'Programme',
+    title: 'Junior Tennis Squad — Term Four',
+    description:
+      'Weekday afternoon coaching in groups of four, split by standard rather than age. Covers stroke ' +
+      'technique, serve and point construction, with a club box league running alongside so players get ' +
+      'competitive matches every fortnight. Rackets are available to borrow.',
+    sports: ['Tennis'],
+    province: 'KwaZulu-Natal',
+    city: 'Durban',
+    ageMin: 8,
+    ageMax: 17,
+    inDays: 14,
+    startIn: 22,
+    endIn: 100,
+    isFree: false,
+    priceZar: 1650,
+    inclusions: ['Equipment'],
+  },
+  {
+    id: 'demoShowTennisOpen',
+    org: 'demoOrgDurbanTennisCentre',
+    kind: 'opportunity',
+    type: 'Event',
+    title: 'Durban Junior Open',
+    description:
+      'A ranked junior tournament across under-12, under-14, under-16 and under-18 draws, played over a ' +
+      'weekend on hard courts. Consolation draws mean every entrant gets at least two matches. Entry ' +
+      'closes once the draws are full.',
+    sports: ['Tennis'],
+    province: 'KwaZulu-Natal',
+    city: 'Durban',
+    ageMin: 10,
+    ageMax: 18,
+    inDays: 16,
+    startIn: 27,
+    endIn: 28,
+    isFree: false,
+    priceZar: 260,
+    inclusions: ['Certificate'],
+  },
+  {
+    id: 'demoShowHPTesting',
+    org: 'demoOrgStellenboschHP',
+    kind: 'opportunity',
+    type: 'High Performance',
+    title: 'Athlete Testing Block',
+    description:
+      'A half-day of physical testing — speed, power, endurance and movement screening — with a written ' +
+      'report and a programme to work from. Open to provincial-level athletes in any sport. Results are ' +
+      'shared with your own coach if you ask for that.',
+    sports: ['Rugby', 'Athletics', 'Cricket'],
     province: 'Western Cape',
     city: 'Stellenbosch',
     ageMin: 16,
-    ageMax: 60,
-    inDays: 13,
-    startIn: 21,
-    endIn: 21,
+    ageMax: 30,
+    inDays: 18,
+    startIn: 30,
+    endIn: 30,
     isFree: false,
-    priceZar: 350,
-    inclusions: ['Meals', 'Certificate'],
+    priceZar: 890,
+    inclusions: ['Certificate'],
+  },
+  {
+    id: 'demoShowHPStrength',
+    org: 'demoOrgStellenboschHP',
+    kind: 'programme',
+    type: 'Programme',
+    title: 'Off-Season Strength Block',
+    description:
+      'An eight-week supervised gym programme for team-sport athletes in the off-season, three sessions ' +
+      'a week with a coach on the floor. Starts with a movement screen and finishes with a re-test, so ' +
+      'you can see what actually changed.',
+    sports: ['Rugby', 'Cricket'],
+    province: 'Western Cape',
+    city: 'Stellenbosch',
+    ageMin: 17,
+    ageMax: 35,
+    inDays: 21,
+    startIn: 32,
+    endIn: 88,
+    isFree: false,
+    priceZar: 3200,
+    inclusions: ['Equipment'],
+  },
+  {
+    id: 'demoShowBasketballSelect',
+    org: 'demoOrgJohannesburgBasketball',
+    kind: 'opportunity',
+    type: 'Talent ID',
+    title: 'Johannesburg Select Weekend',
+    description:
+      'Two days of combine drills and games to pick the Johannesburg representative sides at under-16 ' +
+      'and under-18. Measured for height, reach, sprint and vertical, then four games across the ' +
+      'weekend. Open to any player registered with a school or club in the metro.',
+    sports: ['Basketball'],
+    province: 'Gauteng',
+    city: 'Johannesburg',
+    ageMin: 14,
+    ageMax: 18,
+    inDays: 25,
+    startIn: 36,
+    endIn: 37,
+    isFree: false,
+    priceZar: 150,
+    inclusions: [],
+  },
+  {
+    id: 'demoShowBasketballLeague',
+    org: 'demoOrgJohannesburgBasketball',
+    kind: 'opportunity',
+    type: 'Event',
+    title: 'Winter League — Team Entry',
+    description:
+      'Team entry for the winter league, played on Saturday afternoons from March to September across ' +
+      'four divisions. Entry covers referees, scoring and league administration. Teams need a ' +
+      'registered coach and a minimum of eight players.',
+    sports: ['Basketball'],
+    province: 'Gauteng',
+    city: 'Johannesburg',
+    ageMin: 16,
+    ageMax: 40,
+    inDays: 33,
+    startIn: 45,
+    endIn: 210,
+    isFree: false,
+    priceZar: 4800,
+    inclusions: [],
+  },
+  {
+    id: 'demoShowCyclingSquad',
+    org: 'demoOrgNorthWestCycling',
+    kind: 'programme',
+    type: 'Programme',
+    title: 'Junior Road Squad — Summer',
+    description:
+      'A structured summer block for junior road riders: two group rides a week, one interval session, ' +
+      'and race entries for the provincial road series. Includes a bike-maintenance workshop and a ' +
+      'session on riding safely in a bunch. Loan bikes available for riders who need one.',
+    sports: ['Cycling'],
+    province: 'North West',
+    city: 'Potchefstroom',
+    ageMin: 14,
+    ageMax: 19,
+    inDays: 23,
+    startIn: 34,
+    endIn: 120,
+    isFree: false,
+    priceZar: 1200,
+    inclusions: ['Equipment', 'Kit'],
+  },
+  {
+    id: 'demoShowCyclingTrack',
+    org: 'demoOrgNorthWestCycling',
+    kind: 'opportunity',
+    type: 'Talent ID',
+    title: 'Track Cycling Come-and-Try',
+    description:
+      'An introduction to track cycling on the velodrome for riders who already ride on the road. Track ' +
+      'bikes and helmets are provided, and the session is supervised throughout. Riders who show ' +
+      'promise are invited into the track squad.',
+    sports: ['Cycling'],
+    province: 'North West',
+    city: 'Potchefstroom',
+    ageMin: 13,
+    ageMax: 20,
+    inDays: 1,
+    startIn: 9,
+    endIn: 9,
+    isFree: true,
+    priceZar: null,
+    inclusions: ['Equipment'],
+  },
+  {
+    id: 'demoShowMpumalangaFestival',
+    org: 'demoOrgMpumalangaSchoolsSport',
+    kind: 'opportunity',
+    type: 'Event',
+    title: 'Lowveld Schools Sport Festival',
+    description:
+      'Three days of inter-school football, netball and athletics for schools across the Lowveld, with ' +
+      'provincial selectors watching the finals. Schools enter teams rather than individuals. ' +
+      'Accommodation is arranged for schools travelling more than two hours.',
+    sports: ['Football', 'Netball', 'Athletics'],
+    province: 'Mpumalanga',
+    city: 'Mbombela',
+    ageMin: 13,
+    ageMax: 18,
+    inDays: 29,
+    startIn: 42,
+    endIn: 44,
+    isFree: false,
+    priceZar: 320,
+    inclusions: ['Meals', 'Transport'],
+  },
+  {
+    id: 'demoShowMpumalangaTrials',
+    org: 'demoOrgMpumalangaSchoolsSport',
+    kind: 'opportunity',
+    type: 'Trial',
+    title: 'Mpumalanga Under-15 Netball Trials',
+    description:
+      'Provincial under-15 netball trials, run over one day in two age-banded groups. Players are seen ' +
+      'in at least two positions. A parent or guardian must sign the medical form on arrival.',
+    sports: ['Netball'],
+    province: 'Mpumalanga',
+    city: 'Mbombela',
+    ageMin: 13,
+    ageMax: 15,
+    inDays: 3,
+    startIn: 11,
+    endIn: 11,
+    isFree: true,
+    priceZar: null,
+    inclusions: [],
+  },
+  {
+    id: 'demoShowBoxingIntake',
+    org: 'demoOrgKimberleyBoxing',
+    kind: 'programme',
+    type: 'Programme',
+    title: 'Youth Boxing Intake',
+    description:
+      'A twelve-week beginners’ block for young people who have never boxed: footwork, guard, ' +
+      'conditioning and bag work, with no sparring until a coach says you are ready. Gloves and wraps ' +
+      'are supplied for the block. Training is four evenings a week and you come when you can.',
+    sports: ['Boxing'],
+    province: 'Northern Cape',
+    city: 'Kimberley',
+    ageMin: 12,
+    ageMax: 18,
+    inDays: 28,
+    startIn: 41,
+    endIn: 125,
+    isFree: false,
+    priceZar: 300,
+    inclusions: ['Equipment'],
+  },
+  {
+    id: 'demoShowBoxingOpen',
+    org: 'demoOrgKimberleyBoxing',
+    kind: 'opportunity',
+    type: 'Event',
+    title: 'Northern Cape Amateur Open',
+    description:
+      'An amateur tournament across youth and senior weight classes, sanctioned by the provincial ' +
+      'federation. Boxers must hold a current licence and pass the medical on the morning. Weigh-in is ' +
+      'the evening before.',
+    sports: ['Boxing'],
+    province: 'Northern Cape',
+    city: 'Kimberley',
+    ageMin: 15,
+    ageMax: 34,
+    inDays: 6,
+    startIn: 15,
+    endIn: 16,
+    isFree: false,
+    priceZar: 120,
+    inclusions: [],
   },
 ] as const;
 
@@ -540,6 +1151,76 @@ const SHOWCASE_PEOPLE = [
     tags: ['Strength & Conditioning', 'Race Strategy', 'Mental Performance'],
   },
   {
+    uid: 'demoShowPersonMandla',
+    role: 'coach',
+    displayName: 'Mandla Zwane',
+    sports: ['Rugby'],
+    province: 'Western Cape',
+    city: 'Cape Town',
+    headline: 'Schools rugby · Forwards and scrum',
+    tags: ['Safe Contact', 'Set Piece', 'Youth Development'],
+  },
+  {
+    uid: 'demoShowPersonRuth',
+    role: 'coach',
+    displayName: 'Ruth Pillay',
+    sports: ['Athletics'],
+    province: 'Eastern Cape',
+    city: 'Gqeberha',
+    headline: 'Middle distance · Provincial squad coach',
+    tags: ['Race Strategy', 'Strength & Conditioning', 'Mental Performance'],
+  },
+  {
+    uid: 'demoShowPersonJohan',
+    role: 'coach',
+    displayName: 'Johan Meyer',
+    sports: ['Cricket'],
+    province: 'Western Cape',
+    city: 'Paarl',
+    headline: 'Batting coach · Boland academy',
+    tags: ['Technical Skills', 'Video Analysis', 'Youth Development'],
+  },
+  {
+    uid: 'demoShowPersonPrecious',
+    role: 'coach',
+    displayName: 'Precious Maluleke',
+    sports: ['Athletics', 'Netball'],
+    province: 'Limpopo',
+    city: 'Polokwane',
+    headline: 'Rural schools development · Trust coach',
+    tags: ['Youth Development', 'Talent Identification'],
+  },
+  {
+    uid: 'demoShowPersonDeon',
+    role: 'coach',
+    displayName: 'Deon Fourie',
+    sports: ['Hockey'],
+    province: 'Free State',
+    city: 'Bloemfontein',
+    headline: 'Provincial under-18 coach · Level 2',
+    tags: ['Set Piece', 'Team Culture', 'Technical Skills'],
+  },
+  {
+    uid: 'demoShowPersonAyesha',
+    role: 'coach',
+    displayName: 'Ayesha Patel',
+    sports: ['Tennis'],
+    province: 'KwaZulu-Natal',
+    city: 'Durban',
+    headline: 'Junior programme head · 15 years coaching',
+    tags: ['Technical Skills', 'Youth Development', 'Match Play'],
+  },
+  {
+    uid: 'demoShowPersonTebogo',
+    role: 'coach',
+    displayName: 'Tebogo Seabi',
+    sports: ['Basketball'],
+    province: 'Gauteng',
+    city: 'Johannesburg',
+    headline: 'Metro representative coach',
+    tags: ['Talent Identification', 'Game Intelligence', 'Team Culture'],
+  },
+  {
     uid: 'demoShowPersonThabo',
     role: 'athlete',
     displayName: 'Thabo Nkosi',
@@ -557,7 +1238,7 @@ const SHOWCASE_PEOPLE = [
     province: 'Gauteng',
     city: 'Pretoria',
     headline: 'Goal attack · Provincial under-19',
-    tags: ['Leadership', 'Communication', 'Accuracy'],
+    tags: ['Leadership', 'Communication', 'Teamwork'],
   },
   {
     uid: 'demoShowPersonJaco',
@@ -567,7 +1248,7 @@ const SHOWCASE_PEOPLE = [
     province: 'Western Cape',
     city: 'Stellenbosch',
     headline: 'Flyhalf · Club first team · Goal kicker',
-    tags: ['Game Management', 'Discipline', 'Kicking'],
+    tags: ['Game Intelligence', 'Discipline', 'Leadership'],
   },
   {
     uid: 'demoShowPersonLerato',
@@ -587,7 +1268,117 @@ const SHOWCASE_PEOPLE = [
     province: 'Western Cape',
     city: 'Paarl',
     headline: 'Right-arm seam · Boland schools side',
-    tags: ['Coachability', 'Work Rate', 'Fielding'],
+    tags: ['Coachability', 'Teamwork', 'Fitness & Conditioning'],
+  },
+  {
+    uid: 'demoShowPersonAmogelang',
+    role: 'athlete',
+    displayName: 'Amogelang Dube',
+    sports: ['Football'],
+    province: 'Gauteng',
+    city: 'Soweto',
+    headline: 'Left back · Academy squad · Two seasons',
+    tags: ['Teamwork', 'Discipline', 'Fitness & Conditioning'],
+  },
+  {
+    uid: 'demoShowPersonKaitlyn',
+    role: 'athlete',
+    displayName: 'Kaitlyn Botha',
+    sports: ['Hockey'],
+    province: 'Free State',
+    city: 'Bloemfontein',
+    headline: 'Centre midfield · Provincial under-18',
+    tags: ['Game Intelligence', 'Communication', 'Resilience'],
+  },
+  {
+    uid: 'demoShowPersonSiyabonga',
+    role: 'athlete',
+    displayName: 'Siyabonga Ntuli',
+    sports: ['Basketball'],
+    province: 'Gauteng',
+    city: 'Johannesburg',
+    headline: 'Point guard · Metro league',
+    tags: ['Leadership', 'Game Intelligence', 'Coachability'],
+  },
+  {
+    uid: 'demoShowPersonChloe',
+    role: 'athlete',
+    displayName: 'Chloe Adams',
+    sports: ['Tennis'],
+    province: 'KwaZulu-Natal',
+    city: 'Durban',
+    headline: 'Singles and doubles · Provincial junior ranking',
+    tags: ['Discipline', 'Resilience', 'Technical Ability'],
+  },
+  {
+    uid: 'demoShowPersonKagiso',
+    role: 'athlete',
+    displayName: 'Kagiso Rampa',
+    sports: ['Cycling'],
+    province: 'North West',
+    city: 'Potchefstroom',
+    headline: 'Road and track · Junior provincial squad',
+    tags: ['Fitness & Conditioning', 'Discipline', 'Time Management'],
+  },
+  {
+    uid: 'demoShowPersonNomsa',
+    role: 'athlete',
+    displayName: 'Nomsa Khoza',
+    sports: ['Athletics'],
+    province: 'Mpumalanga',
+    city: 'Mbombela',
+    headline: 'Long jump and triple jump · School record holder',
+    tags: ['Coachability', 'Discipline', 'Resilience'],
+  },
+  {
+    uid: 'demoShowPersonRiaan',
+    role: 'athlete',
+    displayName: 'Riaan du Toit',
+    sports: ['Rugby'],
+    province: 'Western Cape',
+    city: 'Bellville',
+    headline: 'Loose forward · Schools first team',
+    tags: ['Teamwork', 'Fitness & Conditioning', 'Leadership'],
+  },
+  {
+    uid: 'demoShowPersonAsanda',
+    role: 'athlete',
+    displayName: 'Asanda Mahlangu',
+    sports: ['Netball'],
+    province: 'Mpumalanga',
+    city: 'Mbombela',
+    headline: 'Goal defence · Provincial under-15',
+    tags: ['Communication', 'Teamwork', 'Coachability'],
+  },
+  {
+    uid: 'demoShowPersonTristan',
+    role: 'athlete',
+    displayName: 'Tristan Daniels',
+    sports: ['Swimming'],
+    province: 'Western Cape',
+    city: 'Cape Town',
+    headline: 'Breaststroke · Club squad',
+    tags: ['Discipline', 'Time Management', 'Resilience'],
+  },
+  {
+    uid: 'demoShowPersonPalesa',
+    role: 'athlete',
+    displayName: 'Palesa Mokoena',
+    sports: ['Football'],
+    province: 'Free State',
+    city: 'Bloemfontein',
+    headline: 'Striker · Women’s regional league',
+    tags: ['Game Intelligence', 'Teamwork', 'Leadership'],
+  },
+  {
+    uid: 'demoShowPersonSibusiso',
+    role: 'athlete',
+    displayName: 'Sibusiso Khumalo',
+    sports: ['Boxing'],
+    province: 'Northern Cape',
+    city: 'Kimberley',
+    headline: 'Lightweight · Amateur, nine bouts',
+    tags: ['Discipline', 'Resilience', 'Fitness & Conditioning'],
   },
 ] as const;
 
@@ -797,7 +1588,34 @@ export function buildDemoData(uid: DemoUids): Record<string, Record<string, unkn
     });
   }
 
-  for (const person of SHOWCASE_PEOPLE) {
+  SHOWCASE_PEOPLE.forEach((person, i) => {
+    const slug = person.displayName.toLowerCase().replace(/[^a-z]+/g, '.');
+    const [firstName, ...rest] = person.displayName.split(' ');
+    // Everyone listed in the directory is an adult: under-18 athletes are never listed, so a
+    // showcase person who is a minor would contradict the rule the product is built on.
+    const age = person.role === 'coach' ? 30 + (i % 16) : 18 + (i % 7);
+    // These have no sign-in: there is no auth account behind them, only the documents an
+    // organisation or another member would ever see. Enough to be a real person on the page,
+    // and not enough to log in as.
+    set(`users/${person.uid}`, {
+      uid: person.uid,
+      email: `demo.${slug}@sportbridge.test`,
+      firstName,
+      surname: rest.join(' '),
+      displayName: person.displayName,
+      role: person.role,
+      status: 'active',
+      isMinor: false,
+      onboardingComplete: true,
+      termsVersion: CURRENT_TERMS_VERSION,
+      termsAcceptedAt: hoursAgo(24 * 45),
+      createdAt: hoursAgo(24 * 45),
+      updatedAt: ts,
+    });
+    set(`users/${person.uid}/private/details`, {
+      dateOfBirth: dobForAge(age),
+      mobile: `+2782555${String(1000 + i).slice(-4)}`,
+    });
     set(`directoryProfiles/${person.uid}`, {
       uid: person.uid,
       role: person.role,
@@ -809,7 +1627,7 @@ export function buildDemoData(uid: DemoUids): Record<string, Record<string, unkn
       tags: [...person.tags],
       updatedAt: ts,
     });
-  }
+  });
 
   // ---- memberships -----------------------------------------------------------
 
@@ -1350,6 +2168,147 @@ export function buildDemoData(uid: DemoUids): Record<string, Record<string, unkn
     updatedAt: hoursAgo(46),
   });
 
+  // Two more from the adult golfer, so My Applications shows every state the status rail can
+  // draw: waiting, shortlisted, accepted and unsuccessful.
+  const appTalentId = applicationId(LISTING_TALENT_ID, uid.athlete);
+  set(`applications/${appTalentId}`, {
+    listingId: LISTING_TALENT_ID,
+    listingTitle: 'Western Cape Golf Talent Identification Day',
+    listingKind: 'opportunity',
+    orgId: ORG_UNION,
+    orgName: 'Western Cape Golf Union',
+    ownerUid: uid.unionOwner,
+    applicantUid: uid.athlete,
+    applicantIsMinor: false,
+    status: 'accepted',
+    note: 'Happy to help marshal the younger groups in the afternoon if that is useful.',
+    orgMessage: 'You are in. Report to the clubhouse at 07:00 — the first group tees off at 07:30.',
+    snapshot: adultSnapshot,
+    history: [
+      { status: 'submitted', at: hoursAgo(240), by: 'applicant' },
+      { status: 'shortlisted', at: hoursAgo(150), by: 'organisation' },
+      { status: 'accepted', at: hoursAgo(72), by: 'organisation' },
+    ],
+    createdAt: hoursAgo(240),
+    updatedAt: hoursAgo(72),
+  });
+
+  const appBursary = applicationId(LISTING_BURSARY, uid.athlete);
+  set(`applications/${appBursary}`, {
+    listingId: LISTING_BURSARY,
+    listingTitle: 'Junior Golf Development Bursary 2027',
+    listingKind: 'opportunity',
+    orgId: ORG_UNION,
+    orgName: 'Western Cape Golf Union',
+    ownerUid: uid.unionOwner,
+    applicantUid: uid.athlete,
+    applicantIsMinor: false,
+    status: 'declined',
+    note: 'Applying for help with tournament entries and travel for the coming season.',
+    orgMessage:
+      'The panel kept this round to players under 18. Please do apply again for the senior fund ' +
+      'when it opens in March.',
+    snapshot: adultSnapshot,
+    history: [
+      { status: 'submitted', at: hoursAgo(400), by: 'applicant' },
+      { status: 'declined', at: hoursAgo(160), by: 'organisation' },
+    ],
+    createdAt: hoursAgo(400),
+    updatedAt: hoursAgo(160),
+  });
+
+  // ---- applications onto the showcase listings --------------------------------
+  // The union owner runs the showcase listings, so their Applications page shows a real queue
+  // rather than one row. The applicants are the listed showcase people: directory entries with
+  // no sign-in, which is all an organisation ever sees of an applicant anyway.
+
+  const SHOWCASE_APPLICATIONS = [
+    { listing: 'demoShowRugbyTrials', person: 'demoShowPersonRiaan', status: 'submitted', hours: 20 },
+    { listing: 'demoShowRugbyTrials', person: 'demoShowPersonJaco', status: 'shortlisted', hours: 64 },
+    { listing: 'demoShowFootballOpenDay', person: 'demoShowPersonAmogelang', status: 'accepted', hours: 120 },
+    { listing: 'demoShowSwimTrials', person: 'demoShowPersonLerato', status: 'shortlisted', hours: 40 },
+    { listing: 'demoShowSwimTrials', person: 'demoShowPersonTristan', status: 'submitted', hours: 8 },
+    { listing: 'demoShowAthleticsTalent', person: 'demoShowPersonThabo', status: 'accepted', hours: 200 },
+    { listing: 'demoShowAthleticsTalent', person: 'demoShowPersonNomsa', status: 'submitted', hours: 14 },
+    { listing: 'demoShowNetballTrials', person: 'demoShowPersonZanele', status: 'shortlisted', hours: 30 },
+    { listing: 'demoShowNetballTrials', person: 'demoShowPersonAsanda', status: 'declined', hours: 90 },
+    { listing: 'demoShowCricketAcademy', person: 'demoShowPersonFarhaan', status: 'shortlisted', hours: 55 },
+    { listing: 'demoShowHockeyTrials', person: 'demoShowPersonKaitlyn', status: 'accepted', hours: 170 },
+    { listing: 'demoShowBasketballSelect', person: 'demoShowPersonSiyabonga', status: 'submitted', hours: 5 },
+    { listing: 'demoShowTennisOpen', person: 'demoShowPersonChloe', status: 'submitted', hours: 26 },
+    { listing: 'demoShowCyclingSquad', person: 'demoShowPersonKagiso', status: 'shortlisted', hours: 48 },
+    { listing: 'demoShowBoxingIntake', person: 'demoShowPersonSibusiso', status: 'submitted', hours: 11 },
+  ] as const;
+
+  const NOTE_BY_STATUS: Record<string, string> = {
+    submitted: 'Training with my club twice a week and keen to be seen.',
+    shortlisted: 'Available on both days and can arrange my own transport.',
+    accepted: 'Thank you — I will be there early.',
+    declined: 'Playing for my school side this season and looking for the next step.',
+  };
+  const REPLY_BY_STATUS: Record<string, string | null> = {
+    submitted: null,
+    shortlisted: 'Thanks — you are through to the next round. Details follow by the end of the week.',
+    accepted: 'You have a place. Joining instructions are on the way.',
+    declined: 'Not this time, but please do come back for the next intake.',
+  };
+
+  for (const a of SHOWCASE_APPLICATIONS) {
+    const listing = SHOWCASE_LISTINGS.find((l) => l.id === a.listing);
+    const person = SHOWCASE_PEOPLE.find((x) => x.uid === a.person);
+    const org = SHOWCASE_ORGS.find((o) => o.id === listing?.org);
+    if (!listing || !person || !org) continue;
+    const history: Array<Record<string, unknown>> = [
+      { status: 'submitted', at: hoursAgo(a.hours + 24), by: 'applicant' },
+    ];
+    if (a.status !== 'submitted')
+      history.push({ status: a.status, at: hoursAgo(a.hours), by: 'organisation' });
+    set(`applications/${applicationId(listing.id, person.uid)}`, {
+      listingId: listing.id,
+      listingTitle: listing.title,
+      listingKind: listing.kind,
+      orgId: org.id,
+      orgName: org.name,
+      ownerUid: uid.unionOwner,
+      applicantUid: person.uid,
+      applicantIsMinor: false,
+      status: a.status,
+      note: NOTE_BY_STATUS[a.status] ?? null,
+      orgMessage: REPLY_BY_STATUS[a.status] ?? null,
+      snapshot: {
+        displayName: person.displayName,
+        age: 18 + (SHOWCASE_PEOPLE.indexOf(person) % 7),
+        isMinor: false,
+        sport: person.sports[0],
+        position: person.headline,
+        city: person.city,
+        province: person.province,
+        bio: person.headline,
+        skills: [...person.tags].filter((t) =>
+          (
+            [
+              'Teamwork',
+              'Leadership',
+              'Discipline',
+              'Communication',
+              'Technical Ability',
+              'Game Intelligence',
+              'Fitness & Conditioning',
+              'Coachability',
+              'Resilience',
+              'Time Management',
+            ] as readonly string[]
+          ).includes(t),
+        ),
+        email: null,
+        phone: null,
+      },
+      history,
+      createdAt: hoursAgo(a.hours + 24),
+      updatedAt: hoursAgo(a.hours),
+    });
+  }
+
   // ---- connections -----------------------------------------------------------
 
   // Accepted, adult athlete: the coach and the golfer already have a live conversation.
@@ -1638,6 +2597,20 @@ export function buildDemoData(uid: DemoUids): Record<string, Record<string, unkn
     endDate: dateIn(22),
     note: 'Two rounds. Confirm transport.',
   });
+  calendar(uid.athlete, 'c3', {
+    title: 'Strength session',
+    date: dateIn(5),
+    note: 'Gym at 06:30 before work.',
+  });
+  calendar(uid.athlete, 'c4', {
+    title: 'Club medal round',
+    date: dateIn(9),
+    note: 'Milnerton. Entry closes the Thursday before.',
+  });
+  calendar(uid.athlete, 'c5', {
+    title: 'Physio follow-up',
+    date: dateIn(14),
+  });
   calendar(uid.juniorAthlete, 'c1', {
     title: 'Junior league round',
     date: dateIn(3),
@@ -1652,6 +2625,23 @@ export function buildDemoData(uid: DemoUids): Record<string, Record<string, unkn
     title: 'Junior Golf Development Bursary 2027',
     savedAt: hoursAgo(50),
   });
+  // A shortlist of one looks like a bug. These are things a golfer in Cape Town would plausibly
+  // keep an eye on: the testing block, and the open days close enough to drive to.
+  const alsoSaved: Array<[string, number]> = [
+    ['demoShowHPTesting', 12],
+    ['demoShowRugbyClinic', 66],
+    ['demoShowAthleticsTalent', 90],
+  ];
+  for (const [id, hours] of alsoSaved) {
+    const l = SHOWCASE_LISTINGS.find((x) => x.id === id);
+    if (!l) continue;
+    set(`users/${uid.athlete}/saved/${l.id}`, {
+      listingId: l.id,
+      kind: l.kind,
+      title: l.title,
+      savedAt: hoursAgo(hours),
+    });
+  }
   set(`users/${uid.juniorAthlete}/saved/${LISTING_NOMADS}`, {
     listingId: LISTING_NOMADS,
     kind: 'opportunity',
@@ -1768,6 +2758,13 @@ async function reset(db: Firestore, auth: Auth) {
   }
   for (const person of SHOWCASE_PEOPLE) {
     await deleteRecursive(db, `directoryProfiles/${person.uid}`).catch(() => undefined);
+    await deleteRecursive(db, `users/${person.uid}`).catch(() => undefined);
+  }
+  // Applications written against the showcase listings, keyed listingId_applicantUid.
+  for (const l of SHOWCASE_LISTINGS) {
+    for (const person of SHOWCASE_PEOPLE) {
+      await deleteRecursive(db, `applications/${l.id}_${person.uid}`).catch(() => undefined);
+    }
   }
   await deleteRecursive(db, `guardianLinks/${GUARDIAN_LINK}`).catch(() => undefined);
   await deleteRecursive(db, `sponsorshipRequests/${SPONSORSHIP}`).catch(() => undefined);

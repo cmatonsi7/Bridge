@@ -63,7 +63,10 @@ describe('demo seed — shape', () => {
 
   it('seeds one account document per person, all active and onboarded', () => {
     const users = topLevel('users');
-    expect(users).toHaveLength(6);
+    // Six accounts can sign in (the demonstration cast); the rest are the showcase people, who
+    // have documents but no auth account.
+    const signIn = users.filter(([path]) => !path.startsWith('users/demoShow'));
+    expect(signIn).toHaveLength(6);
     for (const [path, raw] of users) {
       const user = raw as unknown as UserDoc;
       expect(user.onboardingComplete, path).toBe(true);
