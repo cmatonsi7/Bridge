@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { sendPasswordResetEmail } from 'firebase/auth';
-import { requireAuth } from '../../lib/firebase';
+import { sendResetEmail } from '../../features/auth/accountEmails';
 import { authErrorMessage } from '../../features/auth/authErrors';
 import { AuthCard } from './AuthCard';
 import { TextField } from './Field';
@@ -20,12 +19,14 @@ export default function ResetPasswordPage() {
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setError('Enter the email address you registered with.');
     setBusy(true);
     try {
-      await sendPasswordResetEmail(requireAuth(), email.trim(), { url: `${window.location.origin}/sign-in` });
+      await sendResetEmail(email.trim());
       setSent(true);
     } catch (err) {
       const code = (err as { code?: string }).code;
       // Never reveal whether an account exists for this address.
       if (code === 'auth/user-not-found' || code === 'auth/invalid-email') setSent(true);
+      else if ((err as { status?: number }).status === 400)
+        setError('Enter the email address you registered with.');
       else setError(authErrorMessage(err));
     } finally {
       setBusy(false);

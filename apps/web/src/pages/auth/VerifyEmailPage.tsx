@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { sendEmailVerification } from 'firebase/auth';
+import { sendVerificationEmail } from '../../features/auth/accountEmails';
 import { MailCheck } from 'lucide-react';
 import { useAuth } from '../../features/auth/AuthProvider';
 import { authErrorMessage } from '../../features/auth/authErrors';
@@ -44,7 +44,7 @@ export default function VerifyEmailPage() {
     setError('');
     setMsg('');
     try {
-      await sendEmailVerification(user!, { url: `${window.location.origin}/verify-email` });
+      await sendVerificationEmail(user!);
       setMsg('A new verification link has been sent.');
     } catch (err) {
       setError(authErrorMessage(err));

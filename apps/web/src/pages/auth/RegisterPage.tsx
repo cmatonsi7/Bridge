@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { createUserWithEmailAndPassword, sendEmailVerification, updateProfile } from 'firebase/auth';
+import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
+import { sendVerificationEmail } from '../../features/auth/accountEmails';
 import { Mail } from 'lucide-react';
 import {
   GUARDIAN_RELATIONSHIPS,
@@ -151,15 +152,19 @@ export default function RegisterPage({ mode = 'signup' }: { mode?: 'signup' | 'f
         const cred = await createUserWithEmailAndPassword(auth, f.email.trim(), f.password);
         user = cred.user;
         await updateProfile(user, { displayName: `${f.firstName.trim()} ${f.surname.trim()}` });
-        try {
-          await sendEmailVerification(user, { url: `${window.location.origin}/verify-email` });
-        } catch {
-          /* The verify-email page offers "Resend" if this fails. */
-        }
       }
       if (!user) throw new Error('NO_USER');
       await apiFetch('/onboarding', { method: 'POST', json: parsed.data });
       await refresh(); // picks up the new role claim
+      if (mode === 'signup' && !user.emailVerified) {
+        // After onboarding, so the token carries the name the welcome email greets them by.
+        await user.getIdToken(true).catch(() => undefined);
+        try {
+          await sendVerificationEmail(user);
+        } catch {
+          /* The verify-email page offers "Resend" if this fails. */
+        }
+      }
       navigate(user.emailVerified ? '/app' : '/verify-email', { replace: true });
     } catch (err) {
       if (err instanceof ApiError) {

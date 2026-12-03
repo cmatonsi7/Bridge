@@ -1,4 +1,5 @@
 import { COLLECTIONS, type UserDoc } from '@sportbridge/shared';
+import type { ActionLinkPort } from '../routes/accountEmails.js';
 import type { Auth } from 'firebase-admin/auth';
 import type { Firestore } from 'firebase-admin/firestore';
 import type { AuthPort, OnboardingWrite, UserRepoPort } from './ports.js';
@@ -8,6 +9,22 @@ export function firebaseAuthPort(auth: Auth): AuthPort {
     // checkRevoked=true so "sign out everywhere" and suspensions take effect immediately.
     verifyIdToken: (token) => auth.verifyIdToken(token, true),
     setCustomUserClaims: (uid, claims) => auth.setCustomUserClaims(uid, claims),
+  };
+}
+
+/** Firebase's own action links (verify, reset), which our branded emails carry instead of Firebase's emails. */
+export function firebaseActionLinks(auth: Auth): ActionLinkPort {
+  return {
+    verificationLink: (email, url) => auth.generateEmailVerificationLink(email, { url }),
+    async passwordResetLink(email, url) {
+      try {
+        const user = await auth.getUserByEmail(email);
+        return { link: await auth.generatePasswordResetLink(email, { url }), name: user.displayName ?? null };
+      } catch (err) {
+        if ((err as { code?: string }).code === 'auth/user-not-found') return null;
+        throw err;
+      }
+    },
   };
 }
 

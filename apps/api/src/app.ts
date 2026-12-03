@@ -16,6 +16,7 @@ import { messagesRouter } from './routes/messages.js';
 import { coachVerificationRouter } from './routes/coachVerification.js';
 import { emailPreferencesRouter } from './routes/emailPreferences.js';
 import { eventsRouter } from './routes/events.js';
+import { accountEmailsRouter, type ActionLinkPort } from './routes/accountEmails.js';
 import type { SponsorshipRepoPort } from './services/sponsorship.js';
 import type { MembershipRepoPort } from './services/membership.js';
 import type { MessagesRepoPort } from './services/messages.js';
@@ -46,6 +47,8 @@ export interface AppDeps {
   events?: EventsRepoPort;
   /** Used only to send an event's organiser their outcome; they have no account to notify in-app. */
   emailSender?: EmailSender;
+  /** Branded verification and password-reset emails. `live` is false while email only goes to the log. */
+  accountEmails?: { links: ActionLinkPort; sender: EmailSender; live: boolean };
   siteUrl?: string;
   webDistDir?: string;
   trustProxyHops?: number;
@@ -129,6 +132,14 @@ export function createApp(deps: AppDeps) {
         events: deps.events,
         emailSender: deps.emailSender,
         siteUrl: deps.siteUrl,
+      }),
+    );
+  if (deps.accountEmails)
+    api.use(
+      accountEmailsRouter({
+        auth: deps.auth,
+        ...deps.accountEmails,
+        siteUrl: deps.siteUrl ?? 'https://sportbridge.co.za',
       }),
     );
   api.use(notFound);

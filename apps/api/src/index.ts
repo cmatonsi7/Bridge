@@ -5,7 +5,7 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { loadEnv } from './config/env.js';
 import { initFirebaseAdmin } from './config/firebaseAdmin.js';
 import { initSentry, reportError } from './config/sentry.js';
-import { firebaseAuthPort, firestoreUserRepo } from './services/firebasePorts.js';
+import { firebaseActionLinks, firebaseAuthPort, firestoreUserRepo } from './services/firebasePorts.js';
 import { firestoreGuardianRepo } from './services/firebaseGuardianRepo.js';
 import { firestoreApplicationsRepo } from './services/firebaseApplicationsRepo.js';
 import { firestoreDirectoryRepo } from './services/firebaseDirectoryRepo.js';
@@ -19,7 +19,7 @@ import { getStorage } from 'firebase-admin/storage';
 import { firestoreEmailRepo } from './services/firebaseEmailRepo.js';
 import { firestoreEventsRepo } from './services/firebaseEventsRepo.js';
 import { deliverEmails } from './services/email.js';
-import { senderFromEnv } from './services/emailSenders.js';
+import { emailIsLive, senderFromEnv } from './services/emailSenders.js';
 import { setNotificationDispatcher } from './services/notifier.js';
 import { createApp } from './app.js';
 
@@ -65,6 +65,11 @@ const app = createApp({
   // notification pipeline; it is sent straight to the address they gave on the form.
   emailSender: senderFromEnv(),
   siteUrl: appUrl,
+  accountEmails: {
+    links: firebaseActionLinks(getAuth(firebaseApp)),
+    sender: senderFromEnv(),
+    live: emailIsLive(),
+  },
   coachVerification: firestoreCoachVerificationRepo(getFirestore(firebaseApp), getStorage(firebaseApp)),
   webDistDir,
   trustProxyHops: env.TRUST_PROXY_HOPS,

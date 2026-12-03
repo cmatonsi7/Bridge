@@ -67,3 +67,8 @@ export function senderFromEnv(env: NodeJS.ProcessEnv = process.env): EmailSender
   }
   return loggingEmailSender();
 }
+
+/** True when the environment sends real email rather than logging it. */
+export function emailIsLive(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.EMAIL_PROVIDER === 'resend' && !!env.RESEND_API_KEY && !!env.EMAIL_FROM;
+}
