@@ -25,6 +25,7 @@ import {
   connectionId,
   offerId,
   threadIdFor,
+  type EventDoc,
 } from '@sportbridge/shared';
 import { loadEnv } from '../config/env.js';
 import { initFirebaseAdmin } from '../config/firebaseAdmin.js';
@@ -112,6 +113,271 @@ const LISTING_DRAFT = 'demoGolfJuniorOpenDraft';
 const GUARDIAN_LINK = 'demoGuardianLinkPetersen';
 const SPONSORSHIP = 'demoGolfSponsorshipRequest';
 const showcaseRequestId = (personUid: string) => `${personUid}_Support`;
+
+// ---------------------------------------------------------------------------
+// Community events for the public Events page. Dates are relative to the day the seed is run, so the
+// page is never left showing a calendar of the past. Each is approved, because only approved events are
+// public; the submitter's contact details are not seeded, as the page never shows them.
+// ---------------------------------------------------------------------------
+
+type ShowcaseEvent = Pick<
+  EventDoc,
+  | 'title'
+  | 'category'
+  | 'sports'
+  | 'description'
+  | 'venue'
+  | 'city'
+  | 'province'
+  | 'isFree'
+  | 'priceZar'
+  | 'organiserName'
+  | 'link'
+  | 'startTime'
+> & { id: string; startIn: number; lasts: number };
+
+const SHOWCASE_EVENTS: ShowcaseEvent[] = [
+  {
+    id: 'demoEvtFunRunBloem',
+    title: 'Mangaung Spring Fun Run',
+    category: 'Fun run',
+    sports: ['Athletics'],
+    description:
+      'A 5 km and 10 km road run through Bloemfontein for runners of every pace, with a 2 km family walk. ' +
+      'Water points every 2.5 km, a medal for every finisher and a prize for the first three home in each ' +
+      'age group. Proceeds go to the Free State schools athletics fund.',
+    venue: 'Naval Hill Parking Area',
+    city: 'Bloemfontein',
+    province: 'Free State',
+    isFree: false,
+    priceZar: 80,
+    organiserName: 'Mangaung Running Club',
+    link: null,
+    startTime: '06:30',
+    startIn: 9,
+    lasts: 0,
+  },
+  {
+    id: 'demoEvtGolfDayCT',
+    title: 'Peninsula Charity Golf Day',
+    category: 'Golf day',
+    sports: ['Golf'],
+    description:
+      'A four-ball better-ball day at one of the Peninsula’s best-kept courses, with lunch on the terrace ' +
+      'and prize-giving at the clubhouse. Entry supports the junior golf bursary fund, which pays tournament ' +
+      'fees for players under 18. Teams of four; singles can be placed in a team on the day.',
+    venue: 'Royal Cape Golf Club',
+    city: 'Cape Town',
+    province: 'Western Cape',
+    isFree: false,
+    priceZar: 1800,
+    organiserName: 'Western Cape Junior Golf Trust',
+    link: null,
+    startTime: '08:00',
+    startIn: 14,
+    lasts: 0,
+  },
+  {
+    id: 'demoEvtSevensDbn',
+    title: 'Durban Schools Sevens Festival',
+    category: 'Tournament',
+    sports: ['Rugby'],
+    description:
+      'Two days of schools sevens on five fields at Kingsmead’s northern grounds. Under-14, under-16 and ' +
+      'under-18 sections, with scouts from provincial academies watching the pool finals. Spectators are ' +
+      'welcome, there is no charge at the gate, and food stalls run both days.',
+    venue: 'Northern Grounds',
+    city: 'Durban',
+    province: 'KwaZulu-Natal',
+    isFree: true,
+    priceZar: null,
+    organiserName: 'KZN Schools Rugby Forum',
+    link: null,
+    startTime: '09:00',
+    startIn: 19,
+    lasts: 1,
+  },
+  {
+    id: 'demoEvtNetballClinic',
+    title: 'Soweto Netball Skills Clinic',
+    category: 'Clinic',
+    sports: ['Netball'],
+    description:
+      'A free Saturday clinic for girls aged 12 to 17 run by two former provincial players. Footwork, ' +
+      'shooting and defensive positioning in small groups, followed by a friendly round-robin. Bring ' +
+      'trainers and a water bottle; bibs and balls are provided.',
+    venue: 'Orlando Community Hall',
+    city: 'Soweto',
+    province: 'Gauteng',
+    isFree: true,
+    priceZar: null,
+    organiserName: 'Orlando Netball Collective',
+    link: null,
+    startTime: '10:00',
+    startIn: 6,
+    lasts: 0,
+  },
+  {
+    id: 'demoEvtSwimGala',
+    title: 'Algoa Bay Open Water Swim',
+    category: 'Sports festival',
+    sports: ['Swimming'],
+    description:
+      'A 1 km, 3 km and 5 km sea swim off Hobie Beach, with safety boats and lifeguards on every leg. ' +
+      'Wetsuits are optional. The 1 km swim is open to ages 12 and up and is a good first open-water ' +
+      'race; the longer distances are for swimmers who have raced before.',
+    venue: 'Hobie Beach',
+    city: 'Gqeberha',
+    province: 'Eastern Cape',
+    isFree: false,
+    priceZar: 150,
+    organiserName: 'Algoa Bay Swim Club',
+    link: null,
+    startTime: '07:00',
+    startIn: 23,
+    lasts: 0,
+  },
+  {
+    id: 'demoEvtCricketFest',
+    title: 'Boland Under-13 Cricket Festival',
+    category: 'Tournament',
+    sports: ['Cricket'],
+    description:
+      'Eight junior teams play 20-over matches across three days at Paarl’s Boland Park, with a ' +
+      'development coach from the provincial union giving a batting and bowling session between games. ' +
+      'Every player receives a participation certificate.',
+    venue: 'Boland Park',
+    city: 'Paarl',
+    province: 'Western Cape',
+    isFree: true,
+    priceZar: null,
+    organiserName: 'Boland Cricket',
+    link: null,
+    startTime: '08:30',
+    startIn: 28,
+    lasts: 2,
+  },
+  {
+    id: 'demoEvtCommunityCup',
+    title: 'Mamelodi Community Cup',
+    category: 'Community sport',
+    sports: ['Football'],
+    description:
+      'A six-a-side football day for neighbourhood teams, open to girls’ and boys’ sides from under-12 ' +
+      'to under-17. Sixteen teams, a knockout from the quarter-finals, and a coaching table for parents ' +
+      'who want to learn how to run a local team. Free to enter and free to watch.',
+    venue: 'Alan Manning Sports Ground',
+    city: 'Mamelodi',
+    province: 'Gauteng',
+    isFree: true,
+    priceZar: null,
+    organiserName: 'Mamelodi Youth Football Network',
+    link: null,
+    startTime: '09:00',
+    startIn: 12,
+    lasts: 0,
+  },
+  {
+    id: 'demoEvtTennisBrand',
+    title: 'Sandton Tennis Open Day',
+    category: 'Brand activation',
+    sports: ['Tennis'],
+    description:
+      'Free court time, racket demos and a skills challenge for anyone aged 8 and up, hosted by a ' +
+      'sports-equipment brand together with a local coaching academy. Try the latest rackets, book a ' +
+      'trial lesson and enter the draw for a season of coaching.',
+    venue: 'Sandton Tennis Centre',
+    city: 'Johannesburg',
+    province: 'Gauteng',
+    isFree: true,
+    priceZar: null,
+    organiserName: 'Ace Coaching Academy',
+    link: null,
+    startTime: '10:00',
+    startIn: 16,
+    lasts: 1,
+  },
+  {
+    id: 'demoEvtHockeyFest',
+    title: 'Limpopo Hockey Development Weekend',
+    category: 'Sports festival',
+    sports: ['Hockey'],
+    description:
+      'A weekend of coaching clinics and friendly matches for players from under-10 to under-16, ' +
+      'including a session on umpiring for older players who want to start. Players from rural schools ' +
+      'are especially welcome; transport support is available on request.',
+    venue: 'University of Limpopo Astro Pitch',
+    city: 'Polokwane',
+    province: 'Limpopo',
+    isFree: true,
+    priceZar: null,
+    organiserName: 'Limpopo Hockey Association',
+    link: null,
+    startTime: '09:00',
+    startIn: 33,
+    lasts: 1,
+  },
+  {
+    id: 'demoEvtBoxingNight',
+    title: 'Nelspruit Amateur Boxing Night',
+    category: 'Tournament',
+    sports: ['Boxing'],
+    description:
+      'An evening of amateur bouts from eight local gyms, refereed and judged by registered officials ' +
+      'with a ringside doctor present. Open to spectators of all ages; doors open at 17:00. Tickets are ' +
+      'sold at the door.',
+    venue: 'Mbombela Civic Centre',
+    city: 'Mbombela',
+    province: 'Mpumalanga',
+    isFree: false,
+    priceZar: 60,
+    organiserName: 'Lowveld Boxing Association',
+    link: null,
+    startTime: '18:00',
+    startIn: 21,
+    lasts: 0,
+  },
+  {
+    id: 'demoEvtCyclingTour',
+    title: 'Karoo Gravel Ride',
+    category: 'Sports festival',
+    sports: ['Cycling'],
+    description:
+      'A 60 km gravel ride through the Karoo outside Colesberg, with a shorter 25 km route for new ' +
+      'riders. Fully supported with water and snack stops, a mechanic on the route and a braai at the ' +
+      'finish. Helmets are compulsory.',
+    venue: 'Colesberg Showgrounds',
+    city: 'Colesberg',
+    province: 'Northern Cape',
+    isFree: false,
+    priceZar: 220,
+    organiserName: 'Karoo Cycling Collective',
+    link: null,
+    startTime: '07:30',
+    startIn: 40,
+    lasts: 0,
+  },
+  {
+    id: 'demoEvtBasketballJam',
+    title: 'Cape Flats 3x3 Basketball Jam',
+    category: 'Community sport',
+    sports: ['Basketball'],
+    description:
+      'A free three-a-side basketball tournament on outdoor courts, with age brackets from under-12 to ' +
+      'open. Register a team of up to four on the day, and stay for the slam-dunk and three-point contests ' +
+      'at halftime.',
+    venue: 'Hanover Park Courts',
+    city: 'Cape Town',
+    province: 'Western Cape',
+    isFree: true,
+    priceZar: null,
+    organiserName: 'Cape Flats Hoops',
+    link: null,
+    startTime: '11:00',
+    startIn: 11,
+    lasts: 0,
+  },
+];
 
 type ShowcaseSupport = {
   person: string;
@@ -2773,6 +3039,23 @@ export function buildDemoData(uid: DemoUids): Record<string, Record<string, unkn
     savedAt: hoursAgo(40),
   });
 
+  // ---- public events -------------------------------------------------------------
+
+  for (const e of SHOWCASE_EVENTS) {
+    const { id, startIn, lasts, ...fields } = e;
+    set(`events/${id}`, {
+      ...fields,
+      startDate: dateIn(startIn),
+      endDate: lasts > 0 ? dateIn(startIn + lasts) : null,
+      status: 'approved',
+      declineReason: null,
+      reviewedByUid: 'seed:demo',
+      reviewedAt: hoursAgo(48),
+      createdAt: hoursAgo(72),
+      updatedAt: hoursAgo(48),
+    } satisfies EventDoc);
+  }
+
   return docs;
 }
 
@@ -2826,6 +3109,7 @@ async function seed(db: Firestore, auth: Auth) {
     '\nListings: 5 published, 1 closed, 1 draft. Applications: 2 for the adult golfer, 1 for the junior.',
   );
   console.log('Connections: 1 accepted with a conversation, 1 pending a parent decision.');
+  console.log(`Events: ${SHOWCASE_EVENTS.length} approved, all upcoming, on the public Events page.`);
 }
 
 // ---------------------------------------------------------------------------
@@ -2890,6 +3174,7 @@ async function reset(db: Firestore, auth: Auth) {
       await deleteRecursive(db, `applications/${l.id}_${person.uid}`).catch(() => undefined);
     }
   }
+  for (const e of SHOWCASE_EVENTS) await deleteRecursive(db, `events/${e.id}`).catch(() => undefined);
   await deleteRecursive(db, `guardianLinks/${GUARDIAN_LINK}`).catch(() => undefined);
   await deleteRecursive(db, `sponsorshipRequests/${SPONSORSHIP}`).catch(() => undefined);
   for (const r of SHOWCASE_SPONSORSHIP) {

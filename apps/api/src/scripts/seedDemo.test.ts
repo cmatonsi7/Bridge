@@ -14,7 +14,10 @@ import {
   calendarEntrySchema,
   coachProfileSchema,
   coachPrivacySchema,
+  EVENT_CATEGORIES,
+  eventEditSchema,
   isOpen,
+  isUpcomingEvent,
   listingSchema,
   organisationProfileSchema,
   orgPrivacySchema,
@@ -23,6 +26,7 @@ import {
   type ApplicationDoc,
   type ConnectionDoc,
   type DirectoryEntryDoc,
+  type EventDoc,
   type ListingDoc,
   type MessageDoc,
   type ThreadDoc,
@@ -429,5 +433,62 @@ describe('demo seed — sponsorship, membership and calendar', () => {
       expect(docs[`listings/${saved.listingId}`], path).toBeDefined();
       expect(path.split('/')[3], path).toBe(saved.listingId);
     }
+  });
+});
+
+describe('demo seed — public events', () => {
+  const events = () => topLevel('events') as [string, EventDoc][];
+
+  it('seeds a good spread of events', () => {
+    expect(events().length).toBeGreaterThanOrEqual(10);
+    const categories = new Set(events().map(([, e]) => e.category));
+    expect(categories.size, 'should show most event categories').toBeGreaterThanOrEqual(6);
+    for (const c of categories) expect(EVENT_CATEGORIES).toContain(c);
+    expect(new Set(events().map(([, e]) => e.province)).size).toBeGreaterThanOrEqual(6);
+    expect(events().some(([, e]) => e.isFree)).toBe(true);
+    expect(events().some(([, e]) => !e.isFree)).toBe(true);
+  });
+
+  it('every event passes the same rules staff and the public form are held to', () => {
+    for (const [path, e] of events()) {
+      const parsed = eventEditSchema.safeParse({
+        title: e.title,
+        category: e.category,
+        sports: e.sports,
+        description: e.description,
+        startDate: e.startDate,
+        endDate: e.endDate ?? '',
+        startTime: e.startTime ?? '',
+        venue: e.venue,
+        city: e.city,
+        province: e.province,
+        isFree: e.isFree,
+        priceZar: e.priceZar,
+        link: e.link ?? '',
+        organiserName: e.organiserName,
+      });
+      expect(parsed.success, `${path}: ${JSON.stringify(parsed.error?.issues)}`).toBe(true);
+    }
+  });
+
+  it('only publishes approved events that are still to come', () => {
+    for (const [path, e] of events()) {
+      expect(e.status, path).toBe('approved');
+      expect(isUpcomingEvent(e), `${path} is already over`).toBe(true);
+      expect(e.declineReason, path).toBeNull();
+    }
+  });
+
+  it('carries no submitter details, which belong in a separate staff-only document', () => {
+    for (const [path, e] of events()) {
+      expect(JSON.stringify(e), path).not.toMatch(/submitter|@|\+27/i);
+    }
+    expect(Object.keys(docs).filter((p) => p.startsWith('events/') && p.includes('/private/'))).toEqual([]);
+  });
+
+  it('uses unique, alphanumeric ids', () => {
+    const ids = events().map(([path]) => path.split('/')[1]!);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(id).toMatch(/^[A-Za-z0-9]{1,64}$/);
   });
 });
