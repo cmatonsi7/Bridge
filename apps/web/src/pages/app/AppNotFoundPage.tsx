@@ -10,7 +10,7 @@ import { EmptyState } from '../../components/EmptyState';
 export default function AppNotFoundPage() {
   const navigate = useNavigate();
   return (
-    <div className="sb-dash">
+    <section className="sb-page active sb-dash" id="sb-page-not-found">
       <div className="sb-page-head">
         <span className="sb-eyebrow">NOT FOUND</span>
         <h1>We couldn’t find that page</h1>
@@ -25,6 +25,6 @@ export default function AppNotFoundPage() {
           Check the address, or pick a section from the menu to carry on.
         </EmptyState>
       </div>
-    </div>
+    </section>
   );
 }
