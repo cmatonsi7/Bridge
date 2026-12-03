@@ -11,7 +11,8 @@
     "test": "vitest run",
     "grant-admin": "tsx --env-file=../../.env src/scripts/grantAdmin.ts",
     "seed:demo": "tsx src/scripts/seedDemo.ts",
-    "audit:data": "tsx src/scripts/auditData.ts"
+    "audit:data": "tsx src/scripts/auditData.ts",
+    "cleanup:data": "tsx src/scripts/cleanupData.ts"
   },
   "dependencies": {
     "@sentry/node": "^11.13.0",
