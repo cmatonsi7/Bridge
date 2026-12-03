@@ -63,7 +63,7 @@ export default function FeatureAthletesPage() {
           </div>
         </div>
         <div className="role-feature">
-          <img src="/images/athlete-profile.webp" alt="" loading="lazy" />
+          <img className="sb-head-safe" src="/images/football-user-image.webp" alt="" loading="lazy" />
           <div>
             <span className="eyebrow">YOUR PROFILE</span>
             <h2>A clearer picture of who you are as an athlete.</h2>

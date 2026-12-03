@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Calendar, Clock, MapPin, Megaphone, Search, Shapes, Ticket } from 'lucide-react';
+import { Calendar, Clock, MapPin, Ticket } from 'lucide-react';
 import { listingImage } from '../../features/listings/listingImage';
 import {
   EVENT_CATEGORIES,
@@ -56,49 +56,6 @@ export default function EventsPage() {
             <button type="button" className="btn light" onClick={openForm} aria-expanded={open}>
               List or promote an event →
             </button>
-          </div>
-        </div>
-      </div>
-
-      <div className="section soft">
-        <div className="wrap">
-          <div className="ev-intro">
-            <article className="why-card ev-intro-card">
-              <img src="/images/athletes.webp" alt="" />
-              <div>
-                <span className="ev-ico">
-                  <Search className="icon" aria-hidden="true" />
-                </span>
-                <h3>Discover events</h3>
-                <p>Filter by sport, province and date.</p>
-              </div>
-            </article>
-            <article className="why-card ev-intro-card">
-              <img src="/images/schools.webp" alt="" />
-              <div>
-                <span className="ev-ico gold">
-                  <Megaphone className="icon" aria-hidden="true" />
-                </span>
-                <h3>List an event</h3>
-                <p>No account needed. We check each one and email you.</p>
-              </div>
-            </article>
-            <article className="why-card ev-intro-card">
-              <img src="/images/camp.webp" alt="" />
-              <div>
-                <span className="ev-ico">
-                  <Shapes className="icon" aria-hidden="true" />
-                </span>
-                <h3>Event categories</h3>
-                <p className="ev-chips">
-                  {EVENT_CATEGORIES.map((c) => (
-                    <span key={c} className={`ev-chip ${catClass(c)}`}>
-                      {c}
-                    </span>
-                  ))}
-                </p>
-              </div>
-            </article>
           </div>
         </div>
       </div>

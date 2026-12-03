@@ -603,7 +603,7 @@ button.link {
 .cta {
   background:
     linear-gradient(90deg, rgba(0, 61, 34, 0.97), rgba(0, 61, 34, 0.78)),
-    url('/images/community.webp') center 15% / cover;
+    url('/images/community.webp') center 0% / cover;
   color: rgb(255, 255, 255);
   padding: 85px 0px;
 }
@@ -1864,7 +1864,7 @@ button.link {
   border-radius: 9px;
   background:
     linear-gradient(90deg, rgba(0, 61, 34, 0.85), rgba(0, 61, 34, 0.25)),
-    url('/images/athlete-profile.webp') center center / cover;
+    url('/images/football-user-image.webp') 50% 8% / cover;
   color: rgb(255, 255, 255);
   padding: 25px;
   display: flex;
