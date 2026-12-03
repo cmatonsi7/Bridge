@@ -18,6 +18,7 @@ const TARGETS = [
   '.org-type-grid > article',
   '.testimonial',
   '.role-feature',
+  '.ev-card',
 ].join(',');
 
 /**

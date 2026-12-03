@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { Calendar, MapPin } from 'lucide-react';
+import { Calendar, Clock, MapPin, Megaphone, Search, Shapes, Ticket } from 'lucide-react';
+import { listingImage } from '../../features/listings/listingImage';
 import {
   EVENT_CATEGORIES,
   PROVINCES,
@@ -42,45 +43,67 @@ export default function EventsPage() {
 
   return (
     <section className="page active" id="events">
-      <div className="section soft">
-        <div className="wrap">
-          <div className="section-head">
-            <span className="eyebrow">SPORTBRIDGE EVENTS</span>
-            <h2>Events, competitions &amp; experiences</h2>
-            <p>
-              Discover sporting events, golf days, tournaments, races, clinics, sports days and community
-              activities. Clubs, schools, businesses and event organisers can list their own events for the
-              SportBridge community.
-            </p>
-          </div>
-
-          <div className="feature-grid events-intro">
-            <article className="why-card">
-              <h3>Discover events</h3>
-              <p>Find activities, competitions and experiences by sport, province and date.</p>
-            </article>
-            <article className="why-card">
-              <h3>List an event</h3>
-              <p>
-                Anyone can submit an event — no account needed. Our team checks every one before it appears,
-                and emails you either way.
-              </p>
-            </article>
-            <article className="why-card">
-              <h3>Event categories</h3>
-              <p>{EVENT_CATEGORIES.join(' · ')}</p>
-            </article>
-          </div>
-
-          <div style={{ display: 'flex', justifyContent: 'center', margin: '28px 0 8px' }}>
-            <button type="button" className="btn green" onClick={openForm} aria-expanded={open}>
+      <div className="ev-hero">
+        <img className="ev-hero-img" src="/images/community.webp" alt="" />
+        <div className="ev-hero-body wrap">
+          <span className="eyebrow">SPORTBRIDGE EVENTS</span>
+          <h2>Events, competitions &amp; experiences</h2>
+          <p>Golf days, tournaments, fun runs, clinics and community sport near you.</p>
+          <div className="hero-actions">
+            <a className="btn gold" href="#ev-list">
+              See what&apos;s on
+            </a>
+            <button type="button" className="btn light" onClick={openForm} aria-expanded={open}>
               List or promote an event →
             </button>
           </div>
         </div>
       </div>
 
-      <div className="section">
+      <div className="section soft">
+        <div className="wrap">
+          <div className="ev-intro">
+            <article className="why-card ev-intro-card">
+              <img src="/images/athletes.webp" alt="" />
+              <div>
+                <span className="ev-ico">
+                  <Search className="icon" aria-hidden="true" />
+                </span>
+                <h3>Discover events</h3>
+                <p>Filter by sport, province and date.</p>
+              </div>
+            </article>
+            <article className="why-card ev-intro-card">
+              <img src="/images/schools.webp" alt="" />
+              <div>
+                <span className="ev-ico gold">
+                  <Megaphone className="icon" aria-hidden="true" />
+                </span>
+                <h3>List an event</h3>
+                <p>No account needed. We check each one and email you.</p>
+              </div>
+            </article>
+            <article className="why-card ev-intro-card">
+              <img src="/images/camp.webp" alt="" />
+              <div>
+                <span className="ev-ico">
+                  <Shapes className="icon" aria-hidden="true" />
+                </span>
+                <h3>Event categories</h3>
+                <p className="ev-chips">
+                  {EVENT_CATEGORIES.map((c) => (
+                    <span key={c} className={`ev-chip ${catClass(c)}`}>
+                      {c}
+                    </span>
+                  ))}
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div className="section" id="ev-list">
         <div className="wrap">
           <div className="section-head">
             <h2>What&apos;s coming up</h2>
@@ -197,7 +220,7 @@ function EventList({
   }
 
   return (
-    <div className="feature-grid">
+    <div className="ev-grid">
       {items.map((e) => (
         <EventCard key={e.id} event={e} />
       ))}
@@ -205,30 +228,59 @@ function EventList({
   );
 }
 
+const CAT_CLASS: Record<EventCategory, string> = {
+  Tournament: 'c-green',
+  'Golf day': 'c-gold',
+  'Sports festival': 'c-sky',
+  'Fun run': 'c-coral',
+  Clinic: 'c-violet',
+  'Community sport': 'c-teal',
+  'Brand activation': 'c-pink',
+};
+const catClass = (c: EventCategory) => CAT_CLASS[c] ?? 'c-green';
+
+const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
 function EventCard({ event: e }: { event: EventWithId }) {
+  const [, m, d] = e.startDate.split('-').map(Number);
   return (
-    <article className="op-card">
-      <div className="op-body">
-        <span className="tag">{e.category.toUpperCase()}</span>
+    <article className="ev-card">
+      <div className="ev-card-img">
+        <img src={listingImage(e.sports)} alt="" loading="lazy" />
+        <span className="ev-date" aria-hidden="true">
+          <b>{d}</b>
+          <small>{MON[(m ?? 1) - 1]}</small>
+        </span>
+        <span className={`ev-chip ${catClass(e.category)}`}>{e.category}</span>
+        <span className={`ev-price${e.isFree ? ' free' : ''}`}>{formatEventPrice(e)}</span>
+      </div>
+      <div className="ev-card-body">
         <h3>{e.title}</h3>
-        <div className="meta">
-          {e.organiserName}
-          <br />
-          <MapPin className="icon" aria-hidden="true" /> {e.venue}, {e.city}
-          <br />
-          <Calendar className="icon" aria-hidden="true" /> {formatEventDates(e)}
-          {e.startTime ? ` · ${e.startTime}` : ''} · {formatEventPrice(e)}
+        <p className="ev-org">{e.organiserName}</p>
+        <ul className="ev-facts">
+          <li>
+            <MapPin className="icon" aria-hidden="true" /> {e.venue}, {e.city}
+          </li>
+          <li>
+            <Calendar className="icon" aria-hidden="true" /> {formatEventDates(e)}
+            {e.startTime && (
+              <>
+                {' '}
+                <Clock className="icon" aria-hidden="true" /> {e.startTime}
+              </>
+            )}
+          </li>
+        </ul>
+        <p className="ev-desc">{e.description}</p>
+        <div className="ev-sports">
+          {e.sports.map((sp) => (
+            <span key={sp}>{sp}</span>
+          ))}
         </div>
-        <p className="meta" style={{ whiteSpace: 'pre-line' }}>
-          {e.description}
-        </p>
         {e.link && (
-          <div className="op-footer">
-            {/* An anonymous submitter's link: never let the target page reach back into this one. */}
-            <a className="link" href={e.link} target="_blank" rel="noopener noreferrer nofollow ugc">
-              Tickets &amp; details →
-            </a>
-          </div>
+          <a className="ev-link" href={e.link} target="_blank" rel="noopener noreferrer nofollow ugc">
+            <Ticket className="icon" aria-hidden="true" /> Tickets &amp; details →
+          </a>
         )}
       </div>
     </article>
