@@ -73,6 +73,6 @@ describe('listing images', () => {
     // A sport with no entry falls through to a generic photo of a football goal, which is the
     // wrong sport on the card. Flagging the gap is more useful than silently showing football.
     const missing = SPORTS.filter((s) => listingImage([s]) === '/images/opportunities.webp');
-    expect(missing, `no image mapped: ${missing.join(', ')}`).toEqual(['Volleyball', 'Gymnastics']);
+    expect(missing, `no image mapped: ${missing.join(', ')}`).toEqual([]);
   });
 });

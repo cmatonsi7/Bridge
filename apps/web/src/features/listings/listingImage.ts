@@ -15,7 +15,9 @@ const BY_SPORT: Partial<Record<Sport, string>> = {
   Cycling: '/images/cycling-user-image.webp',
   Squash: '/images/squash-user-image.webp',
   Rowing: '/images/rowing-user-image.webp',
-  Boxing: '/images/martial-arts-user-image.webp',
+  Boxing: '/images/boxing-user-image.webp',
+  Volleyball: '/images/volleyball-user-image.webp',
+  Gymnastics: '/images/gymnastics-user-image.webp',
 };
 
 export const listingImage = (sports: readonly string[]) =>
