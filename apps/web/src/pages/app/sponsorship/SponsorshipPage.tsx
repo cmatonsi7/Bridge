@@ -6,6 +6,7 @@ import {
   SPONSORSHIP_STATUS_LABELS,
   SPORTS,
   isLiveRequest,
+  sponsorshipRequestSchema,
   type SponsorshipRequestInput,
 } from '@sportbridge/shared';
 import { useSignedInUser } from '../../../features/account/useSignedInUser';
@@ -29,6 +30,7 @@ import {
   type OfferWithId,
   type RequestWithId,
 } from '../../../features/sponsorship/sponsorshipService';
+import { zodErrors, type Errors } from '../../../features/athlete/fieldErrors';
 
 const errorText = (e: unknown) => (e instanceof Error ? e.message : 'Something went wrong. Try again.');
 
@@ -136,13 +138,23 @@ function RequestForm() {
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errors, setErrors] = useState<Errors>({});
   const set = (k: keyof SponsorshipRequestInput) => (e: { target: { value: string } }) =>
     setF({ ...f, [k]: e.target.value });
   const submit = async () => {
+    const payload = { ...f, amountZar: Number(f.amountZar) };
+    // Check here as well as on the server, so each field can say what is wrong with it.
+    const checked = sponsorshipRequestSchema.safeParse(payload);
+    if (!checked.success) {
+      setErrors(zodErrors(checked.error) ?? {});
+      setError('Check the highlighted fields.');
+      return;
+    }
     setBusy(true);
     setError(null);
+    setErrors({});
     try {
-      await createSponsorshipRequest({ ...f, amountZar: Number(f.amountZar) });
+      await createSponsorshipRequest(payload);
     } catch (e) {
       setError(errorText(e));
       setBusy(false);
@@ -166,12 +178,22 @@ function RequestForm() {
             value={f.title}
             onChange={set('title')}
             maxLength={80}
+            aria-invalid={errors.title ? true : undefined}
             placeholder="Boots for the league season"
           />
+          {errors.title && <span className="field-error">{errors.title}</span>}
         </div>
         <div className="sb-field full">
           <label htmlFor="sp-story">Tell people about it</label>
-          <textarea id="sp-story" value={f.story} onChange={set('story')} maxLength={600} rows={4} />
+          <textarea
+            id="sp-story"
+            value={f.story}
+            onChange={set('story')}
+            maxLength={600}
+            rows={4}
+            aria-invalid={errors.story ? true : undefined}
+          />
+          {errors.story && <span className="field-error">{errors.story}</span>}
           <span className="sb-field-hint">
             {f.story.length}/600. Don’t include phone numbers or addresses.
           </span>
@@ -193,7 +215,9 @@ function RequestForm() {
             max={100000}
             value={f.amountZar || ''}
             onChange={set('amountZar')}
+            aria-invalid={errors.amountZar ? true : undefined}
           />
+          {errors.amountZar && <span className="field-error">{errors.amountZar}</span>}
         </div>
         <div className="sb-field">
           <label htmlFor="sp-sport">Sport</label>

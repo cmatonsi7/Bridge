@@ -5,6 +5,7 @@ import type { ListingWithId } from '../listings/listingsService';
 import { ApiError } from '../../lib/apiClient';
 import { applyTo, useApplicationsBy } from './applicationsService';
 import { StatusBadge } from './StatusBadge';
+import { ageFromDob, usePrivateDetails } from '../athlete/athleteService';
 
 /**
  * Apply / express interest on a listing, for athletes. Says exactly what the organisation will see.
@@ -23,6 +24,7 @@ export function ApplyPanel({
 }) {
   const navigate = useNavigate();
   const mine = useApplicationsBy(uid);
+  const priv = usePrivateDetails(uid);
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -50,6 +52,18 @@ export function ApplyPanel({
       <p className="sb-field-hint">
         A parent or guardian needs to confirm your account before you can {verb.toLowerCase()}. You can save
         this listing for now.
+      </p>
+    );
+  }
+  // The server refuses an application outside the age range. Saying so here, before the
+  // person writes a note, saves them filling in a form that was never going to be accepted.
+  const age = priv.status === 'ready' ? ageFromDob(priv.data?.dateOfBirth) : null;
+  const wrongAge = age !== null && (age < l.ageMin || age > l.ageMax);
+  if (wrongAge) {
+    return (
+      <p className="sb-field-hint">
+        This {l.kind} is for ages {l.ageMin}–{l.ageMax}, and you are {age}. You can still save it, or share it
+        with someone it suits.
       </p>
     );
   }

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter, Outlet, RouterProvider, Navigate } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
 import { PublicLayout } from '../layouts/PublicLayout';
 import { AppShell } from '../layouts/AppShell';
 import { BootScreen, GuestOnly, RequireAccount, RequireRole, RequireSection, SignedInOnly } from './guards';
@@ -133,7 +133,7 @@ const router = createBrowserRouter([
           </RequireSection>
         ),
       })),
-      { path: '*', element: <Outlet /> },
+      { path: '*', element: page(() => import('../pages/app/AppNotFoundPage')) },
     ],
   },
 ]);

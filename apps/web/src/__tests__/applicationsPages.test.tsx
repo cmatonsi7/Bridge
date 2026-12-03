@@ -88,6 +88,14 @@ vi.mock('../features/account/useSignedInUser', () => ({
     user: { uid: 'u1', role: 'athlete', status: 'active' },
   }),
 }));
+// ApplyPanel reads the date of birth to tell someone the age range rules them out before
+// they write a note. These cases are about the rest of the panel, so leave the age unknown.
+let mockDob: string | undefined;
+vi.mock('../features/athlete/athleteService', async (orig) => ({
+  ...(await orig<typeof import('../features/athlete/athleteService')>()),
+  usePrivateDetails: () => ({ status: 'ready' as const, data: { dateOfBirth: mockDob } }),
+}));
+
 vi.mock('../features/applications/applicationsService', () => ({
   useApplicationsBy: () => ({ status: 'ready', data: st.mine }),
   useApplicationsTo: () => ({ status: 'ready', data: st.received }),
@@ -132,6 +140,19 @@ describe('ApplyPanel', () => {
     r(<ApplyPanel listing={listing} uid="u1" isMinor restricted={false} />);
     expect(screen.queryByRole('button', { name: 'Apply' })).toBeNull();
     expect(screen.getByText('Shortlisted')).toBeTruthy();
+  });
+  it('says the age range rules you out before you write anything, not after you send', () => {
+    mockDob = '1990-06-01'; // well past the 14–17 range on this listing
+    r(<ApplyPanel listing={listing} uid="u1" isMinor={false} restricted={false} />);
+    expect(screen.queryByRole('button', { name: 'Apply' })).toBeNull();
+    expect(screen.getByText(/for ages 14–17/)).toBeTruthy();
+    mockDob = undefined;
+  });
+  it('still offers Apply when the age fits the listing', () => {
+    mockDob = new Date(Date.now() - 16 * 365.25 * 86400000).toISOString().slice(0, 10);
+    r(<ApplyPanel listing={listing} uid="u1" isMinor restricted={false} />);
+    expect(screen.getByRole('button', { name: 'Apply' })).toBeTruthy();
+    mockDob = undefined;
   });
 });
 

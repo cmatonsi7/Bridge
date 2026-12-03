@@ -113,6 +113,17 @@ describe('Sponsorship page', () => {
     });
   });
 
+  it('marks the fields that are wrong rather than only saying to check them', async () => {
+    page();
+    fireEvent.click(screen.getByRole('button', { name: 'Post my request' }));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('highlighted'));
+    expect(svc.createSponsorshipRequest).not.toHaveBeenCalled();
+    expect(screen.getByLabelText('What do you need?').getAttribute('aria-invalid')).toBe('true');
+    expect(screen.getByLabelText('Tell people about it').getAttribute('aria-invalid')).toBe('true');
+    expect(screen.getByLabelText('Roughly how much (rand)').getAttribute('aria-invalid')).toBe('true');
+    expect(screen.getByText(/at least 5 characters for the title/i)).toBeTruthy();
+  });
+
   it('shows the athlete’s live request with offers to accept, and the email only once accepted', async () => {
     st.mine = [request({ requesterUid: 'me', offerCount: 2 })];
     st.received = [

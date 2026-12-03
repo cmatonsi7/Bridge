@@ -87,6 +87,12 @@ vi.mock('../features/listings/listingsService', () => ({
   deleteDraft: vi.fn(async () => {}),
 }));
 
+// ApplyPanel reads the date of birth to warn about the age range before anyone writes a note.
+vi.mock('../features/athlete/athleteService', async (orig) => ({
+  ...(await orig<typeof import('../features/athlete/athleteService')>()),
+  usePrivateDetails: () => ({ status: 'ready' as const, data: { dateOfBirth: undefined } }),
+}));
+
 vi.mock('../features/auth/AuthProvider', () => ({ useAuth: () => ({ state: { status: 'signedOut' } }) }));
 vi.mock('../features/applications/applicationsService', () => ({
   useApplicationsBy: () => ({ status: 'ready', data: [] }),

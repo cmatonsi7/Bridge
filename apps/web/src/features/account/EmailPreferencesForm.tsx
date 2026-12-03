@@ -63,15 +63,18 @@ export function EmailPreferencesForm() {
         <strong style={{ display: 'block' }}>{label}</strong>
         <span className="sb-meta">{hint}</span>
       </div>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap' }}>
-        <input
-          type="checkbox"
-          checked={prefs[key]}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, whiteSpace: 'nowrap' }}>
+        <span id={`em-${key}`}>Email me</span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={prefs[key]}
+          aria-labelledby={`em-${key}`}
+          className={`sb-switch${prefs[key] ? ' on' : ''}`}
           disabled={saving}
-          onChange={(e) => void save({ ...prefs, [key]: e.target.checked })}
+          onClick={() => void save({ ...prefs, [key]: !prefs[key] })}
         />
-        <span>Email me</span>
-      </label>
+      </div>
     </div>
   );
 
@@ -83,18 +86,18 @@ export function EmailPreferencesForm() {
       </p>
 
       <div style={{ display: 'grid', gap: 8 }}>
+        {row('activity', 'Activity on your account', 'Applications, connections and sponsorship updates.')}
         {row(
-          'activity',
-          'Activity on your account',
-          'Applications, connections and sponsorship updates.',
+          'messages',
+          'Messages',
+          'When somebody sends you a message. At most one email per conversation every half hour.',
         )}
-        {row('messages', 'Messages', 'When somebody sends you a message. At most one email per conversation every half hour.')}
       </div>
 
       <p className="sb-field-hint" style={{ marginTop: 14 }}>
-        Some emails are sent whatever you choose here, because they concern the safety or the standing of
-        your account: a coach asking to connect with your child, a decision about your organisation or
-        your coaching credentials, and anything a parent needs to act on.
+        Some emails are sent whatever you choose here, because they concern the safety or the standing of your
+        account: a coach asking to connect with your child, a decision about your organisation or your
+        coaching credentials, and anything a parent needs to act on.
       </p>
 
       {notice && (

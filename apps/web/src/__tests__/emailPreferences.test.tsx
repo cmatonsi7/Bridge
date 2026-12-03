@@ -34,9 +34,9 @@ beforeEach(() => {
 describe('Email notification settings', () => {
   it('shows both switches on, since a new account should be reachable', async () => {
     render(<EmailPreferencesForm />);
-    await waitFor(() => expect(screen.getAllByRole('checkbox')).toHaveLength(2));
-    for (const box of screen.getAllByRole('checkbox')) {
-      expect((box as HTMLInputElement).checked).toBe(true);
+    await waitFor(() => expect(screen.getAllByRole('switch')).toHaveLength(2));
+    for (const box of screen.getAllByRole('switch')) {
+      expect(box.getAttribute('aria-checked')).toBe('true');
     }
   });
 
@@ -54,8 +54,8 @@ describe('Email notification settings', () => {
 
   it('saves the moment a switch is changed', async () => {
     render(<EmailPreferencesForm />);
-    await waitFor(() => expect(screen.getAllByRole('checkbox')).toHaveLength(2));
-    fireEvent.click(screen.getAllByRole('checkbox')[1]!);
+    await waitFor(() => expect(screen.getAllByRole('switch')).toHaveLength(2));
+    fireEvent.click(screen.getAllByRole('switch')[1]!);
     await waitFor(() => expect(st.puts).toEqual([{ activity: true, messages: false }]));
     expect(screen.getByRole('status').textContent).toContain('Saved');
   });
@@ -63,19 +63,19 @@ describe('Email notification settings', () => {
   it('reflects what was already saved', async () => {
     st.get = { activity: false, messages: true };
     render(<EmailPreferencesForm />);
-    await waitFor(() => expect(screen.getAllByRole('checkbox')).toHaveLength(2));
-    const boxes = screen.getAllByRole('checkbox') as HTMLInputElement[];
-    expect(boxes[0]!.checked).toBe(false);
-    expect(boxes[1]!.checked).toBe(true);
+    await waitFor(() => expect(screen.getAllByRole('switch')).toHaveLength(2));
+    const boxes = screen.getAllByRole('switch');
+    expect(boxes[0]!.getAttribute('aria-checked')).toBe('false');
+    expect(boxes[1]!.getAttribute('aria-checked')).toBe('true');
   });
 
   it('puts the switch back if the save fails, rather than claiming it saved', async () => {
     st.putError = true;
     render(<EmailPreferencesForm />);
-    await waitFor(() => expect(screen.getAllByRole('checkbox')).toHaveLength(2));
-    fireEvent.click(screen.getAllByRole('checkbox')[1]!);
+    await waitFor(() => expect(screen.getAllByRole('switch')).toHaveLength(2));
+    fireEvent.click(screen.getAllByRole('switch')[1]!);
     await waitFor(() => screen.getByRole('alert'));
-    expect((screen.getAllByRole('checkbox')[1] as HTMLInputElement).checked).toBe(true);
+    expect(screen.getAllByRole('switch')[1]!.getAttribute('aria-checked')).toBe('true');
     expect(screen.queryByRole('status')).toBeNull();
   });
 
