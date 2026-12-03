@@ -80,7 +80,7 @@ export function renderAccountEmail(args: {
 
 <tr><td style="background:#003d22;background-image:linear-gradient(135deg,#006b35,#003d22);border-radius:20px 20px 0 0;padding:28px 36px 30px">
   <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-    <td style="background:#ffffff;border-radius:12px;padding:6px"><img src="${esc(site)}/sportbridge-logo-64.png" width="40" height="40" alt="SportBridge" style="display:block;border:0"></td>
+    <td style="background:#ffffff;border-radius:12px;padding:6px"><img src="${esc(site)}/images/sportbridge-logo-64.png" width="40" height="40" alt="SportBridge" style="display:block;border:0"></td>
     <td style="padding-left:12px;color:#ffffff;font-size:20px;font-weight:800;letter-spacing:-0.01em">SportBridge<br>
       <span style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:#cfe6d8">PEOPLE. OPPORTUNITIES. SPORT.</span></td>
   </tr></table>

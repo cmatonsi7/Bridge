@@ -138,6 +138,7 @@ export function createApp(deps: AppDeps) {
     api.use(
       accountEmailsRouter({
         auth: deps.auth,
+        users: deps.users,
         ...deps.accountEmails,
         siteUrl: deps.siteUrl ?? 'https://sportbridge.co.za',
       }),

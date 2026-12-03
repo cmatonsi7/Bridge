@@ -19,7 +19,11 @@ export function firebaseActionLinks(auth: Auth): ActionLinkPort {
     async passwordResetLink(email, url) {
       try {
         const user = await auth.getUserByEmail(email);
-        return { link: await auth.generatePasswordResetLink(email, { url }), name: user.displayName ?? null };
+        return {
+          link: await auth.generatePasswordResetLink(email, { url }),
+          name: user.displayName ?? null,
+          uid: user.uid,
+        };
       } catch (err) {
         if ((err as { code?: string }).code === 'auth/user-not-found') return null;
         throw err;

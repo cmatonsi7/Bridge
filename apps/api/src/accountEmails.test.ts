@@ -20,9 +20,13 @@ function harness(live = true) {
   const sent: OutgoingEmail[] = [];
   const calls: string[] = [];
   const stub = {} as never;
+  const profiles: Record<string, { firstName: string } | null> = {
+    u1: { firstName: 'Thandi' },
+    u9: { firstName: 'Lebo' },
+  };
   const app = createApp({
     auth,
-    users: stub,
+    users: { getUser: async (uid: string) => profiles[uid] ?? null } as never,
     guardians: stub,
     applications: stub,
     directory: stub,
@@ -39,9 +43,12 @@ function harness(live = true) {
         },
         async passwordResetLink(email, url) {
           calls.push(`reset ${email} ${url}`);
-          return email === 'thandi@example.org'
-            ? { link: 'https://auth.example/reset?code=xyz', name: 'Thandi M' }
-            : null;
+          if (email === 'thandi@example.org')
+            return { link: 'https://auth.example/reset?code=xyz', name: 'Child', uid: 'u9' };
+          // Signed up before profiles existed: there is no users/{uid} doc to read a first name from.
+          if (email === 'noprofile@example.org')
+            return { link: 'https://auth.example/reset?code=old', name: 'Mandla Dube', uid: 'u404' };
+          return null;
         },
       },
     },
@@ -89,6 +96,24 @@ describe('branded account emails', () => {
     expect(h.sent[0]!.to).toBe('thandi@example.org');
     expect(h.sent[0]!.html).toContain('https://auth.example/reset?code=xyz');
     expect(h.calls[0]).toBe('reset thandi@example.org https://sportbridge.co.za/sign-in');
+  });
+
+  it("greets people by the first name on their profile, not Firebase's display name", async () => {
+    const h = harness();
+    await request(h.app).post('/api/account-emails/password-reset').send({ email: 'thandi@example.org' });
+    // The Firebase display name on this account is the role word "Child", which no one wants to be called.
+    expect(h.sent[0]!.html).toContain('Hi Lebo,');
+    expect(h.sent[0]!.html).not.toContain('Hi Child,');
+    expect(h.sent[0]!.text).toContain('Hi Lebo,');
+  });
+
+  it('falls back to the display name when there is no profile to read', async () => {
+    const h = harness();
+    const r = await request(h.app)
+      .post('/api/account-emails/password-reset')
+      .send({ email: 'noprofile@example.org' });
+    expect(r.status).toBe(200);
+    expect(h.sent[0]!.html).toContain('Hi Mandla,');
   });
 
   it('rejects a malformed address before doing anything', async () => {

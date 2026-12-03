@@ -2,7 +2,7 @@ import { Router, type Request } from 'express';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { renderAccountEmail, type EmailSender } from '@sportbridge/shared';
-import type { AuthPort } from '../services/ports.js';
+import type { AuthPort, UserRepoPort } from '../services/ports.js';
 import { requireAuth } from '../middleware/auth.js';
 
 /** The Firebase Admin calls this needs. Kept small so tests can stand in for Firebase. */
@@ -12,7 +12,7 @@ export interface ActionLinkPort {
   passwordResetLink(
     email: string,
     continueUrl: string,
-  ): Promise<{ link: string; name: string | null } | null>;
+  ): Promise<{ link: string; name: string | null; uid: string } | null>;
 }
 
 /**
@@ -23,6 +23,8 @@ export interface ActionLinkPort {
  */
 export function accountEmailsRouter(deps: {
   auth: AuthPort;
+  /** Profile lookup, so the greeting uses the first name people registered with. */
+  users: Pick<UserRepoPort, 'getUser'>;
   links: ActionLinkPort;
   sender: EmailSender;
   /** False while email only goes to the log. */
@@ -40,6 +42,21 @@ export function accountEmailsRouter(deps: {
   });
   const notLive = { fallback: true, error: 'EMAIL_NOT_CONFIGURED' };
 
+  /**
+   * The name to greet someone by. The profile's first name is what they chose at sign-up, so it
+   * beats the Firebase display name, which can be a role word like "Child" on a guardian-made account.
+   */
+  async function greetingName(uid: string, fallback: string | null | undefined) {
+    try {
+      const user = await deps.users.getUser(uid);
+      const first = user?.firstName?.trim();
+      if (first) return first;
+    } catch {
+      // A profile lookup must never stop the email going out.
+    }
+    return fallback ?? null;
+  }
+
   r.post('/account-emails/verification', limiter, requireAuth(deps.auth), async (req: Request, res, next) => {
     try {
       if (!deps.live) return res.status(503).json(notLive);
@@ -47,8 +64,9 @@ export function accountEmailsRouter(deps: {
       if (!token.email) return res.status(400).json({ error: 'NO_EMAIL' });
       if (token.email_verified) return res.json({ sent: false, alreadyVerified: true });
       const link = await deps.links.verificationLink(token.email, `${site}/verify-email`);
-      const mail = renderAccountEmail({ kind: 'verify', name: token.name, link, siteUrl: site });
-      await deps.sender.send({ to: token.email, toName: token.name ?? '', ...mail });
+      const name = await greetingName(req.auth!.uid, token.name);
+      const mail = renderAccountEmail({ kind: 'verify', name, link, siteUrl: site });
+      await deps.sender.send({ to: token.email, toName: name ?? '', ...mail });
       res.json({ sent: true });
     } catch (err) {
       next(err);
@@ -63,8 +81,9 @@ export function accountEmailsRouter(deps: {
       if (!deps.live) return res.status(503).json(notLive);
       const found = await deps.links.passwordResetLink(parsed.data.email, `${site}/sign-in`);
       if (found) {
-        const mail = renderAccountEmail({ kind: 'reset', name: found.name, link: found.link, siteUrl: site });
-        await deps.sender.send({ to: parsed.data.email, toName: found.name ?? '', ...mail });
+        const name = await greetingName(found.uid, found.name);
+        const mail = renderAccountEmail({ kind: 'reset', name, link: found.link, siteUrl: site });
+        await deps.sender.send({ to: parsed.data.email, toName: name ?? '', ...mail });
       }
       // Same answer whether or not the account exists, so the form cannot be used to test addresses.
       res.json({ sent: true });
