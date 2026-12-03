@@ -6,6 +6,7 @@ import { useAuth } from '../../features/auth/AuthProvider';
 import { useOrgListings } from '../../features/listings/listingsService';
 import { PublicListingCard } from '../../features/listings/PublicListingCard';
 import { orgTypeLabel, usePublicOrganisation } from '../../features/public/publicDirectory';
+import { listingImage } from '../../features/listings/listingImage';
 
 /** Public page for one listed organisation: who it is, who vouches for it, and what it has open. */
 export default function OrganisationPage() {
@@ -63,35 +64,40 @@ export default function OrganisationPage() {
         <Link to="/discover" className="link">
           ← All organisations
         </Link>
-        <div style={{ marginTop: 14 }}>
-          <span className="eyebrow">{orgTypeLabel(entry.orgType).toUpperCase()}</span>
-          <h1>{entry.displayName}</h1>
-          <p className="meta">
-            {entry.verified ? (
-              <span className="verified">
-                <Check className="icon" aria-hidden="true" /> Verified organisation
-              </span>
-            ) : (
-              <span className="discover-note">{unclaimed ? 'Added by SportBridge' : 'Not yet verified'}</span>
-            )}
-            {(entry.city || entry.province) && (
-              <>
-                {' · '}
-                <MapPin className="icon" aria-hidden="true" />{' '}
-                {[entry.city, entry.province].filter(Boolean).join(', ')}
-              </>
-            )}
-          </p>
-          {entry.sports.length > 0 && (
-            <div className="org-chips" aria-label="Sports">
-              {entry.sports.map((s) => (
-                <span className="tag" key={s}>
-                  {s}
+        <div className="org-hero">
+          <img className="org-hero-img" src={listingImage(entry.sports)} alt="" />
+          <div className="org-hero-body">
+            <span className="eyebrow">{orgTypeLabel(entry.orgType).toUpperCase()}</span>
+            <h1>{entry.displayName}</h1>
+            <p className="meta">
+              {entry.verified ? (
+                <span className="verified">
+                  <Check className="icon" aria-hidden="true" /> Verified organisation
                 </span>
-              ))}
-            </div>
-          )}
-          {entry.headline && <p style={{ maxWidth: 680, lineHeight: 1.7 }}>{entry.headline}</p>}
+              ) : (
+                <span className="discover-note">
+                  {unclaimed ? 'Added by SportBridge' : 'Not yet verified'}
+                </span>
+              )}
+              {(entry.city || entry.province) && (
+                <>
+                  {' · '}
+                  <MapPin className="icon" aria-hidden="true" />{' '}
+                  {[entry.city, entry.province].filter(Boolean).join(', ')}
+                </>
+              )}
+            </p>
+            {entry.sports.length > 0 && (
+              <div className="org-chips" aria-label="Sports">
+                {entry.sports.map((s) => (
+                  <span className="tag" key={s}>
+                    {s}
+                  </span>
+                ))}
+              </div>
+            )}
+            {entry.headline && <p className="org-headline">{entry.headline}</p>}
+          </div>
         </div>
 
         {unclaimed ? (
@@ -103,7 +109,7 @@ export default function OrganisationPage() {
             </p>
           </div>
         ) : (
-          <div style={{ marginTop: 28 }}>
+          <div className="org-listings">
             <h2>Open opportunities and programmes</h2>
             {listings.status === 'loading' ? (
               <p className="meta">Loading…</p>
@@ -123,7 +129,7 @@ export default function OrganisationPage() {
           </div>
         )}
 
-        <div className="public-note" style={{ marginTop: 32 }}>
+        <div className="public-note org-cta">
           <h3>{signedIn ? 'See more in SportBridge' : 'Want to apply or get in touch?'}</h3>
           <p>
             {signedIn

@@ -407,13 +407,12 @@ export function EventSubmitForm({ onDone }: { onDone?: () => void }) {
       </div>
 
       <div className="sb-field full" style={{ marginTop: 12 }}>
-        <label htmlFor="ev-consent" style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+        <label htmlFor="ev-consent" className="sb-consent">
           <input
             id="ev-consent"
             type="checkbox"
             checked={d.consent}
             onChange={(e) => set('consent')(e.target.checked)}
-            style={{ marginTop: 4 }}
           />
           <span>
             I am happy for SportBridge to keep my contact details so you can tell me whether this event was

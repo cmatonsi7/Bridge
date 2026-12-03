@@ -82,7 +82,6 @@ export function LegalDocument({ docKey }: { docKey: LegalKey }) {
         <p className="lg-dates">
           Effective {doc.effective} · Last updated {doc.updated}
         </p>
-        <p className="lg-status">{doc.status}</p>
       </header>
       <div className="lg-layout">
         <nav className="lg-toc" aria-label="On this page">

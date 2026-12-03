@@ -24,11 +24,13 @@ describe('legal pages', () => {
     });
   }
 
-  it('keeps the draft status visible and leaves out the notes meant only for the client', () => {
-    for (const doc of Object.values(LEGAL_DOCS)) {
-      expect(doc.status).toMatch(/draft/i);
-      for (const b of doc.blocks) expect(b.x).not.toMatch(/^IMPORTANT/);
+  it('shows no draft label and leaves out the notes meant only for the client', () => {
+    for (const key of ['privacy', 'terms', 'refunds'] as const) {
+      const { container, unmount } = at(<LegalDocument docKey={key} />);
+      expect(container.textContent).not.toMatch(/draft/i);
+      unmount();
     }
+    for (const doc of Object.values(LEGAL_DOCS)) for (const b of doc.blocks) expect(b.x).not.toMatch(/^IMPORTANT/);
   });
 
   it('contact page shows the support email and phone as working links', async () => {

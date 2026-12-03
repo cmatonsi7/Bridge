@@ -22,16 +22,6 @@
   color: #4f5e56;
   font-weight: 600;
 }
-.lg-status {
-  display: inline-block;
-  margin: 12px 0 0;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #fff3c7;
-  color: #6b5000;
-  font-size: 13px;
-  font-weight: 700;
-}
 .lg-lead {
   margin: 0;
   font-size: 17px;

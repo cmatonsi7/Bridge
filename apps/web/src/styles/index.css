@@ -5,6 +5,7 @@
 @import './dashboard.css';
 @import './pages.css';
 @import './legal.css';
+@import './site.css';
 @import './motion.css';
 
 @tailwind base;

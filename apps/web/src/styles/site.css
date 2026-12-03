@@ -1,0 +1,484 @@
+/* ==========================================================================
+   Public website: the same type, surfaces and motion as the signed-in dashboards.
+   Loaded after legacy.css, so plain selectors here win over the prototype's.
+   ========================================================================== */
+
+/* One typeface everywhere, including the fields that browsers give their own font (textarea is monospace). */
+body,
+button,
+input,
+select,
+textarea,
+.page,
+.page h1,
+.page h2,
+.page h3 {
+  font-family: var(--sb-font);
+}
+textarea {
+  font: inherit;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Every dropdown: our own chevron, set 16px in from the edge instead of hugging it. */
+.page select:not([multiple]),
+#organisation select:not([multiple]) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23315642' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
+.discover-filters select {
+  border-radius: 12px;
+  border: 1px solid #dde5e0;
+  background-color: #fff;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.discover-filters select:hover {
+  border-color: #b9cfc2;
+}
+.discover-filters select:focus {
+  outline: none;
+  border-color: #006b35;
+  box-shadow: 0 0 0 3px rgba(0, 107, 53, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Sport tiles on the home page: six equal tiles, photo fills the tile, 01–06.
+   -------------------------------------------------------------------------- */
+#home .sb-sport-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px !important;
+}
+#home .sb-sport-showcase-card,
+#home .sb-sport-showcase-card:nth-of-type(n + 4) {
+  display: block !important;
+  position: relative;
+  height: 320px;
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #003d22;
+  box-shadow: 0 10px 30px rgba(0, 35, 18, 0.1);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+#home .sb-sport-showcase-card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 1;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#home .sb-sport-showcase-card::after {
+  background: linear-gradient(180deg, rgba(0, 31, 17, 0) 35%, rgba(0, 31, 17, 0.88) 100%);
+}
+#home .sb-sport-showcase-card > div {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 24px 24px !important;
+}
+#home .sb-sport-showcase-card span {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+#home .sb-sport-showcase-card h3 {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin: 4px 0 6px;
+}
+#home .sb-sport-showcase-card p {
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+#home .sb-sport-showcase-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 35, 18, 0.2);
+}
+#home .sb-sport-showcase-card:hover > img {
+  transform: scale(1.06);
+}
+@media (max-width: 900px) {
+  #home .sb-sport-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #home .sb-sport-showcase-card,
+  #home .sb-sport-showcase-card:nth-of-type(n + 4) {
+    height: 260px;
+  }
+}
+@media (max-width: 600px) {
+  #home .sb-sport-showcase-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   "Your journey starts here": dashboard-style cards that lift and light up.
+   -------------------------------------------------------------------------- */
+.journey .step {
+  border-radius: 18px;
+  border: 1px solid #e2e9e5;
+  background: #fff;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+.journey .step:hover {
+  transform: translateY(-6px);
+  border-color: #c9dccf;
+  box-shadow: 0 16px 36px rgba(0, 61, 34, 0.1);
+}
+.journey .step-no {
+  border-radius: 14px;
+  background: linear-gradient(135deg, #006b35, #003d22);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.journey .step:hover .step-no {
+  background: #f5b900;
+  color: #10221a;
+  transform: rotate(-6deg) scale(1.06);
+}
+.journey .step h3 {
+  letter-spacing: -0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   Pricing: cards rise in, lift on hover, the popular plan glows, the price
+   pops when Monthly/Annual changes.
+   -------------------------------------------------------------------------- */
+.plans .plan {
+  border-radius: 20px;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+.plans .plan:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 48px rgba(0, 61, 34, 0.14);
+}
+.plans .plan.pop {
+  animation: sb-pop-glow 3.2s ease-in-out infinite;
+}
+.plans .plan-icon {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.plans .plan:hover .plan-icon {
+  transform: translateY(-3px) rotate(-8deg) scale(1.08);
+}
+.plans .price {
+  animation: sb-price-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.plans .checks li {
+  transition: transform 0.2s ease;
+}
+.plans .plan:hover .checks li {
+  transform: translateX(3px);
+}
+.billing-toggle button {
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+@keyframes sb-pop-glow {
+  0%,
+  100% {
+    box-shadow: 0 10px 30px rgba(0, 107, 53, 0.1);
+  }
+  50% {
+    box-shadow: 0 14px 40px rgba(245, 185, 0, 0.28);
+  }
+}
+@keyframes sb-price-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Public opportunity and organisation cards lift like the dashboard ones. */
+.op-card,
+.discover-card,
+.feature-grid > * {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.3s ease;
+}
+.op-card:hover,
+.discover-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(0, 61, 34, 0.12);
+}
+.op-card img,
+.discover-card img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.op-card:hover img,
+.discover-card:hover img {
+  transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   Reveal on scroll: PublicLayout marks blocks .sb-reveal and adds .is-in as they
+   come into view. Without JavaScript nothing is hidden.
+   -------------------------------------------------------------------------- */
+.sb-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.sb-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Events submission form (and any dashboard-style form on the public site).
+   -------------------------------------------------------------------------- */
+.page .sb-form-card,
+#events .sb-form-card {
+  background: #fff;
+  border: 1px solid #e2e9e5;
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(0, 61, 34, 0.06);
+}
+.page .sb-form-card .sb-section-title h2,
+.page .sb-form-card .sb-section-title h3 {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+}
+.page .sb-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+.page .sb-field.full {
+  grid-column: 1 / -1;
+}
+.page .sb-field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #31423a;
+}
+.page .sb-field input:not([type='checkbox']):not([type='radio']),
+.page .sb-field select,
+.page .sb-field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid #dde5e0;
+  background-color: #fff;
+  font-size: 15px;
+  color: #10221a;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.page .sb-field textarea {
+  min-height: 140px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.page .sb-field input:hover,
+.page .sb-field select:hover,
+.page .sb-field textarea:hover {
+  border-color: #b9cfc2;
+}
+.page .sb-field input:focus,
+.page .sb-field select:focus,
+.page .sb-field textarea:focus {
+  outline: none;
+  border-color: #006b35;
+  box-shadow: 0 0 0 3px rgba(0, 107, 53, 0.12);
+}
+/* The consent box: checkbox and sentence side by side, on the left, as one clickable row. */
+.page .sb-consent {
+  display: flex !important;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #f2f6f3;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  line-height: 1.55;
+  cursor: pointer;
+  text-align: left;
+}
+.page .sb-consent input[type='checkbox'] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: #006b35;
+  cursor: pointer;
+}
+.page .sb-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+@media (max-width: 760px) {
+  .page .sb-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page .sb-form-card,
+  #events .sb-form-card {
+    padding: 22px 18px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Organisation page: a photo banner like the signed-in listing page.
+   -------------------------------------------------------------------------- */
+#organisation .org-hero {
+  position: relative;
+  margin-top: 16px;
+  min-height: 300px;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: #003d22;
+  box-shadow: 0 14px 40px rgba(0, 61, 34, 0.16);
+}
+#organisation .org-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  animation: sb-hero-zoom 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+#organisation .org-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 31, 17, 0.05) 15%, rgba(0, 31, 17, 0.9) 100%);
+}
+#organisation .org-hero-body {
+  position: relative;
+  z-index: 1;
+  padding: 32px 36px;
+  color: #fff;
+}
+#organisation .org-hero-body .eyebrow {
+  color: #f5b900;
+}
+#organisation .org-hero-body h1 {
+  margin: 6px 0 10px;
+  color: #fff;
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -0.02em;
+}
+#organisation .org-hero-body .meta,
+#organisation .org-hero-body .meta .icon {
+  color: rgba(255, 255, 255, 0.9);
+}
+#organisation .org-hero-body .verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-weight: 700;
+}
+#organisation .org-hero-body .tag {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border-color: transparent;
+}
+#organisation .org-headline {
+  max-width: 680px;
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.94);
+}
+#organisation .org-listings {
+  margin-top: 40px;
+}
+#organisation .org-listings h2 {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+#organisation .org-cta {
+  margin-top: 40px;
+  border-radius: 18px;
+}
+@keyframes sb-hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (max-width: 760px) {
+  #organisation .org-hero {
+    min-height: 240px;
+  }
+  #organisation .org-hero-body {
+    padding: 22px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .plans .plan.pop,
+  .plans .price,
+  #organisation .org-hero-img {
+    animation: none !important;
+  }
+  #home .sb-sport-showcase-card,
+  .journey .step,
+  .plans .plan,
+  .op-card,
+  .discover-card {
+    transition: none !important;
+    transform: none !important;
+  }
+}

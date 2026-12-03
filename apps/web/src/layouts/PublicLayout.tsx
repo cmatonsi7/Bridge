@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import HomeCta from './HomeCta';
 import { SiteFooter } from './SiteFooter';
+import { useReveal } from './useReveal';
 
 const SITE = 'SportBridge';
 const TITLES: Record<string, string> = {
@@ -27,6 +28,7 @@ const TITLES: Record<string, string> = {
 /** Public site frame: prototype header, page content, and the shared "Join SportBridge" call to action. */
 export function PublicLayout({ showCta = true }: { showCta?: boolean }) {
   const { pathname } = useLocation();
+  useReveal(pathname);
   useEffect(() => {
     // Organisation pages name themselves once they have loaded; every other page gets its own title.
     if (pathname.startsWith('/organisations/')) return;
