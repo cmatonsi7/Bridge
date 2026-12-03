@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "grant-admin": "tsx --env-file=../../.env src/scripts/grantAdmin.ts",
-    "seed:demo": "tsx src/scripts/seedDemo.ts"
+    "seed:demo": "tsx src/scripts/seedDemo.ts",
+    "audit:data": "tsx src/scripts/auditData.ts"
   },
   "dependencies": {
     "@sentry/node": "^11.13.0",
