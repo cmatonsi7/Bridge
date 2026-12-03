@@ -1,5 +1,11 @@
 import { initializeApp, type FirebaseApp } from 'firebase/app';
-import { connectAuthEmulator, getAuth, type Auth } from 'firebase/auth';
+import {
+  browserLocalPersistence,
+  connectAuthEmulator,
+  indexedDBLocalPersistence,
+  initializeAuth,
+  type Auth,
+} from 'firebase/auth';
 import { connectFirestoreEmulator, getFirestore, type Firestore } from 'firebase/firestore';
 import { connectStorageEmulator, getStorage, type FirebaseStorage } from 'firebase/storage';
 
@@ -28,7 +34,11 @@ if (firebaseConfigured) {
   app = initializeApp(
     useEmulators && !config.apiKey ? { apiKey: 'demo', projectId: 'demo-sportbridge' } : config,
   );
-  auth = getAuth(app);
+  // Keep the sign-in in localStorage first, IndexedDB only as a fallback. iOS Safari drops IndexedDB
+  // connections when the tab is backgrounded ("Connection to Indexed Database server lost"), which
+  // broke the session until a refresh. Anyone already signed in via IndexedDB is moved across
+  // automatically on first load. No popup/redirect sign-in is used, so no resolver is needed.
+  auth = initializeAuth(app, { persistence: [browserLocalPersistence, indexedDBLocalPersistence] });
   db = getFirestore(app);
   storage = getStorage(app);
   if (useEmulators) {

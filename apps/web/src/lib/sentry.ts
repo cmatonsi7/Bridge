@@ -15,5 +15,8 @@ export function initSentry(): void {
     // Error capture only — no performance tracing, no session replay. Keeps this within the
     // free tier's event quota and doesn't add anything to think about beyond "did it crash".
     tracesSampleRate: 0,
+    // iOS Safari closes IndexedDB when a tab is backgrounded. It's a browser quirk, not an app bug,
+    // and auth no longer depends on IndexedDB first, so don't let any leftovers bury real errors.
+    ignoreErrors: [/Connection to Indexed Database server lost/i],
   });
 }
