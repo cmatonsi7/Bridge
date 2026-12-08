@@ -2204,7 +2204,8 @@ button.link {
   gap: 8px;
   margin-top: 15px;
 }
-.footer-social span {
+.footer-social span,
+.footer-social a {
   width: 30px;
   height: 30px;
   border: 1px solid rgb(73, 108, 89);
@@ -2213,6 +2214,13 @@ button.link {
   place-items: center;
   color: rgb(215, 229, 220);
   font-size: 11px;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  border-color: rgb(0, 107, 53);
+  color: #fff;
 }
 .footer-bottom-v2 {
   border-top: 1px solid rgb(49, 84, 65);
@@ -5451,6 +5459,7 @@ h3 .icon,
   color: rgb(0, 107, 53);
 }
 .footer-social span .icon,
+.footer-social a .icon,
 .footer-v2 .icon {
   width: 15px;
   height: 15px;
