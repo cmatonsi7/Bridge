@@ -22,6 +22,7 @@ const TITLES: Record<string, string> = {
   '/privacy': 'Privacy Policy',
   '/terms': 'Terms and Conditions',
   '/refunds': 'Refund Policy',
+  '/safety': 'Safety & Child Protection',
   '/contact': 'Contact',
 };
 

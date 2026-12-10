@@ -53,6 +53,7 @@ const router = createBrowserRouter([
       { path: '/privacy', element: page(() => import('../pages/public/PrivacyPage')) },
       { path: '/terms', element: page(() => import('../pages/public/TermsPage')) },
       { path: '/refunds', element: page(() => import('../pages/public/RefundsPage')) },
+      { path: '/safety', element: page(() => import('../pages/public/SafetyPage')) },
       { path: '/contact', element: page(() => import('../pages/public/ContactPage')) },
       {
         path: '/listings/:listingId',

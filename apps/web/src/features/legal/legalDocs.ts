@@ -8,7 +8,7 @@ export type LegalDoc = {
   status: string;
   blocks: readonly LegalBlock[];
 };
-export type LegalKey = 'privacy' | 'terms' | 'refunds';
+export type LegalKey = 'privacy' | 'terms' | 'refunds' | 'safety';
 export const LEGAL_DOCS: Record<LegalKey, LegalDoc> = {
   privacy: {
     title: 'Privacy Policy',
@@ -1319,6 +1319,306 @@ export const LEGAL_DOCS: Record<LegalKey, LegalDoc> = {
         t: 'kv',
         k: 'Website',
         x: 'sportbridge.co.za',
+      },
+    ],
+  },
+  safety: {
+    title: 'Safety & Child Protection',
+    effective: '8 December 2026',
+    updated: '8 December 2026',
+    status: 'Draft for legal and operational review',
+    blocks: [
+      { t: 'h2', x: '1. Purpose and scope' },
+      {
+        t: 'p',
+        x: 'This Safety and Child Protection Policy sets out the principles and minimum standards that apply to the use of SportBridge by children, parents and guardians, coaches, sporting organisations, event organisers, individuals and other platform users. It is intended to help create a safe, respectful and inclusive digital and sporting environment.',
+      },
+      {
+        t: 'p',
+        x: 'This Policy applies to activity on the SportBridge website and platform, including profiles, directories, opportunities, programmes, events, applications, messaging, content uploads and interactions arranged through the Platform. It should be read together with the SportBridge Terms and Conditions and Privacy Policy.',
+      },
+      {
+        t: 'p',
+        x: 'SportBridge is a digital platform that facilitates connections. It is not, unless expressly agreed in writing, the organiser or supervisor of an independently operated training session, event, programme, trial or sporting activity.',
+      },
+      { t: 'h2', x: '2. Child-safe principles' },
+      {
+        t: 'li',
+        x: "The best interests, dignity, safety and wellbeing of children must be a primary consideration in decisions affecting them.",
+      },
+      {
+        t: 'li',
+        x: "Children must be treated fairly and respectfully, without discrimination, intimidation, exploitation, bullying or abuse.",
+      },
+      {
+        t: 'li',
+        x: 'Children should be able to participate in sport and use the Platform in an age-appropriate way, with appropriate adult support and safeguards.',
+      },
+      {
+        t: 'li',
+        x: "Personal information, images, videos, location details and contact information about children must be handled carefully and only for authorised, legitimate purposes.",
+      },
+      {
+        t: 'li',
+        x: "Concerns about a child's safety must be taken seriously, documented appropriately and escalated without delay.",
+      },
+      { t: 'h2', x: '3. Age, registration and parental consent' },
+      {
+        t: 'p',
+        x: 'A user must provide accurate age and account information. Where a user is under 18, registration and access to relevant Platform features must be subject to the required parent or legal guardian approval and verification process.',
+      },
+      {
+        t: 'p',
+        x: "A parent or legal guardian who approves a minor's registration confirms that they have legal authority to do so and accepts responsibility for appropriate oversight of the child's use of the Platform.",
+      },
+      {
+        t: 'li',
+        x: 'SportBridge must not activate a minor account until the applicable parental approval and verification process is operational.',
+      },
+      {
+        t: 'li',
+        x: "SportBridge may request reasonable evidence of a parent's or guardian's identity and authority, and may restrict access where consent cannot be confirmed.",
+      },
+      {
+        t: 'li',
+        x: 'Parents and guardians should keep their contact details current, review available privacy settings and promptly raise concerns.',
+      },
+      {
+        t: 'p',
+        x: 'The exact age-verification, consent capture, record-retention and withdrawal process must be documented and implemented before minor accounts are enabled. Consent must not be treated as a substitute for other safety controls.',
+      },
+      { t: 'h2', x: '4. Profiles, photographs and personal information' },
+      {
+        t: 'li',
+        x: 'Profiles belonging to minors should be private by default. Public visibility must not be enabled unless the required authorisation and safeguards are in place.',
+      },
+      {
+        t: 'li',
+        x: "Do not publish a child's full address, live location, personal telephone number, school timetable, travel routine or other information that could expose the child to risk.",
+      },
+      {
+        t: 'li',
+        x: "A user or organisation must have the necessary authority and permission before uploading or sharing a child's photograph, video, name, performance information or other personal information.",
+      },
+      {
+        t: 'li',
+        x: 'Images and videos must not be sexualised, humiliating, discriminatory, exploitative or otherwise inappropriate.',
+      },
+      {
+        t: 'p',
+        x: 'SportBridge and users must handle personal information in accordance with applicable South African privacy and child-protection laws, including the Protection of Personal Information Act 4 of 2013 (POPIA), where applicable. Further details must be set out in the SportBridge Privacy Policy.',
+      },
+      { t: 'h2', x: '5. Communication and online interactions' },
+      {
+        t: 'li',
+        x: 'Users must not groom, exploit, threaten, harass, bully, intimidate or manipulate a child, or attempt to move a child into secret or unauthorised communication.',
+      },
+      {
+        t: 'li',
+        x: 'Adults must communicate with minors only for legitimate sporting or safeguarding purposes and through authorised channels, with appropriate parent or guardian visibility or involvement.',
+      },
+      {
+        t: 'li',
+        x: 'Users must not request or send sexual content, intimate images, passwords, financial details or unnecessary sensitive information involving a child.',
+      },
+      {
+        t: 'li',
+        x: 'Where messaging features are available, SportBridge should implement suitable reporting, moderation, access-control and record-preservation procedures.',
+      },
+      {
+        t: 'p',
+        x: 'SportBridge does not supervise every interaction in real time. Users should report suspicious, abusive or unsafe behaviour immediately using available reporting tools or by contacting support@sportbridge.co.za.',
+      },
+      { t: 'h2', x: '6. Coaches, organisations and event providers' },
+      {
+        t: 'p',
+        x: 'Coaches, clubs, academies, schools, federations, programme providers, event organisers and other organisations are responsible for the safety and supervision of children participating in activities they operate.',
+      },
+      {
+        t: 'li',
+        x: 'Organisations must appoint an appropriate safeguarding contact or responsible person for activities involving children.',
+      },
+      {
+        t: 'li',
+        x: 'Organisations must take reasonable steps to verify the identity, suitability, qualifications and relevant experience of coaches, staff, volunteers and other adults who work with children.',
+      },
+      {
+        t: 'li',
+        x: 'Organisations must comply with applicable legal requirements for screening and vetting, including any requirements relating to persons whose names appear in relevant child-protection or sex-offender registers.',
+      },
+      {
+        t: 'li',
+        x: 'Organisations must maintain appropriate supervision ratios, safe facilities, risk assessments, emergency arrangements and procedures for collection, transport and handover of children.',
+      },
+      {
+        t: 'li',
+        x: 'Organisations must obtain required parental permissions for participation, medical assistance, travel, photography and publication of content.',
+      },
+      {
+        t: 'li',
+        x: 'Event and programme listings must accurately describe age groups, eligibility, venue, supervision arrangements, costs, equipment requirements and relevant safety information.',
+      },
+      {
+        t: 'p',
+        x: "A SportBridge profile, listing or verification indicator is not a guarantee of an organisation's safeguarding standards, a coach's suitability or the safety of an activity. Organisations remain responsible for their own compliance and operations.",
+      },
+      { t: 'h2', x: '7. Safety at training, events and programmes' },
+      {
+        t: 'p',
+        x: 'Before a child participates, parents or guardians should independently confirm the organiser, venue, activity, supervision arrangements, transport plan, emergency contact, insurance position and any relevant medical or accessibility requirements.',
+      },
+      {
+        t: 'li',
+        x: 'Organisers should conduct and retain activity-specific risk assessments and ensure that facilities and equipment are suitable and maintained.',
+      },
+      {
+        t: 'li',
+        x: 'Children must not be left without appropriate supervision or released to an unauthorised person.',
+      },
+      {
+        t: 'li',
+        x: 'There must be a clear process for responding to injury, illness, missing children, severe weather, unsafe conduct and other emergencies.',
+      },
+      {
+        t: 'li',
+        x: 'Where transport or accommodation is arranged, the organiser must communicate the arrangements and obtain all required permissions.',
+      },
+      {
+        t: 'p',
+        x: 'SportBridge does not provide medical advice or emergency services. In an emergency, contact the appropriate emergency services and the responsible organiser immediately.',
+      },
+      { t: 'h2', x: '8. Prohibited conduct' },
+      {
+        t: 'p',
+        x: 'The following conduct is prohibited on the Platform and in interactions arranged through it:',
+      },
+      {
+        t: 'li',
+        x: 'Child abuse, neglect, grooming, sexual exploitation, trafficking, coercion or any other form of exploitation.',
+      },
+      {
+        t: 'li',
+        x: 'Bullying, cyberbullying, harassment, threats, discrimination, humiliation or retaliation against a child or person reporting a concern.',
+      },
+      {
+        t: 'li',
+        x: 'Unauthorised private contact with a minor, requests for secrecy, inappropriate gifts or attempts to isolate a child.',
+      },
+      {
+        t: 'li',
+        x: 'Sharing, requesting, storing or distributing sexual, intimate or exploitative images or content involving a child.',
+      },
+      {
+        t: 'li',
+        x: "Misrepresenting identity, qualifications, affiliation, authority or the purpose of contact with a child.",
+      },
+      {
+        t: 'li',
+        x: "Publishing a child's personal information or images without the necessary authority or in a way that creates a safety risk.",
+      },
+      { t: 'h2', x: '9. Reporting a safeguarding concern' },
+      {
+        t: 'p',
+        x: 'Anyone who becomes aware of suspected abuse, exploitation, grooming, harassment, unsafe conduct, missing-child concerns or another child-protection risk should report it promptly.',
+      },
+      {
+        t: 'p',
+        x: 'Reports to SportBridge may be sent to support@sportbridge.co.za or made through an available in-platform reporting function. Include, where safe and appropriate, the account or listing involved, a description of the concern, relevant dates and times, and any supporting evidence. Do not investigate the allegation yourself or confront a suspected offender if doing so could increase risk.',
+      },
+      {
+        t: 'li',
+        x: "If a child is in immediate danger, contact emergency services or the South African Police Service and the child's responsible parent, guardian or safeguarding authority. Do not wait for a Platform response.",
+      },
+      {
+        t: 'li',
+        x: 'Where a report indicates that a child may need care or protection, the matter should be escalated to the appropriate statutory child-protection authority or professional in accordance with applicable law.',
+      },
+      {
+        t: 'li',
+        x: 'Reports should be handled sensitively, confidentially and on a need-to-know basis, while recognising that information may need to be shared with authorities to protect a child or comply with the law.',
+      },
+      {
+        t: 'p',
+        x: 'SportBridge should acknowledge and assess reports as soon as reasonably practicable, take proportionate interim measures where necessary, preserve relevant records and document the outcome. No person should be penalised for making a genuine report in good faith.',
+      },
+      { t: 'h2', x: '10. Response, moderation and account actions' },
+      {
+        t: 'p',
+        x: 'Depending on the nature and seriousness of a concern, SportBridge may remove content, restrict messaging or profile visibility, suspend or terminate an account, pause a listing, preserve relevant records, request further information or refer the matter to an appropriate authority.',
+      },
+      {
+        t: 'p',
+        x: "SportBridge may take urgent protective action before completing an investigation where reasonably necessary to protect a child, another user or the Platform. Any review must be handled fairly and consistently with applicable law.",
+      },
+      {
+        t: 'p',
+        x: 'SportBridge is not a substitute for law enforcement, statutory child-protection services, medical care or professional counselling.',
+      },
+      { t: 'h2', x: '11. Confidentiality, records and privacy' },
+      {
+        t: 'p',
+        x: 'Safeguarding reports and related records must be accessed only by authorised personnel and retained securely for as long as necessary for the purpose for which they were collected, subject to legal, regulatory and legitimate record-retention requirements.',
+      },
+      {
+        t: 'p',
+        x: 'Information about a child or a safeguarding allegation must not be disclosed publicly or shared informally. Any disclosure to a parent, guardian, organisation, regulator or law-enforcement body must be assessed carefully and made where authorised or required.',
+      },
+      {
+        t: 'p',
+        x: "SportBridge must align its safeguarding record-handling practices with its Privacy Policy, POPIA obligations and any applicable legal reporting or record-preservation duties.",
+      },
+      { t: 'h2', x: '12. Responsibilities of parents and guardians' },
+      {
+        t: 'li',
+        x: "Provide accurate information and the required consent for the child's account and participation.",
+      },
+      {
+        t: 'li',
+        x: 'Explain safe online behaviour and encourage the child to report uncomfortable or inappropriate interactions.',
+      },
+      {
+        t: 'li',
+        x: 'Review profile visibility, contact permissions and content before approving publication.',
+      },
+      {
+        t: 'li',
+        x: 'Confirm the identity and arrangements of coaches, organisations, venues and event providers before participation.',
+      },
+      {
+        t: 'li',
+        x: 'Keep emergency contact and relevant medical information current with the responsible organiser, sharing only what is necessary.',
+      },
+      {
+        t: 'li',
+        x: 'Report concerns promptly and seek appropriate professional or statutory assistance where needed.',
+      },
+      { t: 'h2', x: '13. Training, review and policy ownership' },
+      {
+        t: 'p',
+        x: 'SportBridge should ensure that personnel who receive or handle safeguarding reports understand this Policy, confidentiality expectations, escalation routes and the limits of their role. Relevant staff and contractors should receive periodic safeguarding awareness training.',
+      },
+      {
+        t: 'p',
+        x: 'This Policy should be reviewed at least annually and whenever there is a material change to Platform functionality, applicable law, safeguarding practice or a serious incident. Organisations using SportBridge should maintain their own child-protection policies and activity-specific procedures.',
+      },
+      {
+        t: 'kv',
+        k: 'Policy owner',
+        x: 'MAMOKOENA TECHNOLOGIES (PTY) LTD trading as SportBridge',
+      },
+      {
+        t: 'kv',
+        k: 'Queries and reports',
+        x: 'support@sportbridge.co.za | 081 707 0945',
+      },
+      { t: 'h2', x: '14. Legal and operational framework' },
+      {
+        t: 'p',
+        x: "This Policy is intended to operate consistently with applicable South African law, including the Children's Act 38 of 2005, the Protection of Personal Information Act 4 of 2013 and other applicable laws and regulations. The precise legal duties depend on the facts, the role of each party and the applicable statutory provisions.",
+      },
+      {
+        t: 'p',
+        x: "This document is a platform-level policy and does not replace an organisation's own safeguarding policy, a school's child-protection procedures, an event-specific safety plan or professional legal advice.",
       },
     ],
   },

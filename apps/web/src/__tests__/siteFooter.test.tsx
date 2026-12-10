@@ -45,7 +45,7 @@ describe('SiteFooter', () => {
     }
   });
 
-  it('links the published legal pages and leaves the unwritten one as text', () => {
+  it('links every published legal page', () => {
     render(
       <MemoryRouter>
         <SiteFooter />
@@ -55,11 +55,10 @@ describe('SiteFooter', () => {
       ['Privacy Policy', '/privacy'],
       ['Terms and Conditions', '/terms'],
       ['Refund Policy', '/refunds'],
+      ['Safety & Child Protection', '/safety'],
       ['Contact', '/contact'],
     ];
     for (const [label, href] of links)
       expect(screen.getByRole('link', { name: label }).getAttribute('href')).toBe(href);
-    expect(screen.getByText('Safety & Child Protection')).toBeTruthy();
-    expect(screen.queryByRole('link', { name: 'Safety & Child Protection' })).toBeNull();
   });
 });

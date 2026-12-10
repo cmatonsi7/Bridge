@@ -26,10 +26,7 @@ const SOCIAL_LINKS = {
   tiktok: 'https://www.tiktok.com/@sportbridgeza',
 };
 
-/**
- * Public site footer (prototype .footer-v2). Every link points at a page that exists;
- * the safety and child-protection page is not written yet, so it is plain text rather than a dead link.
- */
+/** Public site footer (prototype .footer-v2). Every link points at a page that exists. */
 const PLATFORM = [
   { to: '/opportunities', label: 'Opportunities' },
   { to: '/programmes', label: 'Holiday Programmes' },
@@ -52,10 +49,8 @@ const COMPANY = [
   { to: '/privacy', label: 'Privacy Policy' },
   { to: '/terms', label: 'Terms and Conditions' },
   { to: '/refunds', label: 'Refund Policy' },
+  { to: '/safety', label: 'Safety & Child Protection' },
 ];
-
-/** Still to be written; shown as text so nothing links nowhere. */
-const LEGAL_PENDING = ['Safety & Child Protection'];
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -127,12 +122,6 @@ export function SiteFooter() {
               {COMPANY.map((l) => (
                 <span key={l.to}>
                   <Link to={l.to}>{l.label}</Link>
-                  <br />
-                </span>
-              ))}
-              {LEGAL_PENDING.map((label) => (
-                <span key={label}>
-                  {label}
                   <br />
                 </span>
               ))}

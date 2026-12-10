@@ -6,6 +6,7 @@ const OTHERS: { key: LegalKey; to: string }[] = [
   { key: 'privacy', to: '/privacy' },
   { key: 'terms', to: '/terms' },
   { key: 'refunds', to: '/refunds' },
+  { key: 'safety', to: '/safety' },
 ];
 
 const slug = (heading: string) => `s-${heading.split(' ')[0]!.replace(/\D/g, '')}`;
@@ -111,3 +112,4 @@ export function LegalDocument({ docKey }: { docKey: LegalKey }) {
 export const PrivacyPage = () => <LegalDocument docKey="privacy" />;
 export const TermsPage = () => <LegalDocument docKey="terms" />;
 export const RefundsPage = () => <LegalDocument docKey="refunds" />;
+export const SafetyPage = () => <LegalDocument docKey="safety" />;
